@@ -1,4 +1,4 @@
-"""Pedrão, o protagonista do canal Pedrão Sobrevivência, desenhado por código (SVG).
+"""Pedrão, o protagonista do canal Pedrão Sobrevive, desenhado por código (SVG).
 
 Fonte única do visual: qualquer cena usa estas funções, nunca um desenho novo.
   python3 kit/pedrao.py frente:em_pe:feliz saida.svg
@@ -36,6 +36,30 @@ def forma(d, cor, dentro="", w=SW):
             f'<g clip-path="url(#{k})">{dentro}</g>'
             f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w}" stroke-linejoin="round" stroke-linecap="round"/>')
 
+def costura(d, cor=None, w=3):
+    """Pesponto da roupa."""
+    return linha(d, w, cor or "#A9C8EC", 'stroke-dasharray="9 8" opacity=".85"')
+
+def dobras(ds, w=4, op=.75):
+    return linha(" ".join(ds), w, AZUL_S, f'opacity="{op}"')
+
+def trama(x0, y0, x1, y1, seed, n=70, cor="#2D5383", op=.35):
+    """Desgaste do tecido: tracinhos finos."""
+    r = random.Random(seed)
+    return linha(" ".join(f"M{(x:=r.uniform(x0,x1)):.0f} {(y:=r.uniform(y0,y1)):.0f} l{r.uniform(5,12):.0f} {r.uniform(-3,3):.0f}" for _ in range(n)), 2, cor, f'opacity="{op}"')
+
+def poros(x0, y0, x1, y1, seed, n=26):
+    r = random.Random(seed)
+    return "".join(f'<circle cx="{r.uniform(x0,x1):.0f}" cy="{r.uniform(y0,y1):.0f}" r="{r.uniform(1.2,2.4):.1f}" fill="{PELE_S}" opacity=".7"/>' for _ in range(n))
+
+def fios(n, seed, x0, x1, y0, y1, tam, cor, w=2.6, op=.9):
+    """Fios de barba que caem e abrem para os lados."""
+    r = random.Random(seed); out = []
+    for _ in range(n):
+        x = r.uniform(x0, x1); y = r.uniform(y0, y1); L = tam * r.uniform(.6, 1.2); k = x / 140
+        out.append(f"M{x:.0f} {y:.0f} q{k*14 + r.uniform(-7,7):.0f} {L*.5:.0f} {k*8 + r.uniform(-6,6):.0f} {L:.0f}")
+    return linha(" ".join(out), w, cor, f'opacity="{op}"')
+
 def pelos(x0, y0, x1, y1, n, seed=1, tam=15, incl=0, w=3.4):
     r = random.Random(seed); out = []
     for i in range(n):
@@ -50,7 +74,8 @@ def coxinha(x, y, s=1.0, rot=0, mordida=False):
     d = "M0 -62 C14 -40 52 -14 50 22 C48 52 24 60 0 60 C-24 60 -48 52 -50 22 C-52 -14 -14 -40 0 -62 Z"
     dentro = (f'<path d="M-60 30 Q0 70 60 10 L60 80 L-60 80 Z" fill="{COX_S}"/>'
               f'<path d="M-26 -4 Q-34 14 -28 32" stroke="{COX_L}" stroke-width="11" fill="none" stroke-linecap="round"/>'
-              + "".join(f'<circle cx="{a}" cy="{b}" r="3" fill="{COX_S}"/>' for a, b in [(6, -20), (20, 6), (-4, 16), (14, 30), (-14, 40), (30, 24)]))
+              + "".join(f'<circle cx="{a}" cy="{b}" r="3" fill="{COX_S}"/>' for a, b in [(6, -20), (20, 6), (-4, 16), (14, 30), (-14, 40), (30, 24)])
+              + (lambda q: linha(" ".join(f"M{q.uniform(-42,42):.0f} {q.uniform(-30,56):.0f} l{q.uniform(-6,6):.0f} {q.uniform(2,6):.0f}" for _ in range(46)), 3, "#A8621E", 'opacity=".75"') + linha(" ".join(f"M{q.uniform(-38,20):.0f} {q.uniform(-26,40):.0f} l{q.uniform(-5,5):.0f} {q.uniform(2,5):.0f}" for _ in range(30)), 3, "#F9CF86", 'opacity=".8"'))(random.Random(3)))
     m = ""
     if mordida:
         m = (f'<path d="M4 -70 L70 -70 L62 6 Q44 14 38 -2 Q22 2 20 -16 Q4 -16 6 -34 Z" fill="#FBE9CF" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
@@ -86,18 +111,21 @@ def _olho(cx, cy, e, lado):
     k = uid("o"); ry = e["ry"]; rx = 25; ox, oy = e.get("olhar", (0, 0))
     g = (f'<clipPath id="{k}"><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}"/></clipPath>'
          f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="#fff"/><g clip-path="url(#{k})">'
-         f'<circle cx="{cx - lado*4 + ox}" cy="{cy + 3 + oy}" r="{e["pu"]}" fill="{INK}"/>'
+         f'<ellipse cx="{cx}" cy="{cy - ry}" rx="{rx+4}" ry="{ry*.55}" fill="#CFC6D6" opacity=".55"/>'
+         + (linha(f"M{cx-24} {cy+8} l9 -2 l5 4 M{cx+24} {cy+10} l-9 -3 l-4 4 M{cx-20} {cy-14} l8 4 M{cx+20} {cy-12} l-8 3", 2, "#E0706A") if e["pu"] < 9 else "") +
+         f'<circle cx="{cx - lado*4 + ox}" cy="{cy + 3 + oy}" r="{e["pu"]*1.34}" fill="#8A5A2C" stroke="{INK}" stroke-width="2.5"/>'
+         f'<circle cx="{cx - lado*4 + ox}" cy="{cy + 3 + oy}" r="{e["pu"]*.86}" fill="{INK}"/>'
          f'<circle cx="{cx - lado*4 + ox + e["pu"]*.35}" cy="{cy + 3 + oy - e["pu"]*.4}" r="{e["pu"]*.34}" fill="#fff"/>')
     if e.get("brilho"): g += f'<circle cx="{cx - lado*4 - 6}" cy="{cy + 10}" r="4" fill="#fff"/>'
     if e["lid"]:
         ly = cy - ry + 2 * ry * e["lid"]
         g += f'<rect x="{cx-40}" y="{cy-ry-6}" width="80" height="{ly-cy+ry+6}" fill="{PELE_S}"/>' + linha(f"M{cx-40} {ly} H{cx+40}", 6)
-    return g + f'</g><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{INK}" stroke-width="6"/>'
+    return g + f'</g><ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="none" stroke="{INK}" stroke-width="6"/>' + linha(f"M{cx-20} {cy+ry+9} Q{cx} {cy+ry+18} {cx+20} {cy+ry+9}", 3.5, PELE_S)
 
 def _sobr(cx, cy, e, lado):
     dy, a = e["b"]
     d = "M-32 5 Q-26 -13 0 -14 Q26 -13 33 3 Q16 -1 0 2 Q-16 3 -32 5 Z"
-    return f'<g transform="translate({cx} {cy - 47 + dy}) rotate({a * -lado}) scale({-lado} 1)"><path d="{d}" {st(PELO, 5)}/></g>'
+    return f'<g transform="translate({cx} {cy - 47 + dy}) rotate({a * -lado}) scale({-lado} 1)"><path d="{d}" {st(PELO, 5)}/>' + linha("M-22 0 l6 -8 M-10 -3 l5 -8 M3 -4 l5 -7 M15 -3 l6 -6", 2.4, PELO_L) + '</g>'
 
 def _boca(tipo, x=0, y=84):
     """Boca no meio da barba. O bigode é desenhado depois, por cima."""
@@ -147,6 +175,12 @@ def cabeca(expr="neutro", costas=False):
     dentro = (f'<path d="M64 -170 Q128 -60 84 60 L170 80 L170 -170 Z" fill="{PELE_S}" opacity=".6"/>'
               f'<ellipse cx="-54" cy="-104" rx="32" ry="17" fill="{PELE_L}" transform="rotate(-30 -54 -104)"/>'
               f'<circle cx="-14" cy="-128" r="8" fill="{PELE_L}"/>')
+    dentro += poros(-110, 10, -58, 40, 5, 16) + poros(58, 10, 110, 40, 6, 16) + poros(-90, -140, 90, -80, 7, 14)
+    dentro += linha("M-112 -34 l14 6 M-116 -20 l16 2 M112 -34 l-14 6 M116 -20 l-16 2", 3, PELE_S)          # pés de galinha
+    dentro += linha("M-10 -58 q-4 10 0 20 M10 -58 q4 10 0 20", 3, PELE_S)
+    dentro += f'<path d="M76 -76 l20 14" stroke="{PELE_L}" stroke-width="6" stroke-linecap="round"/><path d="M80 -80 l-4 10 M88 -74 l-4 10 M96 -68 l-4 10" stroke="{PELE_L}" stroke-width="3"/>'   # cicatriz
+    dentro += f'<path d="M-104 -52 q14 -10 24 0 q12 10 -2 16 q-20 6 -22 -16 Z" fill="{GRAXA}" opacity=".38"/>'  # graxa na testa
+    dentro += f'<ellipse cx="0" cy="38" rx="112" ry="24" fill="{PELE_S}" opacity=".35"/>'
     if e.get("bochecha"):
         dentro += "".join(f'<ellipse cx="{s*86}" cy="34" rx="26" ry="16" fill="#E8705F" opacity=".5"/>' for s in (-1, 1))
     if expr in ("medo", "desespero"):
@@ -155,7 +189,8 @@ def cabeca(expr="neutro", costas=False):
     if e["b"][0] < -8 or e["b"][1] > 15:
         g.append(linha("M-34 -98 Q0 -106 34 -98 M-24 -114 Q0 -120 24 -114", 4, PELE_S))
     mechas = linha("M-104 70 Q-112 104 -88 132 M-72 96 Q-74 140 -48 168 M104 70 Q112 104 88 132 M72 96 Q74 140 48 168 M-16 158 Q-10 180 -4 188 M20 154 Q18 174 12 184 M-124 44 Q-132 66 -126 84 M124 44 Q132 66 126 84", 5, PELO_L)
-    g.append(forma(BARBA, PELO, mechas))
+    fundo = f'<path d="M-150 120 Q0 250 150 120 L150 230 L-150 230 Z" fill="#2A1710"/>'
+    g.append(forma(BARBA, PELO, fundo + fios(70, 11, -138, 138, 20, 170, 34, "#241209", 3) + fios(80, 12, -138, 138, 14, 170, 30, PELO_L, 2.6) + fios(24, 13, -130, 60, 30, 130, 26, "#87594080"[:7], 2.4, .8) + mechas))
     if e["boca"] == "cheia":
         g.append("".join(f'<path d="M{s*48} 28 Q{s*78} -2 {s*112} 24 Q{s*122} 60 {s*84} 66 Q{s*48} 62 {s*48} 28 Z" {st(PELE, 6)}/>' for s in (-1, 1)))
     g.append(_boca(e["boca"]))
@@ -166,9 +201,9 @@ def cabeca(expr="neutro", costas=False):
     # bigode e nariz de batata
     sobe = -8 if e["boca"] in ("grito", "sorrisao", "o", "baba") else 0
     g.append(f'<g transform="translate(0 {sobe})"><path d="M0 48 Q-28 34 -56 50 Q-84 60 -96 44 Q-96 86 -58 88 Q-20 90 0 70 Q20 90 58 88 Q96 86 96 44 Q84 60 56 50 Q28 34 0 48 Z" {st(PELO, 6)}/>'
-             + linha("M-66 72 Q-46 78 -28 68 M66 72 Q46 78 28 68", 4, PELO_L) + '</g>')
+             + linha("M-66 72 Q-46 78 -28 68 M66 72 Q46 78 28 68 M-84 62 Q-66 66 -52 60 M84 62 Q66 66 52 60 M-50 60 Q-32 60 -14 54 M50 60 Q32 60 14 54 M-40 80 Q-26 78 -12 70 M40 80 Q26 78 12 70", 3, PELO_L) + '</g>')
     g.append(forma("M0 -8 C20 -8 24 10 36 18 C48 34 34 54 16 50 Q0 58 -16 50 C-34 54 -48 34 -36 18 C-24 10 -20 -8 0 -8 Z", NARIZ,
-                   f'<ellipse cx="-12" cy="16" rx="11" ry="7" fill="{PELE_L}"/>', 6))
+                   f'<path d="M-40 40 Q0 62 40 36 V64 H-40 Z" fill="#BF6B4A" opacity=".6"/><ellipse cx="-12" cy="16" rx="11" ry="7" fill="{PELE_L}"/>' + linha("M-20 44 q6 -6 12 0 M8 44 q6 -6 12 0", 4, "#8E4730") + "".join(f'<circle cx="{a}" cy="{b}" r="1.8" fill="#A85A3C"/>' for a, b in [(4, 10), (14, 22), (-4, 30), (22, 32), (-22, 32)]), 6))
     if e.get("suor"):
         for x, y, s in [(112, -86, 1), (-122, -58, .8)]:
             g.append(f'<path transform="translate({x} {y}) scale({s})" d="M0 -26 Q20 4 0 14 Q-20 4 0 -26 Z" fill="#9ED8F6" stroke="{INK}" stroke-width="4"/>')
@@ -183,11 +218,11 @@ def cabeca_perfil(expr="neutro"):
     cr = "M-118 30 C-140 -90 -80 -154 6 -154 C84 -154 116 -96 112 -40 C122 -20 118 40 96 90 Q0 130 -90 96 Q-112 70 -118 30 Z"
     g = []
     dentro = (f'<path d="M-170 -120 Q-70 -20 -60 130 L-170 130 Z" fill="{PELE_S}" opacity=".6"/>'
-              f'<ellipse cx="22" cy="-116" rx="36" ry="16" fill="{PELE_L}" transform="rotate(14 22 -116)"/>')
+              f'<ellipse cx="22" cy="-116" rx="36" ry="16" fill="{PELE_L}" transform="rotate(14 22 -116)"/>' + poros(20, 0, 60, 26, 9, 12) + linha("M34 -30 l14 6 M30 -16 l16 2", 3, PELE_S) + pelos(-104, 30, -62, 70, 12, 9, 12))
     g.append(forma(cr, PELE, dentro))
     ba = ("M-46 -22 Q-34 20 0 34 Q50 46 100 40 Q134 44 146 66 Q152 100 128 118 Q136 150 104 164 Q92 196 58 188 Q34 212 8 194 Q-22 206 -40 178 "
           "Q-74 178 -78 144 Q-104 128 -88 100 Q-96 60 -72 40 Q-64 4 -46 -22 Z")
-    g.append(forma(ba, PELO, linha("M-50 60 Q-58 100 -30 134 M-6 92 Q-8 138 18 166 M44 118 Q46 150 66 168 M84 110 Q92 128 88 146", 5, PELO_L)))
+    g.append(forma(ba, PELO, fios(60, 15, -90, 140, 40, 180, 32, "#241209", 3) + fios(66, 16, -90, 140, 30, 180, 28, PELO_L, 2.6) + linha("M-50 60 Q-58 100 -30 134 M-6 92 Q-8 138 18 166 M44 118 Q46 150 66 168 M84 110 Q92 128 88 146", 5, PELO_L)))
     g.append(f'<path d="M-62 -30 C-34 -48 -14 -24 -22 2 C-28 28 -48 32 -60 20 Z" {st(PELE)}/>' + linha("M-48 -14 Q-34 -18 -36 0", 4, PELE_S))
     bt = {"grito": "grito", "baba": "baba", "sorrisao": "sorrisao", "o": "o", "tremida": "tremida", "amarelo": "amarelo", "dentes": "dentes", "lingua": "lingua"}.get(e["boca"], "fechada")
     g.append(f'<g transform="translate(86 88) scale(.72 .86)">{_boca(bt, 0, 0)}</g>')
@@ -204,21 +239,21 @@ def cabeca_perfil(expr="neutro"):
 BR, AB = 128, 112
 def mao(tipo="aberta"):
     if tipo == "punho":
-        return f'<path d="M-36 -8 Q-42 44 0 48 Q42 44 36 -8 Z" {st(PELE)}/>' + linha("M-16 22 V42 M2 24 V46 M20 22 V40", 5)
+        return f'<path d="M-36 -8 Q-42 44 0 48 Q42 44 36 -8 Z" {st(PELE)}/>' + linha("M-16 22 V42 M2 24 V46 M20 22 V40", 5) + pelos(-24, 0, 22, 8, 9, 31, 9, 0, 2.4) + linha("M-26 20 q4 -5 8 0 M-6 20 q4 -5 8 0 M10 19 q4 -5 8 0", 3, PELE_S)
     if tipo == "aponta":
         return (f'<path d="M-34 -8 Q-40 38 -6 42 Q36 44 34 -8 Z" {st(PELE)}/><path d="M-26 26 L-24 82 Q-14 94 -4 82 L-2 30 Z" {st(PELE)}/>' + linha("M10 26 V40 M22 22 V36", 5))
     if tipo == "espalmada":
         return ("".join(f'<g transform="rotate({a})"><path d="M-10 20 L-9 {l} Q0 {l+12} 9 {l} L10 20 Z" {st(PELE, 6)}/></g>' for a, l in [(58, 50), (24, 66), (0, 70), (-24, 64)])
-                + f'<path d="M-34 -8 Q-38 42 0 44 Q38 42 34 -8 Z" fill="{PELE}"/>' + linha("M-34 -8 Q-37 20 -26 32 M34 -8 Q37 22 24 34", 6))
-    return (f'<path d="M-34 -8 Q-38 36 -26 54 Q0 66 26 52 Q38 34 34 -8 Z" {st(PELE)}/>' + linha("M-10 36 V56 M8 36 V56", 5)
+                + f'<path d="M-34 -8 Q-38 42 0 44 Q38 42 34 -8 Z" fill="{PELE}"/>' + linha("M-34 -8 Q-37 20 -26 32 M34 -8 Q37 22 24 34", 6) + linha("M-20 14 Q0 26 20 12 M-14 28 Q0 34 14 26", 3, PELE_S))
+    return (f'<path d="M-34 -8 Q-38 36 -26 54 Q0 66 26 52 Q38 34 34 -8 Z" {st(PELE)}/>' + linha("M-10 36 V56 M8 36 V56", 5) + pelos(-20, 2, 22, 14, 10, 33, 10, 0, 2.4) + linha("M-22 32 q5 -5 9 0 M-5 33 q5 -5 9 0 M13 31 q4 -5 8 0", 3, PELE_S)
             + f'<path d="M-28 0 Q-52 10 -46 34 Q-34 42 -24 26" {st(PELE, 6)}/>')
 
 def braco(abrir, dobrar, mao_="aberta", prop="", dano=False, seed=3, sobre=False):
     ante = forma(f"M-34 -10 L-31 {AB} Q0 {AB+14} 31 {AB} L36 -10 Q0 -34 -34 -10 Z", PELE,
                  f'<path d="M12 -40 V140 H60 V-40 Z" fill="{PELE_S}" opacity=".55"/>' + pelos(-26, 6, 24, AB - 12, 24, seed, 16))
     manga = forma(f"M-46 -10 Q-52 {BR*.6} -42 {BR-2} Q0 {BR+16} 42 {BR-2} Q54 {BR*.6} 46 -10 Q0 -50 -46 -10 Z", AZUL,
-                  f'<path d="M16 -60 V150 H70 V-60 Z" fill="{AZUL_S}"/>' + (_rasgo(-22, 52) if dano else linha("M-30 70 Q-14 78 -6 70", 4, AZUL_S)))
-    punho = f'<path d="M-46 {BR-20} Q0 {BR-4} 46 {BR-20} L48 {BR+8} Q0 {BR+26} -48 {BR+8} Z" {st(AZUL_L)}/>'
+                  f'<path d="M16 -60 V150 H70 V-60 Z" fill="{AZUL_S}"/>' + trama(-44, -20, 44, 120, seed) + dobras(["M-40 82 Q-18 94 4 84", "M-34 64 Q-20 70 -8 64", "M36 40 Q20 52 8 48", "M-38 6 Q-24 18 -20 34"]) + costura("M-46 -2 Q0 22 46 -2") + (_rasgo(-22, 52) if dano else ""))
+    punho = f'<path d="M-46 {BR-20} Q0 {BR-4} 46 {BR-20} L48 {BR+8} Q0 {BR+26} -48 {BR+8} Z" {st(AZUL_L)}/>' + costura(f"M-42 {BR-12} Q0 {BR+4} 42 {BR-12} M-42 {BR+3} Q0 {BR+19} 42 {BR+3}", AZUL, 2.6)
     baixo = f'<g transform="translate(0 {BR}) rotate({-dobrar})">{ante}<g transform="translate(0 {AB})">{prop}{mao(mao_)}</g></g>'
     ordem = manga + punho + baixo if sobre else baixo + manga + punho   # sobre: antebraço dobrado na frente da manga
     return f'<g transform="rotate({-abrir})">{ordem}</g>'
@@ -230,14 +265,15 @@ def _rasgo(x, y, s=1.0, seed=2):
 def perna(abrir=0, dobrar=0, dano=False, coxa=46):
     """Perna curta e grossa. Com dano a barra vira bermuda rasgada e a canela peluda aparece."""
     canela = forma("M-36 -10 L-34 78 H34 L38 -10 Z", PELE, f'<path d="M12 -20 V90 H60 V-20 Z" fill="{PELE_S}" opacity=".55"/>' + pelos(-26, 0, 24, 58, 18, 7, 15))
-    bota = (forma("M-44 40 Q0 28 44 40 L48 86 Q92 92 96 122 L-46 122 Z", BOTA, f'<path d="M-60 98 Q20 104 110 98 V130 H-60 Z" fill="{BOTA_S}"/>' + linha("M4 56 L36 62 M4 72 L38 78", 5, "#E9D9B4"))
-            + f'<path d="M-50 116 H100 Q104 136 92 138 H-46 Q-54 136 -50 116 Z" {st(SOLA)}/>')
+    bota = (forma("M-44 40 Q0 28 44 40 L48 86 Q92 92 96 122 L-46 122 Z", BOTA, f'<path d="M-60 98 Q20 104 110 98 V130 H-60 Z" fill="{BOTA_S}"/>' + linha("M0 50 L36 60 M2 64 L40 72 M6 78 L46 84 M36 50 L2 62 M40 62 L6 76", 4, "#E9D9B4") + f'<path d="M58 92 Q90 92 98 122 H60 Q50 106 58 92 Z" fill="#94603A"/>' + linha("M-34 60 l14 6 M-36 82 l10 2 M66 108 l16 2 M-20 104 l14 4", 3, BOTA_S) + costura("M56 90 Q46 106 54 122", "#D9B48A", 2.6))
+            + f'<path d="M-50 116 H100 Q104 136 92 138 H-46 Q-54 136 -50 116 Z" {st(SOLA)}/>' + linha("M-36 128 V136 M-18 128 V136 M0 128 V136 M18 128 V136 M36 128 V136 M54 128 V136 M72 128 V136", 4, "#5A5162"))
     if dano:
         baixo = canela + bota
         cima = forma("M-62 -40 L-54 34 L-40 22 L-28 42 L-10 24 L6 46 L22 26 L38 40 L52 22 L62 -40 Z", AZUL, f'<path d="M24 -40 V90 H80 V-40 Z" fill="{AZUL_S}"/>')
         return f'<g transform="rotate({-abrir})"><g transform="translate(0 {coxa}) rotate({-dobrar})">{baixo}</g>{cima}</g>'
     calca = forma("M-50 -20 L-48 44 Q0 58 50 44 L52 -20 Z", AZUL, f'<path d="M18 -40 V70 H80 V-40 Z" fill="{AZUL_S}"/>')
     cima = forma(f"M-62 -34 L-52 {coxa-2} Q0 {coxa+16} 54 {coxa-2} L62 -34 Z", AZUL, f'<path d="M24 -50 V70 H80 V-50 Z" fill="{AZUL_S}"/>')
+    cima += costura(f"M-44 -20 L-38 {coxa}", None, 2.6) + dobras([f"M-34 {coxa-14} Q-10 {coxa-4} 12 {coxa-12}", f"M44 {coxa-22} Q28 {coxa-12} 14 {coxa-16}"])
     barra = f'<path d="M-52 32 Q0 48 54 32 L54 54 Q0 70 -52 54 Z" {st(AZUL_L)}/>'
     return f'<g transform="rotate({-abrir})"><g transform="translate(0 {coxa}) rotate({-dobrar})">{bota}{calca}{barra}</g>{cima}</g>'
 
@@ -250,9 +286,12 @@ def _manchas():
 
 def tronco(dano=False, costas=False, coxinha_bolso=True):
     dentro = (f'<path d="M150 -220 C230 -60 210 170 20 300 L300 320 L300 -220 Z" fill="{AZUL_S}"/>'
-              f'<path d="M-214 -40 Q-232 60 -204 140" fill="none" stroke="{AZUL_L}" stroke-width="18" stroke-linecap="round" opacity=".8"/>')
+              f'<path d="M-214 -40 Q-232 60 -204 140" fill="none" stroke="{AZUL_L}" stroke-width="18" stroke-linecap="round" opacity=".8"/>'
+              + trama(-240, -140, 240, 280, 44, 190) + trama(-230, -120, 60, 200, 45, 70, "#7FA9DA", .4)
+              + dobras(["M-246 96 Q-200 112 -176 100", "M-250 124 Q-214 136 -196 128", "M246 96 Q204 114 180 100", "M250 126 Q214 138 196 128", "M-160 270 Q-120 250 -104 262", "M160 270 Q120 250 104 262", "M-60 276 Q-30 262 -10 272"], 5))
     if costas:
         dentro += linha("M0 -190 V300", 5) + linha("M-250 150 Q0 220 250 150 M-250 178 Q0 248 250 178", 6)
+        dentro += costura("M-14 -190 V300 M14 -190 V300 M-246 142 Q0 212 246 142 M-246 188 Q0 258 246 188") + dobras(["M-150 -120 Q-120 -40 -150 30", "M150 -120 Q120 -40 150 30", "M-90 120 Q-40 140 -14 124", "M90 120 Q40 140 14 124"], 5)
         dentro += _manchas()
         if dano: dentro += _rasgo(-110, 20, 1.5) + _rasgo(80, 90, 1.2, 4)
         letras = (f'<path d="M-118 -78 Q0 -58 118 -78 L122 -6 Q0 14 -122 -6 Z" {st("#F1E7D0", 6)}/>'
@@ -262,14 +301,17 @@ def tronco(dano=False, costas=False, coxinha_bolso=True):
     dentro += _manchas()
     dentro += linha("M-252 168 Q0 236 252 168 M-250 194 Q0 262 250 194", 5) 
     dentro += f'<path d="M-24 208 h48 v30 h-48 Z" {st(METAL, 5)}/>' + f'<path d="M-10 216 h20 v14 h-20 Z" fill="{AZUL_S}" stroke="{INK}" stroke-width="4"/>'
+    dentro += costura("M-250 158 Q0 226 250 158 M-248 204 Q0 272 248 204 M-16 60 V204 M16 60 V204")
+    dentro += "".join(f'<path d="M{x} {y} v26" stroke="{INK}" stroke-width="13" stroke-linecap="round"/><path d="M{x} {y} v26" stroke="{AZUL_L}" stroke-width="6" stroke-linecap="round"/>' for x, y in [(-150, 200), (-84, 215), (84, 215), (150, 200)])
+    dentro += dobras(["M-6 110 Q-60 130 -110 116", "M-6 146 Q-46 160 -80 152", "M6 150 Q50 164 86 156", "M-196 -60 Q-170 -30 -176 6", "M196 -60 Q170 -30 176 -6"], 5)
     if dano: dentro += _rasgo(-176, 104, 1.5) + _rasgo(120, 158, 1.5, 4) + _rasgo(-74, 140, 1.1, 6)
     g = forma(CORPO, AZUL, dentro)
-    g += forma("M-92 -168 L0 40 L92 -168 Q0 -186 -92 -168 Z", PELE, f'<path d="M20 -190 L0 60 L120 -190 Z" fill="{PELE_S}" opacity=".5"/>' + pelos(-52, -30, 52, -8, 14, 21, 18) + pelos(-24, -8, 24, 18, 12, 22, 16))
+    g += forma("M-92 -168 L0 40 L92 -168 Q0 -186 -92 -168 Z", PELE, f'<path d="M20 -190 L0 60 L120 -190 Z" fill="{PELE_S}" opacity=".5"/>' + pelos(-56, -44, 56, -10, 34, 21, 18) + pelos(-26, -10, 26, 22, 20, 22, 16) + linha("M-40 -60 Q-20 -46 -4 -52 M40 -60 Q20 -46 4 -52", 4, PELE_S))
     g += linha("M0 40 V196", 7) + linha("M0 48 V190", 3, METAL, 'stroke-dasharray="3 7"') + f'<path d="M-9 36 h18 v24 h-18 Z" {st(METAL, 4)}/>'
-    g += "".join(f'<path d="M{s*96} -172 L{s*4} 36 L{s*66} 6 L{s*150} -140 Z" {st(AZUL_L)}/>' for s in (-1, 1))
+    g += "".join(f'<path d="M{s*96} -172 L{s*4} 36 L{s*66} 6 L{s*150} -140 Z" {st(AZUL_L)}/>' + costura(f"M{s*108} -150 L{s*18} 18 L{s*60} -4 L{s*134} -134", AZUL, 3) for s in (-1, 1))
     # crachá (esquerda da tela) e bolso com coxinha (direita da tela)
-    g += f'<g transform="rotate(-5 -142 44)"><rect x="-206" y="20" width="126" height="50" rx="10" {st("#F1E7D0", 5)}/><text x="-143" y="59" text-anchor="middle" font-family="Anton" font-size="36" fill="{VERM}">PEDRÃO</text></g>'
-    bol = f'<path d="M92 34 H190 V108 Q141 132 92 108 Z" {st(AZUL_L, 6)}/>' + linha("M92 56 H190", 5)
+    g += f'<g transform="rotate(-5 -142 44)"><rect x="-206" y="20" width="126" height="50" rx="10" {st("#F1E7D0", 5)}/><text x="-143" y="59" text-anchor="middle" font-family="Anton" font-size="36" fill="{VERM}">PEDRÃO</text>' + costura("M-198 28 H-88 V62 H-198 Z", VERM, 2.4) + f'<path d="M-100 60 q10 -10 18 0 q4 10 -8 10 q-12 0 -10 -10 Z" fill="{GRAXA}" opacity=".5"/></g>'
+    bol = f'<path d="M92 34 H190 V108 Q141 132 92 108 Z" {st(AZUL_L, 6)}/>' + linha("M92 56 H190", 5) + costura("M100 48 H182 M100 66 V103 Q141 122 182 103 V66", AZUL, 2.6) + f'<circle cx="141" cy="57" r="6" fill="{METAL}" stroke="{INK}" stroke-width="3"/>'
     g += (coxinha(120, 18, .62, -10) if coxinha_bolso else "") + chave(166, 40, .5, 14) + bol
     return g
 
@@ -318,7 +360,8 @@ def perfil(pose="parado", expr="neutro", dano=False):
     br = lambda a, x: f'<g transform="translate({x} -76)">{braco(a[0], a[1], p["m"], "", dano)}</g>'
     dentro = (f'<path d="M-200 -200 Q-90 60 60 300 L-220 320 Z" fill="{AZUL_S}"/>' + linha("M-180 176 Q40 246 260 160 M-180 202 Q40 272 260 186", 5)
               + f'<path d="M-90 100 q30 -26 56 -4 q34 4 20 30 q-14 30 -44 16 q-44 2 -32 -42 Z" fill="{GRAXA}" opacity=".55"/>'
-              + linha("M196 -20 Q226 60 204 160", 16, AZUL_L))
+              + linha("M196 -20 Q226 60 204 160", 16, AZUL_L) + trama(-160, -140, 230, 270, 46, 170) + costura("M-178 166 Q40 236 258 150 M-180 212 Q40 282 262 196 M20 -160 Q60 60 10 190")
+              + dobras(["M120 -80 Q90 -40 104 0", "M236 60 Q200 84 170 76", "M-150 60 Q-120 80 -96 70", "M160 210 Q120 226 90 216"], 5))
     if dano: dentro += _rasgo(90, 60, 1.6) + _rasgo(-100, 20, 1.2, 4)
     g = [br(p["bl"], 30), pern(p["pl"], 48), pern(p["pp"], -22), forma(CORPO_P, AZUL, dentro)]
     g.append(f'<g transform="translate(36 -300)">{cabeca_perfil(expr)}</g>')

@@ -1,6 +1,6 @@
 # Plugin Pedrão Sobrevive
 
-Produz os vídeos do canal Pedrão Sobrevivência.
+Produz os vídeos do canal Pedrão Sobrevive.
 
 - **pedrao-video**: faz o próximo vídeo, do roteiro ao agendamento.
 - **pedrao-temas**: mostra e organiza os temas e a fila.

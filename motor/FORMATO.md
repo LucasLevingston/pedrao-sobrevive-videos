@@ -13,7 +13,7 @@ Cada vídeo mora em `videos/<codigo-do-tema>/roteiro.json`. Uma cena = um bloco 
      "atores": [{"id": "frente:com_medo:desespero:dano", "treme": true}]}
   ],
   "capa": {"fundo": "ilha", "ator": "frente:panico:desespero", "texto": ["PEDRÃO", "SOBREVIVE?"]},
-  "post": {"titulo": "...", "descricao": "...", "hashtags": ["#pedraosobrevivencia"]}
+  "post": {"titulo": "...", "descricao": "...", "hashtags": ["#pedraosobrevive"]}
 }
 ```
 
@@ -28,11 +28,11 @@ A última cena é sempre `encerramento`, com a frase final exata do `config.json
   - Poses de perfil (olha para a direita): parado, andando, correndo, fugindo.
   - Expressões: neutro, feliz, fome, medo, desespero, surpresa, corajoso, bravo, culpado, mastigando, cansado, chorando.
   - `dano`: macacão rasgado, quando a história justificar. Depois de rasgar, continua rasgado até o fim do vídeo.
-- Objetos: `objeto:` geladeira, geladeira_fechada, fogueira, barbatana, coxinha, chave.
+- Objetos: `objeto:` geladeira, geladeira_fechada, geladeira_vazia, geladeira_barco, onda, navio, fogueira, barbatana, coxinha, chave.
 - `x` = centro, `y` = pés (padrão 1660), `escala` (1 = tamanho normal), `t`/`ate` = quando aparece e some.
-- `entra`: esquerda, direita, cima, baixo, pop. `vai`: [x, y, início, duração]. `troca`: [{t, id}]. `pula`: [segundos]. `corre`, `treme`, `espelhar`, `rot` (graus), `gira` (graus por segundo).
+- `entra`: esquerda, direita, cima, baixo, pop. `vai`: [x, y, início, duração]. `troca`: [{t, id}]. `pula`: [segundos]. `boia` (balanço em pixels, com `fase`), `corre`, `treme`, `espelhar`, `rot` (graus), `sombra: false`, `gira` (graus por segundo).
 
-Cenários: ilha, floresta, gelo, oficina, cozinha. O que faltar é desenhado em `kit/cenarios.py`, no mesmo traço.
+Cenários: ilha, ilha_noite, mar_noite, floresta, gelo, oficina, cozinha. O que faltar é desenhado em `kit/cenarios.py`, no mesmo traço.
 
 ## Tags, câmera e sons
 - `tags`: [{texto, x, y, t, ate, tam, cor, cor_texto, rot}]. Cores: amarelo, vermelho, azul, verde, branco, preto, creme.

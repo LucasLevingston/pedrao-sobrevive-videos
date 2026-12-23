@@ -1,6 +1,6 @@
 ---
 name: pedrao-temas
-description: Organiza os temas e a fila de vídeos do Pedrão Sobrevivência no GitHub. Use para "qual o próximo vídeo do Pedrão", "lista de episódios", "novas ideias pro Pedrão", mudar a ordem, adicionar ou descartar temas.
+description: Organiza os temas e a fila de vídeos do Pedrão Sobrevive no GitHub. Use para "qual o próximo vídeo do Pedrão", "lista de episódios", "novas ideias pro Pedrão", mudar a ordem, adicionar ou descartar temas.
 ---
 
 # Temas e fila do Pedrão

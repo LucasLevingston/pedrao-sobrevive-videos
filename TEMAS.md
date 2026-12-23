@@ -1,4 +1,4 @@
-# Temas do Pedrão Sobrevivência
+# Temas do Pedrão Sobrevive
 
 30 temas. O próximo vídeo está em [PROXIMO.md](PROXIMO.md).
 

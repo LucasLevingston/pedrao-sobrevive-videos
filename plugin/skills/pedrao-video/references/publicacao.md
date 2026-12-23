@@ -3,7 +3,7 @@
 Só depois do `APROVADO`. Regras em `config.json > publicacao`.
 
 1. `metricool_blogId` vazio: o perfil do canal ainda não foi conectado. Deixe o vídeo `pronto`, avise e pare. **Nunca publique em outro perfil que apareça na conta.**
-2. Confirme em `getBrandSettings` que o ID existe e é do Pedrão Sobrevivência. Para configurar pela primeira vez, mostre o nome do perfil ao usuário e grave o ID só depois da confirmação dele.
+2. Confirme em `getBrandSettings` que o ID existe e é do Pedrão Sobrevive. Para configurar pela primeira vez, mostre o nome do perfil ao usuário e grave o ID só depois da confirmação dele.
 3. Confira o tema na fila e `getScheduledPosts`: se o vídeo já estiver agendado ou publicado, não envie de novo. Escolha o primeiro dia sem vídeo do canal, às 12:00 em America/Sao_Paulo, um por dia.
 4. O Metricool precisa de um link público do vídeo e da capa. Suba os dois numa branch temporária `envio-<id>` e confira que os links respondem.
 5. Leia o schema atual de `createScheduledPost`. Monte Reels, TikTok e YouTube Shorts apenas nas redes que o perfil tiver, com título, texto de `legenda.txt`, capa e data no fuso certo.

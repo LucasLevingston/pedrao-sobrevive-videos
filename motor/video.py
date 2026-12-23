@@ -133,6 +133,7 @@ class Video:
         for p in a.get("pula", []):
             if p <= t < p + .35: y -= 90 * math.sin((t - p) / .35 * math.pi)
         if a.get("corre"): y -= abs(math.sin(t * 13)) * 34
+        if a.get("boia"): y += math.sin(t * 2.1 + a.get("fase", 0)) * a["boia"]; x += math.sin(t * 1.3 + a.get("fase", 0)) * a["boia"] * .7
         if a.get("treme"): x += math.sin(t * 60) * 6
         base = sprite(ident, max(8, round(altura(ident) * s)))
         # respiração e "amassadinha" na troca de pose

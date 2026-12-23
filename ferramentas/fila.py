@@ -36,7 +36,7 @@ def gerar():
     s += "".join(f"| {n} | {t['titulo']} | {t['categoria']} | {cen(t)} |\n" for n, t in enumerate(resto, 2))
     s += "\n*Arquivo gerado por `ferramentas/fila.py`. Para mudar a ordem: `python3 ferramentas/fila.py mover <codigo> <posicao>`.*\n"
     open(os.path.join(R, "PROXIMO.md"), "w", encoding="utf-8").write(s)
-    s = f"# Temas do Pedrão Sobrevivência\n\n{len(d['temas'])} temas. O próximo vídeo está em [PROXIMO.md](PROXIMO.md).\n"
+    s = f"# Temas do Pedrão Sobrevive\n\n{len(d['temas'])} temas. O próximo vídeo está em [PROXIMO.md](PROXIMO.md).\n"
     for st in ["em_producao", "na_fila", "pronto", "agendado", "ideia", "publicado", "descartado"]:
         g = [T[i] for i in d["fila"]] if st == "na_fila" else [t for t in d["temas"] if t["status"] == st]
         if not g: continue

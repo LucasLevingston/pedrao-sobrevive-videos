@@ -1,6 +1,6 @@
 ---
 name: pedrao-video
-description: Produz vídeos do canal Pedrão Sobrevivência, do roteiro à publicação. Use quando pedirem "vídeo do Pedrão", "próximo vídeo do Pedrão", "Pedrão sobrevive", mudar o visual do Pedrão, ou gravar a voz, revisar ou agendar um vídeo dele.
+description: Produz vídeos do canal Pedrão Sobrevive, do roteiro à publicação. Use quando pedirem "vídeo do Pedrão", "próximo vídeo do Pedrão", "Pedrão sobrevive", mudar o visual do Pedrão, ou gravar a voz, revisar ou agendar um vídeo dele.
 ---
 
 # Produzir um vídeo do Pedrão
@@ -14,7 +14,7 @@ Só uma autorização explícita do usuário no chat altera estes pontos. Passe-
 2. **Personagem.** Pedrão é gordão, careca, de barba cheia, peludo e usa macacão de mecânico. Leia `references/personagem.md`.
 3. **Voz.** "voz braba dos shorts", no VoiceStudio local, um bloco por vez. Leia `references/voz.md`. Nunca troque por outra voz ou ferramenta.
 4. **Publicação.** Metricool, 1 vídeo por dia às 12h (America/Sao_Paulo). Leia `references/publicacao.md`.
-5. **Canal próprio.** Use só personagens, temas, arquivos e perfis do Pedrão Sobrevivência. Não misture com outros canais do usuário.
+5. **Canal próprio.** Use só personagens, temas, arquivos e perfis do Pedrão Sobrevive. Não misture com outros canais do usuário.
 
 ## 0. Preparar
 1. Anexe `LucasLevingston/pedrao-sobrevive-videos` com acesso de escrita, clone, atualize a `main` e rode `bash setup.sh`.
