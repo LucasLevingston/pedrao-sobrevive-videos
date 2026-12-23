@@ -369,3 +369,61 @@ def svg(ident):
     else: c, vb = OBJETOS[nome]()
     _, _, w, h = vb.split()
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{vb}">{c}</svg>'
+
+# ================================================================== pré-história
+def samambaia(x, y, s=1, c="#2F8046", d="#215F34"):
+    g = ""
+    for a, e in [(-75, .8), (-42, 1), (-10, 1.1), (24, 1), (58, .85)]:
+        fo = "".join(f'<ellipse cx="{sx*22}" cy="{-k*30-30}" rx="{26-k*2.4:.0f}" ry="11" fill="{c}" stroke="{INK}" stroke-width="3" transform="rotate({sx*-28} {sx*22} {-k*30-30})"/>' for k in range(8) for sx in (-1, 1))
+        g += f'<g transform="rotate({a}) scale({e})">' + linha("M0 0 V-270", 9, d) + fo + '</g>'
+    return _g(x, y, s, g)
+def pterodactilo(x, y, s=1):
+    return _g(x, y, s, forma("M-120 -30 Q-60 -60 -20 -8 L0 -24 L20 -8 Q60 -60 120 -30 Q70 -24 56 6 Q38 -8 22 16 L0 8 L-22 16 Q-38 -8 -56 6 Q-70 -24 -120 -30 Z", "#8A5E7A", "", 5) + forma("M-8 -18 L14 -52 L56 -44 L18 -34 L8 -10 Z", "#8A5E7A", "", 4) + '<circle cx="14" cy="-40" r="3"/>')
+def ovo(x=0, y=0, s=1, racha=False):
+    casca = "M0 0 Q-120 0 -112 -112 Q-96 -270 0 -274 Q96 -270 112 -112 Q120 0 0 0 Z"
+    r = linha("M-104 -150 L-60 -122 L-28 -164 L6 -124 L42 -168 L70 -130 L108 -152", 8) if racha else ""
+    return _g(x, y, s, forma(casca, "#F4E7C8", '<path d="M30 -290 Q130 -130 50 20 H160 V-290 Z" fill="#D9C49A"/>' + "".join(f'<ellipse cx="{a}" cy="{b}" rx="{c}" ry="{c*1.2:.0f}" fill="#7FA36A"/>' for a, b, c in [(-52, -200, 18), (40, -92, 24), (-70, -84, 13), (30, -222, 11), (78, -160, 10), (-14, -48, 15)]) + '<path d="M-78 -170 Q-66 -228 -26 -250" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/>') + r)
+def frigideira(x=0, y=0, s=1, omelete=True):
+    om = ""
+    if omelete:
+        om = forma("M-170 -66 Q-190 -122 -100 -128 Q-60 -166 10 -138 Q90 -166 130 -122 Q200 -112 166 -66 Z", "#FFD23F", '<path d="M-180 -90 Q0 -60 180 -96 V-50 H-180 Z" fill="#E8A92A"/>' + bolas(14, 4, -130, 130, -126, -82, (6, 12), "#C9C0E0") + bolas(16, 5, -140, 140, -130, -80, (4, 7), "#4F9A4A") + '<path d="M-110 -112 q30 -20 70 -10" stroke="#FFF3B0" stroke-width="10" fill="none" stroke-linecap="round"/>', 5)
+    return _g(x, y, s, om + forma("M-200 -70 H200 Q180 0 120 0 H-120 Q-180 0 -200 -70 Z", "#3B3844", '<path d="M40 -80 H220 V10 H40 Q130 -20 130 -80 Z" fill="#25222D"/>' + linha("M-170 -52 Q-150 -18 -104 -14", 8, "#7D788C")) + f'<rect x="-212" y="-82" width="424" height="20" rx="10" {st("#55515F", 5)}/><rect x="200" y="-86" width="170" height="28" rx="14" {st("#8A5E34", 5)}/>')
+def cebola(x=0, y=0, s=1):
+    return _g(x, y, s, forma("M0 0 Q-74 -4 -70 -56 Q-60 -108 -8 -118 L0 -150 L10 -118 Q62 -108 70 -56 Q74 -4 0 0 Z", "#B05C93", linha("M-4 -116 Q-52 -70 -30 -4 M0 -116 V-2 M6 -116 Q52 -70 30 -4", 5, "#E0A5C8") + '<path d="M-48 -62 q6 -26 26 -36" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".7"/>', 5) + linha("M-18 0 l-8 14 M0 0 v16 M18 0 l8 14", 4, "#E8DCC0"))
+def dino(x=0, y=0, s=1, bravo=True):
+    """A mãe do ovo, olhando para a esquerda."""
+    v, e, c = "#5E9A52", "#3F7240", "#C9DC8A"
+    rabo = forma("M150 -330 Q360 -330 470 -520 Q430 -230 180 -170 Z", v, '<path d="M150 -220 Q340 -240 470 -520 L480 -160 H150 Z" fill="#3F7240"/>')
+    perna = lambda dx, cor: forma(f"M{dx} -300 Q{dx+130} -310 {dx+120} -190 L{dx+80} -100 L{dx+100} -20 H{dx-10} L{dx+2} -44 L{dx+34} -48 L{dx+22} -110 Q{dx-40} -200 {dx} -300 Z", cor, "") + "".join(f'<path d="M{dx-10+k*34} -20 l-16 22 l30 -6 Z" fill="#F6EFDC" stroke="{INK}" stroke-width="4"/>' for k in range(3))
+    corpo = forma("M-190 -450 Q-120 -560 40 -470 Q200 -420 210 -270 Q190 -140 40 -150 Q-110 -160 -150 -290 Z", v, f'<path d="M-200 -350 Q-80 -150 120 -170 Q0 -100 -180 -200 Z" fill="{c}"/>' + bolas(22, 8, -60, 180, -440, -260, (9, 22), e) + linha("M-150 -290 q50 20 70 60 M-130 -250 q40 14 56 46", 5, "#8FAE5A"))
+    cabeca = forma("M-150 -440 Q-190 -560 -170 -640 Q-150 -720 -60 -716 Q10 -708 6 -640 Q0 -590 -40 -580 L-20 -470 Q-70 -400 -150 -440 Z", v, f'<path d="M-200 -520 Q-100 -470 -60 -410 L-200 -400 Z" fill="{c}"/>')
+    foc = forma("M-140 -690 Q-260 -700 -350 -640 Q-372 -608 -340 -594 L-150 -590 Z", v, bolas(6, 9, -330, -170, -670, -620, (5, 10), e) + '<ellipse cx="-336" cy="-630" rx="9" ry="6"/>')
+    boca = forma("M-340 -594 L-150 -590 L-110 -540 Q-200 -500 -300 -522 Z", "#8A2F3A", '<ellipse cx="-200" cy="-526" rx="60" ry="18" fill="#D9606A"/>')
+    dentes = "".join(f'<path d="M{a} -592 l13 26 l13 -26 Z" fill="#fff" stroke="{INK}" stroke-width="3"/>' for a in range(-332, -160, 30)) + "".join(f'<path d="M{a} -521 l11 -22 l11 22 Z" fill="#fff" stroke="{INK}" stroke-width="3"/>' for a in range(-290, -170, 32))
+    olho = f'<circle cx="-112" cy="-646" r="30" {st("#FFF3B0", 5)}/><ellipse cx="-118" cy="-642" rx="8" ry="15" fill="{INK}"/>' + (linha("M-156 -700 L-82 -668", 15) if bravo else "")
+    crista = "".join(forma(f"M{a} {b} l26 -46 l20 52 Z", "#E8913A", "", 5) for a, b in [(-60, -710), (-20, -660), (-6, -540), (52, -470), (112, -436), (164, -380)])
+    braco = linha("M-120 -360 q-60 20 -66 70", 30) + linha("M-120 -360 q-60 20 -66 70", 18, v) + linha("M-186 -290 l-20 16 M-186 -290 l2 26", 7)
+    return _g(x, y, s, rabo + perna(70, e) + crista + corpo + cabeca + boca + foc + dentes + olho + perna(-90, v) + braco)
+
+def camadas_prehistoria():
+    q = R(31)
+    serra = '<path d="M-120 1180 Q60 940 220 1090 Q380 900 560 1100 Q760 920 920 1080 Q1060 960 1210 1100 V1500 H-120 Z" fill="#5C8F86"/>'
+    mata = '<path d="M-120 1330 ' + "".join(f"q{37} {-q.randint(50,130)} {74} 0 " for _ in range(18)) + 'V1600 H-120 Z" fill="#2F6B4C"/>' + bolas(70, 32, -80, 1160, 1320, 1480, (12, 30), "#3E8259", .8)
+    chao = forma("M-120 1470 Q400 1400 1210 1480 V1960 H-120 Z", "#A9804E", '<path d="M-120 1800 Q500 1700 1210 1800 V1960 H-120 Z" fill="#8A6438"/>' + bolas(150, 33, -80, 1160, 1490, 1900, (3, 9), "#7E5A32", .6) + tracos(50, 34, -80, 1100, 1500, 1890, "#C9A26A", 5, (20, 70), .8)
+                 + varios(30, 35, lambda r: capim(r.choice([r.randint(-20, 260), r.randint(820, 1100)]), r.randint(1500, 1890), r.uniform(.6, 1.2))))
+    return [("ceu", grad("#F29A5A", "#FFE3A8").replace(f'<rect width="{W}"', '<rect x="-100" width="1280"'), NADA, None),
+            ("sol", halo(260, 420, 420, "#FFF6C8", .9) + '<circle cx="260" cy="420" r="112" fill="#FFE27A"/>', NADA, None),
+            ("nuvens", nuvem(230, 640, .9, "#FFF0D8", "#F6CFA0") + nuvem(900, 380, 1.1, "#FFF0D8", "#F6CFA0"), lambda t, h: dict(dx=(t * 22) % 1400 - 300), None),
+            ("ptero", pterodactilo(300, 560, 1.1) + pterodactilo(520, 700, .7), lambda t, h: dict(dx=t * 70 % 1600 - 500, dy=28 * sen(t, .7)), None),
+            ("serra", serra, NADA, None),
+            ("vulcao", vulcao(760, 1140, .9, False), NADA, None),
+            ("fumaca", nuvem(770, 800, .55, "#8A7A80", "#6A5A66"), lambda t, h: dict(dx=60 * ((t * .35) % 1), dy=-190 * ((t * .35) % 1), alfa=math.sin(math.pi * ((t * .35) % 1))), None),
+            ("mata", mata, NADA, None),
+            ("palmas", palmeira(70, 1500, .85) + palmeira(1010, 1480, .72), lambda t, h: dict(rot=1.2 * sen(t, .4)), (540, 1500)),
+            ("chao", chao + pedra(930, 1540, .9, "#8E7C74", "#6B5A56") + pedra(120, 1520, .6, "#8E7C74", "#6B5A56") + osso(820, 1800, 1.2, 18) + osso(260, 1850, .9, -30), NADA, None),
+            ("samambaia_e", samambaia(40, 1640, 1.15), lambda t, h: dict(rot=3 * sen(t, .5)), (40, 1640)),
+            ("samambaia_d", samambaia(1050, 1620, 1.0, "#46A85C", "#2C7A41"), lambda t, h: dict(rot=3 * sen(t, .5, .4)), (1050, 1620))]
+CAMADAS["prehistoria"] = camadas_prehistoria
+CENARIOS["prehistoria"] = lambda: "".join(c[1] for c in camadas_prehistoria())
+OBJETOS.update({"ovo": lambda: (ovo(0, -5), "-130 -285 260 290"), "ovo_rachado": lambda: (ovo(0, -5, 1, True), "-130 -285 260 290"), "frigideira": lambda: (frigideira(0, -5), "-380 -180 760 190"),
+                "frigideira_vazia": lambda: (frigideira(0, -5, 1, False), "-380 -180 760 190"), "cebola": lambda: (cebola(0, -16), "-80 -175 160 180"), "dino": lambda: (dino(0, -6), "-500 -780 1000 790")})

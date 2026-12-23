@@ -2,11 +2,16 @@
 
 30 temas. O próximo vídeo está em [PROXIMO.md](PROXIMO.md).
 
-## Na fila (8)
+## Em produção (1)
 
 | Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
 |---|---|---|---|---|---|
 | Pedrão faz omelete com ovo de dinossauro | ficcao | Voltou 66 milhões de anos e a primeira ideia foi: quanto rende um ovo desses? | A mãe do ovo sente o cheiro de cebola. | floresta | `dinossauros-ovo` |
+
+## Na fila (7)
+
+| Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
+|---|---|---|---|---|---|
 | Pedrão numa casa assombrada com a cozinha cheia | terror | Todo mundo fugiu da casa. Ele ficou porque o fantasma cozinha bem. | O fantasma avisa que o prato principal é ele. | cozinha | `casa-assombrada-cozinha` |
 | Pedrão na Antártida de macacão | natureza | Menos quarenta graus e ele foi de macacão, porque ouviu que lá tinha sorvete de graça. | O gelo embaixo dele racha em volta, em círculo perfeito. | gelo | `antartida-sorvete` |
 | Pedrão na revolta das máquinas | apocalipse | As máquinas se revoltaram e o micro-ondas dele é o chefe. | A contagem do micro-ondas chega em três, dois, um. | oficina | `robos-micro-ondas` |

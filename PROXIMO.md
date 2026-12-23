@@ -3,7 +3,7 @@
 ## Pedrão faz omelete com ovo de dinossauro
 
 - **Código:** `dinossauros-ovo`
-- **Situação:** Na fila
+- **Situação:** Em produção
 - **Categoria:** ficcao
 - **Cenário:** floresta
 - **Gancho:** Voltou 66 milhões de anos e a primeira ideia foi: quanto rende um ovo desses?

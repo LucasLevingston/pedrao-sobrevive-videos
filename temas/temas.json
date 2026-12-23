@@ -1,6 +1,5 @@
 {
  "fila": [
-  "dinossauros-ovo",
   "casa-assombrada-cozinha",
   "antartida-sorvete",
   "robos-micro-ondas",
@@ -138,12 +137,12 @@
    "gancho": "Voltou 66 milhões de anos e a primeira ideia foi: quanto rende um ovo desses?",
    "comida": "Um ovo dá omelete para a semana.",
    "final_em_aberto": "A mãe do ovo sente o cheiro de cebola.",
-   "status": "na_fila",
+   "status": "em_producao",
    "video": null,
    "agendado_para": null,
    "url": null,
    "id_publicacao": null,
-   "obs": ""
+   "obs": "Roteiro e desenhos prontos; falta gravar as vozes (VoiceStudio fora do ar)"
   },
   {
    "id": "deserto-miragem",
