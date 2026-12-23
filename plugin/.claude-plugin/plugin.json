@@ -1,8 +1,15 @@
 {
   "name": "pedrao-sobrevive",
-  "version": "0.1.0",
-  "description": "Cria os vídeos do canal Pedrão Sobrevive: escolhe o próximo tema, escreve, grava a voz por partes, anima o Pedrão, revisa e agenda.",
-  "author": { "name": "Lucas Levingston" },
+  "version": "0.2.0",
+  "description": "Cria os vídeos do canal Pedrão Sobrevive: escolhe o próximo tema, escreve, grava narrador e Pedrão por partes, anima o Pedrão, revisa e agenda.",
+  "author": {
+    "name": "Lucas Levingston"
+  },
   "repository": "https://github.com/LucasLevingston/pedrao-sobrevive-videos",
-  "keywords": ["pedrao", "video", "animacao", "sobrevivencia"]
+  "keywords": [
+    "pedrao",
+    "video",
+    "animacao",
+    "sobrevivencia"
+  ]
 }

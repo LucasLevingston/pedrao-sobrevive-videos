@@ -49,8 +49,8 @@ def cristas(y0, y1, n, seed, claro, escuro):
     """Faixas de onda que crescem conforme chegam perto."""
     r = R(seed); g = ""
     for i in range(n):
-        q = i / max(n - 1, 1); y = y0 + (y1 - y0) * q ** 1.3; l = 60 + 90 * q; am = 6 + 14 * q; x = r.uniform(-l, 0); d = f"M{x:.0f} {y:.0f} "
-        while x < W + l: d += f"q{l/2:.0f} {-am:.0f} {l:.0f} 0 "; x += l
+        q = i / max(n - 1, 1); y = y0 + (y1 - y0) * q ** 1.3; l = 60 + 90 * q; am = 6 + 14 * q; x = -160 - r.uniform(0, l); d = f"M{x:.0f} {y:.0f} "
+        while x < W + 160 + l: d += f"q{l/2:.0f} {-am:.0f} {l:.0f} 0 "; x += l
         g += f'<path d="{d} V{y1+300:.0f} H-200 Z" fill="{escuro}" opacity=".16"/>' + linha(d, 3 + 3 * q, claro, f'opacity="{.35+.35*q:.2f}" stroke-dasharray="{l*1.5:.0f} {l*.8:.0f} {l*.6:.0f} {l:.0f}"')
     return g
 def ceu_noite(seed, ate, livre=lambda x, y: True):
@@ -181,8 +181,8 @@ def geladeira_barco():
             + f'<g transform="rotate(-4 -240 -120)"><rect x="-350" y="-156" width="200" height="62" rx="8" {st("#F1E7D0", 5)}/><text x="-250" y="-108" text-anchor="middle" font-family="Anton" font-size="44" fill="#C9403A">S.S. FOME</text></g>' + f'<circle cx="340" cy="-120" r="16" {st("#C9403A", 4)}/>' + coxinha(226, -76, .4, 12)), "-470 -230 940 240"
 def onda():
     """Água para a frente da cena. Largura maior que a tela para balançar."""
-    topo = "M-700 0 " + "q50 -44 100 0 q50 44 100 0 " * 7; faixa = lambda y, dx: f"M{-700+dx} {y} " + "q50 -44 100 0 q50 44 100 0 " * 7
-    return (forma(topo + "V900 H-700 Z", "#17456A", f'<path d="{topo} V60 H-700 Z" fill="#2B6C97"/><path d="M-700 200 H700 V900 H-700 Z" fill="#103654"/>' + linha(faixa(30, 0), 14, "#5CA4CC") + linha(faixa(84, -60), 8, "#3F82AC") + linha(faixa(140, 30), 7, "#326F98") + linha(faixa(210, -20), 6, "#245C84") + bolas(60, 65, -640, 640, 20, 260, (3, 8), "#CFEAF6", .6) + tracos(40, 66, -640, 600, 40, 500, "#5CA4CC", 5, (30, 90), .5)) + linha(topo, 13, "#EAF7FC") + bolas(60, 67, -640, 640, -24, 18, (5, 12), "#fff", .9)), "-640 -40 1280 900"
+    topo = "M-900 0 " + "q50 -44 100 0 q50 44 100 0 " * 9; faixa = lambda y, dx: f"M{-1000+dx} {y} " + "q50 -44 100 0 q50 44 100 0 " * 11
+    return (forma(topo + "V900 H-900 Z", "#17456A", f'<path d="{topo} V60 H-900 Z" fill="#2B6C97"/><path d="M-900 200 H900 V900 H-900 Z" fill="#103654"/>' + linha(faixa(30, 0), 14, "#5CA4CC") + linha(faixa(84, -60), 8, "#3F82AC") + linha(faixa(140, 30), 7, "#326F98") + linha(faixa(210, -20), 6, "#245C84") + bolas(84, 65, -880, 880, 20, 260, (3, 8), "#CFEAF6", .6) + tracos(40, 66, -880, 840, 40, 500, "#5CA4CC", 5, (30, 90), .5)) + linha(topo, 13, "#EAF7FC") + bolas(84, 67, -880, 880, -24, 18, (5, 12), "#fff", .9)), "-840 -40 1680 900"
 def navio():
     return (halo(-100, -70, 110, "#FFE98A", .7) + forma("M-120 -44 H120 L92 0 H-96 Z", "#2B2F4A", '<path d="M-130 -18 H130 V10 H-130 Z" fill="#C9403A"/>' + linha("M-104 -30 H104", 4, "#F1E7D0")) + f'<rect x="-60" y="-82" width="110" height="40" {st("#F1E7D0")}/><rect x="4" y="-112" width="30" height="32" {st("#C9403A")}/><path d="M4 -100 h30" stroke="#fff" stroke-width="7"/>' + "".join(f'<circle cx="{x}" cy="-62" r="8" fill="#FFD84A" stroke="{INK}" stroke-width="3"/>' for x in (-40, -10, 20))
             + linha("M-78 -44 V-112 M-78 -108 L-20 -84 M70 -44 V-70 M90 -44 V-64 M60 -70 H104", 4) + '<circle cx="-100" cy="-70" r="13" fill="#FFF3B8"/><path d="M18 -116 q-10 -10 4 -10" stroke="#C3CBD6" stroke-width="7" fill="none" stroke-linecap="round"/>'), "-210 -180 340 186"
@@ -216,9 +216,9 @@ def destroco(x, y, s=1):
                   + '<path d="M60 -110 L96 -124 L120 -96 L140 -84 L112 -62 L92 -40 L70 -62 L44 -74 Z" fill="#20140C" stroke="#5A3A1E" stroke-width="5"/>' + '<path d="M-400 -14 Q-300 -56 -220 -22 Q-140 -50 -60 -18 Q30 -46 210 -10 V20 H-400 Z" fill="#5E8F48" opacity=".85"/>' + bolas(60, 97, -320, 180, -40, -4, (3, 8), "#8FC06A", .9) + "".join(f'<circle cx="{x}" cy="{y}" r="8" fill="#D9D3C4" stroke="#7A7468" stroke-width="3"/><circle cx="{x}" cy="{y}" r="3" fill="#5A5548"/>' for x, y in [(-280, -52), (-262, -44), (-268, -64), (-20, -48), (-4, -56), (150, -30)]))
     vela = forma("M-90 -560 Q60 -540 130 -400 L96 -390 L112 -340 L70 -350 L60 -300 L20 -330 L-90 -290 Z", "#F1E7D0", linha("M-90 -470 Q20 -460 90 -430 M-90 -390 Q0 -380 60 -360", 4, "#CDBE9A") + '<path d="M-20 -470 h60 v44 h-60 Z" fill="#C9403A"/>' + linha("M-26 -478 l10 10 M36 -478 l8 -8 M-26 -420 l8 8", 4, "#4E2E18") + tracos(40, 98, -90, 110, -540, -310, "#D9CBA6", 3, (14, 40), .9) + costura_vela())
     return _g(x, y, s, f'<path d="M-104 -160 L-96 -620 L-78 -620 L-74 -160 Z" {st("#7A4A2B")}/>' + linha("M-90 -600 L-330 -200 M-84 -600 L140 -190", 4, "#CDBE9A") + linha("M-86 -600 L-330 -200 M-84 -600 L140 -190", 2) + vela + casco + "".join(f'<circle cx="{a}" cy="-112" r="24" {st("#E3B23C", 5)}/><circle cx="{a}" cy="-112" r="15" fill="#1D2A3A" stroke="{INK}" stroke-width="4"/>' for a in (-220, -120, -20)) + linha("M-330 -190 q-30 60 -10 120 q10 40 -20 60", 9, "#CDBE9A") + capim(-290, 6, 1) + capim(150, 8, 1.1) + '<ellipse cx="-60" cy="6" rx="300" ry="16" fill="#000" opacity=".16"/>', -5)
-def vulcao(x, y, s=1):
+def vulcao(x, y, s=1, fumaca=True):
     fum = "".join(nuvem(a, b, e, "#8A8494", "#6A6474") for a, b, e in [(10, -360, .5), (50, -430, .7), (120, -520, .95), (240, -590, 1.2)])
-    return _g(x, y, s, fum + forma("M-330 0 Q-150 -90 -70 -300 L-40 -288 L-10 -304 L30 -290 L66 -300 Q150 -90 330 0 Z", "#7C6A66", '<path d="M20 -310 Q60 -120 40 10 H340 V-310 Z" fill="#5C4C4C"/><path d="M-70 -304 L66 -304 Q74 -260 50 -250 Q48 -180 26 -170 Q20 -220 4 -226 Q-4 -120 -26 -90 Q-34 -180 -40 -236 Q-64 -240 -70 -304 Z" fill="#E8582A"/><path d="M-50 -300 H48 Q44 -268 20 -262 Q-20 -250 -44 -270 Z" fill="#FFB03A"/><path d="M-340 10 Q-260 -70 -170 -40 Q-100 -90 -20 -50 Q80 -100 160 -46 Q260 -70 340 10 Z" fill="#3E8A5E"/>' + bolas(60, 74, -300, 300, -46, 0, (8, 18), "#5DAA76", .8) + linha("M-110 -140 l-20 50 M110 -160 l24 60 M-140 -80 l-20 30 M90 -90 l10 40", 5, "#4A3C3C") + (lambda q: linha(" ".join(f"M{(x:=q.uniform(-230,200)):.0f} {-(300-abs(x)*1.0)*q.uniform(.25,.85):.0f} l{x/22+q.uniform(-4,4):.0f} {q.uniform(14,34):.0f}" for _ in range(70)), 3.5, "#A08E88", 'opacity=".6"') + linha(" ".join(f"M{(x:=q.uniform(-200,230)):.0f} {-(300-abs(x)*1.0)*q.uniform(.25,.85):.0f} l{x/22+q.uniform(-4,4):.0f} {q.uniform(14,34):.0f}" for _ in range(60)), 3.5, "#453838", 'opacity=".7"'))(R(99)) + linha("M-56 -280 Q-48 -250 -34 -236 M10 -262 Q14 -230 24 -200 M-30 -200 Q-26 -160 -22 -120 M36 -290 Q44 -272 42 -258", 6, "#FFB03A"), 6) + bolas(9, 75, -60, 70, -400, -310, (4, 9), "#FFB03A"))
+    return _g(x, y, s, (fum if fumaca else "") + forma("M-330 0 Q-150 -90 -70 -300 L-40 -288 L-10 -304 L30 -290 L66 -300 Q150 -90 330 0 Z", "#7C6A66", '<path d="M20 -310 Q60 -120 40 10 H340 V-310 Z" fill="#5C4C4C"/><path d="M-70 -304 L66 -304 Q74 -260 50 -250 Q48 -180 26 -170 Q20 -220 4 -226 Q-4 -120 -26 -90 Q-34 -180 -40 -236 Q-64 -240 -70 -304 Z" fill="#E8582A"/><path d="M-50 -300 H48 Q44 -268 20 -262 Q-20 -250 -44 -270 Z" fill="#FFB03A"/><path d="M-340 10 Q-260 -70 -170 -40 Q-100 -90 -20 -50 Q80 -100 160 -46 Q260 -70 340 10 Z" fill="#3E8A5E"/>' + bolas(60, 74, -300, 300, -46, 0, (8, 18), "#5DAA76", .8) + linha("M-110 -140 l-20 50 M110 -160 l24 60 M-140 -80 l-20 30 M90 -90 l10 40", 5, "#4A3C3C") + (lambda q: linha(" ".join(f"M{(x:=q.uniform(-230,200)):.0f} {-(300-abs(x)*1.0)*q.uniform(.25,.85):.0f} l{x/22+q.uniform(-4,4):.0f} {q.uniform(14,34):.0f}" for _ in range(70)), 3.5, "#A08E88", 'opacity=".6"') + linha(" ".join(f"M{(x:=q.uniform(-200,230)):.0f} {-(300-abs(x)*1.0)*q.uniform(.25,.85):.0f} l{x/22+q.uniform(-4,4):.0f} {q.uniform(14,34):.0f}" for _ in range(60)), 3.5, "#453838", 'opacity=".7"'))(R(99)) + linha("M-56 -280 Q-48 -250 -34 -236 M10 -262 Q14 -230 24 -200 M-30 -200 Q-26 -160 -22 -120 M36 -290 Q44 -272 42 -258", 6, "#FFB03A"), 6) + bolas(9, 75, -60, 70, -400, -310, (4, 9), "#FFB03A"))
 def varal(x, y, s=1):
     roupa = forma("M-60 0 H-20 L0 24 L20 0 H60 L92 60 L62 74 L52 52 V170 L60 250 H14 L0 180 L-14 250 H-60 L-52 170 V52 L-62 74 L-92 60 Z", "#3F6FA8", '<path d="M14 -4 H100 V260 H20 Z" fill="#2D5383"/>' + linha("M0 26 V170 M-52 150 H52", 4, "#A9C8EC") + '<rect x="-46" y="70" width="36" height="16" fill="#F1E7D0"/>', 5)
     return _g(x, y, s, "".join(f'<rect x="{a}" y="-330" width="18" height="336" {st("#8A5E34", 5)}/>' for a in (-220, 202)) + linha("M-212 -314 Q0 -270 212 -314", 5) + _g(-60, -286, .92, roupa) + _g(110, -298, 1, forma("M-36 0 H36 L30 60 Q0 44 -30 60 Z", "#F1E7D0", '<g fill="#C9403A"><circle cx="-14" cy="22" r="7"/><circle cx="14" cy="24" r="7"/><circle cx="0" cy="8" r="6"/></g>', 5)) + "".join(f'<rect x="{a}" y="{b}" width="9" height="24" {st("#E3B23C", 3)}/>' for a, b in [(-108, -304), (-22, -298), (82, -308), (132, -312)]))
@@ -246,6 +246,122 @@ CENARIOS = {f.__name__: f for f in (ilha, ilha_noite, mar_noite, floresta, gelo,
 
 OBJETOS = {"geladeira_vazia": geladeira_vazia, "geladeira_barco": geladeira_barco, "onda": onda, "navio": navio, "geladeira": geladeira, "geladeira_fechada": lambda: geladeira(False), "fogueira": fogueira, "barbatana": barbatana,
            "coxinha": lambda: (coxinha(0, -64), "-60 -132 120 136"), "chave": lambda: (chave(0, -108), "-50 -232 100 234")}
+
+# ================================================================== cenários em camadas (animados)
+# Cada camada: (nome, desenho, movimento(t, h) -> dict(dx, dy, rot, alfa), pivô, largura_extra). h = hora: 0 dia, 1 noite.
+sen = lambda t, hz, f=0: math.sin(2 * math.pi * (hz * t + f))
+NADA = lambda t, h: {}
+def _raios(): return "".join(f'<path d="M850 330 L{850+1700*math.cos(a):.0f} {330+1700*math.sin(a):.0f} L{850+1700*math.cos(a+.09):.0f} {330+1700*math.sin(a+.09):.0f} Z" fill="#fff" opacity=".12"/>' for a in [i * .4189 for i in range(15)])
+def _brilho_mar(c, y0): return "".join(f'<rect x="{850-w/2+o}" y="{y0+k*22}" width="{w}" height="8" rx="4" fill="{c}" opacity=".8"/>' for k, (w, o) in enumerate([(190, 0), (130, 10), (220, -8), (100, 14), (170, -10), (80, 6)]))
+def _noite(y): return [("noite", f'<rect x="-100" width="1280" height="{H}" fill="#0E1535"/>' + ceu_noite(5, y), lambda t, h: dict(alfa=h), None),
+                       ("estrelas", bolas(26, 77, 0, W, 40, y - 60, (3, 6), "#fff"), lambda t, h: dict(alfa=h * (.5 + .5 * sen(t, .9))), None),
+                       ("lua", lua(850, 330, 108), lambda t, h: dict(dy=(1 - h) * 760, alfa=min(1, h * 3)), None)]
+def _mar(y, cor, escuro, claro, fundo):
+    return [("mar", f'<rect x="-100" y="{y}" width="1280" height="960" fill="{cor}"/><rect x="-100" y="{y}" width="1280" height="34" fill="{claro}"/>', NADA, None),
+            ("ondas_a", cristas(y + 20, y + fundo, 6, 31, "#D8F6FA", escuro), lambda t, h: dict(dx=60 * sen(t, .22), dy=7 * sen(t, .45)), None),
+            ("ondas_b", cristas(y + 50, y + fundo, 5, 39, "#BFE9F2", escuro), lambda t, h: dict(dx=-70 * sen(t, .19, .2), dy=8 * sen(t, .4, .3)), None)]
+def camadas_ilha():
+    ondas = lambda y: f'<path d="M-120 {y+20} Q80 {y-34} 160 {y-8} Q260 {y-64} 380 {y-38} Q500 {y-56} 620 {y-26} Q740 {y-24} 840 {y-4} Q980 {y-28} 1200 {y-58} V1960 H-120 Z" fill="#fff"/>'
+    areia = ('<path d="M-120 1450 Q300 1340 620 1400 Q900 1440 1210 1350 V1440 Q900 1500 620 1462 Q300 1410 -120 1520 Z" fill="#CFA562"/><path d="M-120 1800 Q500 1690 1210 1790 V1960 H-120 Z" fill="#DDB56C"/>'
+             + bolas(260, 21, -80, 1160, 1480, 1910, (1.5, 3.5), "#B98D48", .75) + bolas(120, 22, -80, 1160, 1480, 1910, (1.5, 3), "#FFF0C2", .9) + tracos(40, 23, -80, 1120, 1500, 1890, "#C99E55", 5, (40, 120), .7))
+    return ([("ceu", grad("#2F9BDB", "#D5F1F3").replace(f'<rect width="{W}"', '<rect x="-100" width="1280"'), NADA, None),
+             ("tarde", grad("#7A3E8E", "#FFB35C").replace(f'<rect width="{W}"', '<rect x="-100" width="1280"'), lambda t, h: dict(alfa=max(0, 1 - abs(h - .45) / .4)), None),
+             ("raios", _raios(), lambda t, h: dict(rot=t * 5, alfa=1 - min(1, h * 2)), (850, 330)),
+             ("sol", halo(850, 330, 420, "#FFF6C8", .9) + '<circle cx="850" cy="330" r="104" fill="#FFE27A"/><circle cx="836" cy="316" r="78" fill="#FFF0AE"/>', lambda t, h: dict(dy=h * 900, alfa=1 if h < .9 else 0), None)]
+            + _noite(900) +
+            [("nuvens_a", nuvem(230, 420, 1.15) + nuvem(980, 800, .55), lambda t, h: dict(dx=(t * 26) % 1300 - 160, alfa=1 - .75 * h), None),
+             ("nuvens_b", nuvem(660, 640, .72) + nuvem(-40, 760, .6), lambda t, h: dict(dx=(t * 14) % 900 - 60, alfa=1 - .75 * h), None),
+             ("gaivotas", gaivota(480, 330, 1.1) + gaivota(580, 390, .7) + gaivota(400, 560, .6), lambda t, h: dict(dx=t * 48 % 1400 - 400, dy=22 * sen(t, .8), alfa=1 - h), None),
+             ("fumaca_a", nuvem(566, 740, .32, "#8A8494", "#6A6474"), lambda t, h: dict(dx=30 * (t * .5 % 1), dy=-150 * (t * .5 % 1), alfa=math.sin(math.pi * (t * .5 % 1))), None),
+             ("fumaca_b", nuvem(590, 720, .44, "#8A8494", "#6A6474"), lambda t, h: dict(dx=60 * ((t * .5 + .5) % 1), dy=-190 * ((t * .5 + .5) % 1), alfa=math.sin(math.pi * ((t * .5 + .5) % 1))), None),
+             ("vulcao", vulcao(560, 966, .62, False), lambda t, h: dict(dx=2 * sen(t, 6)), None)]
+            + _mar(960, "#1F86AE", "#0F5C80", "#59C0D6", 390)
+            + [("brilho", _brilho_mar("#FFF6C8", 974), lambda t, h: dict(dx=14 * sen(t, .9), alfa=.55 + .45 * sen(t, 1.3)), None),
+               ("espuma_a", ondas(1404).replace('"#fff"', '"#8FDCE6"'), lambda t, h: dict(dy=16 * sen(t, .33) - 8), None),
+               ("espuma_b", ondas(1432) + bolas(46, 24, -60, 1140, 1392, 1430, (4, 10), "#fff", .85), lambda t, h: dict(dy=13 * sen(t, .33, .12), dx=12 * sen(t, .2)), None),
+               ("areia", forma("M-120 1450 Q300 1340 620 1400 Q900 1440 1210 1350 V1960 H-120 Z", "#F0D08D", areia) + pedra(985, 1500, .95) + pedra(880, 1492, .42, "#A09DA8") + concha(300, 1770, 1, -14) + concha(720, 1842, .8, 20, "#F1DDB8") + estrela(930, 1740, 1.05, 14), NADA, None),
+               ("palmeira", palmeira(110, 1540, 1.2) + papagaio(262, 800, .8), lambda t, h: dict(rot=1.5 * sen(t, .35) + .5 * sen(t, .9)), (110, 1540)),
+               ("caranguejo", caranguejo(150, 1780, .95), lambda t, h: dict(dx=150 * sen(t, .16) + 6 * sen(t, 4), dy=-abs(9 * sen(t, 4)), rot=5 * sen(t, 4)), (150, 1780)),
+               ("escuro", f'<rect x="-100" y="900" width="1280" height="1020" fill="#111845"/>', lambda t, h: dict(alfa=.62 * h), None)])
+def camadas_mar():
+    return ([("ceu", grad("#0E1535", "#44669A").replace(f'<rect width="{W}"', '<rect x="-100" width="1280"'), NADA, None)] + _noite(980)[1:] +
+            [("estrelas_fixas", ceu_noite(5, 980), NADA, None),
+             ("nuvens_a", nuvem(200, 700, 1.1, "#3C5388", "#2C4072") + nuvem(1040, 640, .7, "#3C5388", "#2C4072"), lambda t, h: dict(dx=(t * 30) % 1400 - 200), None),
+             ("nuvens_b", nuvem(700, 860, .9, "#48629A", "#33497F"), lambda t, h: dict(dx=(t * -18) % 1300 - 700), None),
+             ("terra", '<path d="M-120 1084 Q60 1040 150 1058 Q230 1010 330 1060 Q400 1050 460 1084 Z" fill="#182A4C"/>', NADA, None)]
+            + _mar(1080, "#174A70", "#0A2C4A", "#4C8DB4", 760) + [("brilho", _brilho_mar("#F6F0CF", 1094), lambda t, h: dict(dx=16 * sen(t, .8), alfa=.55 + .45 * sen(t, 1.2)), None)])
+def camadas_fundo_mar():
+    r = R(55); alga = lambda x, e: "".join(f'<path transform="translate({x+k*26} 1900) scale({e})" d="M0 0 Q-50 -120 0 -240 Q50 -360 0 -500 Q10 -350 34 -240 Q-6 -120 30 0 Z" fill="{c}" stroke="{INK}" stroke-width="6"/>' for k, c in enumerate(["#1E6B52", "#2A8463", "#1A5B47"]))
+    feixe = "".join(f'<path d="M{x} -20 L{x+90} -20 L{x+260} 1500 L{x-60} 1500 Z" fill="#DDF6FF" opacity=".10"/>' for x in (60, 330, 620, 860))
+    peixe = lambda x, y, e, c: f'<g transform="translate({x} {y}) scale({e})">' + forma("M-60 0 Q-20 -44 40 -10 L76 -34 V34 L40 10 Q-20 44 -60 0 Z", c, linha("M-10 -18 q12 18 0 36 M12 -14 q12 14 0 28", 4, "#fff") + f'<circle cx="-36" cy="-4" r="6" fill="{INK}"/>', 5) + '</g>'
+    return [("agua", grad("#2B7FA8", "#07223E").replace(f'<rect width="{W}"', '<rect x="-100" width="1280"'), NADA, None),
+            ("luz", feixe, lambda t, h: dict(dx=60 * sen(t, .15), alfa=.7 + .3 * sen(t, .4)), None),
+            ("morros", '<path d="M-120 1700 Q100 1480 300 1640 Q480 1420 720 1620 Q900 1500 1200 1660 V1960 H-120 Z" fill="#0C3352"/>', NADA, None),
+            ("cardume_a", peixe(300, 900, .7, "#E58A3A") + peixe(420, 960, .55, "#E58A3A") + peixe(390, 850, .5, "#E3B23C"), lambda t, h: dict(dx=1100 - (t * 210) % 1900, dy=26 * sen(t, .7)), None),
+            ("areia", forma("M-120 1800 Q300 1720 620 1780 Q900 1820 1210 1750 V1960 H-120 Z", "#8E8A6A", bolas(120, 56, -80, 1160, 1800, 1910, (2, 5), "#6E6A50")) + bau(860, 1850, .8) + pedra(260, 1850, .8, "#5F6E74", "#47555C"), NADA, None),
+            ("alga_a", alga(60, 1), lambda t, h: dict(rot=5 * sen(t, .3)), (90, 1900)), ("alga_b", alga(960, .8), lambda t, h: dict(rot=-6 * sen(t, .27, .2)), (990, 1900)),
+            ("bolhas_a", "".join(f'<circle cx="{r.randint(0,1080)}" cy="{r.randint(0,1900)}" r="{r.randint(6,20)}" fill="#fff" fill-opacity=".12" stroke="#CFEAF6" stroke-width="4"/>' for _ in range(22)), lambda t, h: dict(dy=-(t * 260) % 1920 - 1920, dx=14 * sen(t, .6)), None),
+            ("bolhas_b", "".join(f'<circle cx="{r.randint(0,1080)}" cy="{r.randint(0,1900)}" r="{r.randint(6,20)}" fill="#fff" fill-opacity=".12" stroke="#CFEAF6" stroke-width="4"/>' for _ in range(22)), lambda t, h: dict(dy=-(t * 260) % 1920, dx=14 * sen(t, .6)), None)]
+def camadas_dentro_geladeira():
+    """Câmera dentro da geladeira, olhando para fora: a comida fica na frente."""
+    il = camadas_ilha(); nomes = {"ceu", "raios", "sol", "nuvens_a", "nuvens_b", "mar", "ondas_a", "ondas_b", "espuma_b", "areia"}
+    return [c for c in il if c[0] in nomes]
+def moldura_geladeira(cheia=True):
+    pr = lambda y: f'<rect x="-20" y="{y}" width="1120" height="34" fill="#BFE0EA" stroke="{INK}" stroke-width="8"/><path d="M0 {y+10} H1080" stroke="#fff" stroke-width="5"/>'
+    c = (f'<path d="M-100 -100 H1180 V2020 H-100 Z M96 120 V1800 H984 V120 Z" fill="#FFF3C2" fill-rule="evenodd"/><path d="M96 120 H984 V1800 H96 Z" fill="none" stroke="{INK}" stroke-width="12"/><path d="M-100 -100 L96 120 V1800 L-100 2020 Z" fill="#E9D79A"/><path d="M1180 -100 L984 120 V1800 L1180 2020 Z" fill="#E9D79A"/>'
+         + linha("M-100 -100 L96 120 M1180 -100 L984 120 M-100 2020 L96 1800 M1180 2020 L984 1800", 10) + f'<rect x="380" y="30" width="320" height="56" rx="26" fill="#FFE27A" stroke="{INK}" stroke-width="9"/>' + "".join(f'<path d="M{x} 124 v{l}" stroke="#D9F1F7" stroke-width="14" stroke-linecap="round"/>' for x, l in [(150, 40), (210, 70), (820, 60), (900, 36)]) + pr(1560))
+    if cheia: c += coxinha(150, 1470, 1.7, -4) + coxinha(330, 1476, 1.6, 5) + coxinha(910, 1470, 1.7, 4) + f'<g transform="translate(740 1560) scale(1.9)"><path d="M-20 0 V-74 L-10 -92 H10 L20 -74 V0 Z" {st("#fff", 4)}/><rect x="-18" y="-56" width="36" height="30" fill="#3F6FA8"/></g>' + coxinha(180, 1790, 1.5, 6) + "".join(f'<circle cx="{x}" cy="1816" r="62" {st(k)}/><path d="M{x-28} 1790 q14 -22 36 -18" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>' for x, k in [(470, "#C9403A"), (600, "#C9403A"), (730, "#E58A3A")]) + coxinha(900, 1800, 1.4, -8)
+    else: c += "".join(f'<circle cx="{x}" cy="{y}" r="9" fill="#D98A33" stroke="{INK}" stroke-width="4"/>' for x, y in [(200, 1550), (260, 1554), (540, 1550), (860, 1552), (420, 1860), (700, 1870)]) + f'<path d="M96 120 L240 260 M96 200 L190 290 M96 120 Q230 150 260 280 M96 170 Q180 190 200 300" stroke="#A9A3AD" stroke-width="5" fill="none"/>'
+    return c
+
+def pao(x, y, s=1):
+    return f'<g transform="translate({x} {y}) scale({s})">' + forma("M-70 0 Q-92 -20 -78 -46 Q-40 -84 0 -80 Q44 -84 80 -46 Q94 -18 70 0 Z", "#D98F3E", '<path d="M10 -90 Q70 -50 60 10 H110 V-100 Z" fill="#B56F28"/>') + linha("M-46 -52 q16 8 18 30 M-8 -66 q16 10 16 34 M32 -58 q14 8 14 28", 8, "#F6CC80") + '</g>'
+def zumbi(x, y, s=1, roupa="#6D5A86", avental=False):
+    """Zumbi bobo, de desenho: verde, olheiras e um olho maior que o outro."""
+    return (f'<g transform="translate({x} {y}) scale({s})">' + forma("M-86 0 Q-104 -190 -60 -240 L60 -240 Q104 -190 86 0 Z", roupa, linha("M-60 -40 l20 -16 l8 22 M30 -90 l24 14", 5, INK))
+            + (forma("M-52 -210 H52 L68 0 H-68 Z", "#F4F1EA", linha("M-34 -96 H34 M-20 -210 q20 30 40 0", 6, INK)) if avental else "")
+            + forma("M-70 -218 L-160 -250 L-170 -214 L-74 -176 Z", "#8FBF6A") + forma("M70 -218 L162 -262 L176 -226 L76 -176 Z", "#8FBF6A")
+            + forma("M-78 -330 Q-78 -420 0 -420 Q82 -420 78 -330 Q76 -240 0 -234 Q-76 -240 -78 -330 Z", "#9CCB72", '<path d="M24 -430 Q90 -360 40 -230 H100 V-430 Z" fill="#7FAE5A"/>')
+            + linha("M-40 -418 q-6 -26 -24 -30 M0 -420 q4 -30 22 -34 M30 -414 q18 -22 36 -18", 7, INK)
+            + f'<circle cx="-30" cy="-344" r="26" {st("#F4F1C8", 6)}/><circle cx="34" cy="-340" r="17" {st("#F4F1C8", 6)}/><circle cx="-26" cy="-340" r="7" fill="{INK}"/><circle cx="32" cy="-338" r="5" fill="{INK}"/>'
+            + forma("M-44 -286 Q0 -262 46 -290 Q30 -240 -4 -246 Q-36 -250 -44 -286 Z", "#3B2334") + '<path d="M-22 -276 l8 16 l10 -14 M14 -272 l8 14 l10 -18" fill="#F4F1C8"/>'
+            + (forma("M-70 -404 Q-110 -470 -46 -474 Q-34 -520 4 -500 Q50 -522 56 -474 Q112 -466 70 -404 Z", "#FFFFFF") if avental else "") + '</g>')
+
+def camadas_padaria():
+    parede = (f'<rect x="-100" width="1280" height="{H}" fill="#E8C99A"/>' + "".join(f'<rect x="{x}" y="0" width="60" height="1560" fill="#E0BB86"/>' for x in range(-100, 1200, 150)))
+    rua = '<rect x="150" y="300" width="780" height="620" fill="#2A2350"/>' + bolas(30, 61, 160, 920, 310, 560, (2, 4), "#DCE6FF") + lua(780, 420, 56) + '<path d="M150 760 V640 h120 V560 h130 V690 h150 V600 h110 V720 h130 V650 h140 V920 H150 Z" fill="#191532"/>'
+    moldura = (forma("M130 280 H950 V300 H150 V920 H930 V300 H950 V940 H130 Z", "#8A4F2C") + linha("M540 300 V920 M150 600 H930", 22, "#8A4F2C")
+               + forma("M-100 940 H1180 V1000 H-100 Z", "#A9673A") + "".join(f'<path d="M{x} 210 q54 90 108 0 Z" fill="{"#C9403A" if (x // 108) % 2 else "#F4EBD8"}" stroke="{INK}" stroke-width="6"/>' for x in range(-108, 1188, 108)))
+    prat = lambda x, y: forma(f"M{x} {y} H{x+290} V{y+22} H{x} Z", "#8A4F2C") + "".join(pao(x + 55 + k * 90, y, .55) for k in range(3))
+    balcao = (forma("M-100 1330 H1180 V1960 H-100 Z", "#9C5B33", "".join(linha(f"M{x} 1350 V1960", 5, "#7A4224") for x in range(-40, 1180, 160))) + forma("M-100 1300 H1180 V1352 H-100 Z", "#E9D9B8"))
+    forno = (forma("M760 1000 H1110 V1300 H760 Z", METAL, f'<path d="M1030 990 H1130 V1320 H1030 Z" fill="{METAL_S}"/>') + forma("M800 1070 H1030 V1240 H800 Z", "#3B1C14") + linha("M810 1040 H1020", 14, INK))
+    balcao += (forma("M-100 1580 H1180 V1960 H-100 Z", "#D9B98C") + "".join(f'<path d="M{x + (k % 2) * 100} {1584 + k * 76} h100 v76 h-100 Z" fill="#B9553F"/>' for k in range(5) for x in range(-100, 1180, 200)) + linha("M-100 1580 H1180", 10, INK)
+               + forma("M400 1400 H780 V1500 H400 Z", "#F4EBD8", linha("M430 1430 H750 M460 1466 H720", 9, "#C9403A")) + bolas(60, 63, -80, 1160, 1600, 1900, (2, 4), "#FFF4DC", .8))
+    cesta = forma("M40 1300 L70 1200 H330 L360 1300 Z", "#B9813F", linha("M90 1220 l30 80 M150 1215 l30 85 M220 1215 l30 85 M290 1220 l20 80", 5, "#8A5A24")) + "".join(pao(x, y, .8) for x, y in [(130, 1210), (260, 1205), (195, 1180)])
+    return ([("parede", parede, NADA, None), ("rua", rua, NADA, None),
+             ("zumbi_a", zumbi(0, 930, .95), lambda t, h: dict(dx=(t * 62) % 1000 + 20, dy=-abs(14 * sen(t, 1.1)), rot=4 * sen(t, .55)), (0, 930)),
+             ("zumbi_b", zumbi(1080, 950, 1.15, "#4E7A80"), lambda t, h: dict(dx=-((t * 44) % 960), dy=-abs(12 * sen(t, .9, .4)), rot=-4 * sen(t, .45)), (1080, 950)),
+             ("moldura", moldura + prat(-60, 1120) + prat(330, 1120), NADA, None),
+             ("lampada", linha("M540 -40 V190", 8, INK) + halo(540, 250, 300, "#FFE9A8", .75) + forma("M470 230 Q540 150 610 230 Z", "#3E6E5A") + '<circle cx="540" cy="246" r="30" fill="#FFF3B8"/>', lambda t, h: dict(rot=6 * sen(t, .4)), (540, -40)),
+             ("forno", forno, lambda t, h: dict(dx=2.5 * sen(t, 7)), None),
+             ("brasa", halo(915, 1155, 190, "#FF8A3C", .95) + forma("M820 1220 Q850 1130 880 1190 Q900 1100 940 1180 Q970 1130 1010 1220 Z", "#FFA23C"), lambda t, h: dict(alfa=.7 + .3 * sen(t, 2.3)), None),
+             ("vapor_a", nuvem(890, 960, .3, "#F4F1EA", "#D8D2C6"), lambda t, h: dict(dx=40 * (t * .4 % 1), dy=-260 * (t * .4 % 1), alfa=.8 * math.sin(math.pi * (t * .4 % 1))), None),
+             ("vapor_b", nuvem(940, 960, .24, "#F4F1EA", "#D8D2C6"), lambda t, h: dict(dx=-50 * ((t * .4 + .5) % 1), dy=-280 * ((t * .4 + .5) % 1), alfa=.8 * math.sin(math.pi * ((t * .4 + .5) % 1))), None),
+             ("balcao", balcao + cesta, NADA, None),
+             ("alerta", '<rect x="-100" width="1280" height="1920" fill="#C9201F"/>', lambda t, h: dict(alfa=.28 * h * max(0, sen(t, 1.6))), None)])
+
+CAMADAS = {"padaria": camadas_padaria, "ilha": camadas_ilha, "mar_noite": camadas_mar, "fundo_mar": camadas_fundo_mar, "dentro_geladeira": camadas_dentro_geladeira}
+
+def tubarao():
+    """Olhando para a direita, boca aberta."""
+    corpo = "M-330 -60 Q-200 -200 60 -190 Q230 -180 330 -110 L250 -70 L330 -10 Q200 60 20 50 Q-190 40 -330 -60 Z"
+    return (forma("M-300 -70 L-440 -190 Q-400 -70 -430 50 Z", "#5E7486", '<path d="M-460 -60 H-280 V70 H-460 Z" fill="#46596A"/>') + forma("M-60 -170 Q-20 -300 90 -330 Q60 -240 90 -180 Z", "#5E7486", '<path d="M30 -340 H110 V-160 H50 Z" fill="#46596A"/>')
+            + forma(corpo, "#6E879A", '<path d="M-340 -40 Q-100 0 60 -10 Q200 -20 340 -60 V80 H-340 Z" fill="#E6EDF0"/><path d="M-260 -110 Q-80 -186 100 -174" fill="none" stroke="#9CB4C4" stroke-width="12" stroke-linecap="round"/>' + tracos(40, 101, -240, 180, -170, -60, "#55697A", 4, (10, 26)) + linha("M110 -110 q-16 40 0 84 M86 -108 q-16 40 0 80 M62 -106 q-16 38 0 76", 6, "#46596A"))
+            + f'<path d="M330 -110 L170 -70 L330 -10 Q290 10 250 20 L150 -66 L270 -140 Z" fill="#7A1F2B" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>' + "".join(f'<path d="M{x} {y} l12 {q*26} l14 {-q*20} Z" fill="#fff" stroke="{INK}" stroke-width="3"/>' for x, y, q in [(214, -106, 1), (244, -118, 1), (274, -124, 1), (300, -120, 1), (210, -30, -1), (240, -12, -1), (268, 0, -1)])
+            + f'<circle cx="196" cy="-140" r="19" fill="#fff" stroke="{INK}" stroke-width="5"/><circle cx="202" cy="-138" r="8"/>' + linha("M172 -166 L218 -154", 9) + forma("M-20 20 Q-60 100 -130 120 Q-90 50 -100 20 Z", "#5E7486", "")), "-470 -350 830 490"
+OBJETOS.update({"tubarao": tubarao, "moldura_cheia": lambda: (moldura_geladeira(), "0 0 1080 1920"), "moldura_vazia": lambda: (moldura_geladeira(False), "0 0 1080 1920")})
+OBJETOS.update({"pao": lambda: (pao(0, -4), "-100 -100 200 100"), "zumbi": lambda: (zumbi(0, -4), "-190 -470 390 470"), "zumbi_padeiro": lambda: (zumbi(0, -4, 1, avental=True), "-190 -540 390 540"), "zumbi_b": lambda: (zumbi(0, -4, 1, "#4E7A80"), "-190 -470 390 470")})
+for _n in ("padaria", "fundo_mar", "dentro_geladeira"): CENARIOS[_n] = lambda n=_n: "".join(c[1] for c in CAMADAS[n]())
 
 def svg(ident):
     tipo, nome = ident.split(":")[:2]

@@ -127,6 +127,12 @@ def _sobr(cx, cy, e, lado):
     d = "M-32 5 Q-26 -13 0 -14 Q26 -13 33 3 Q16 -1 0 2 Q-16 3 -32 5 Z"
     return f'<g transform="translate({cx} {cy - 47 + dy}) rotate({a * -lado}) scale({-lado} 1)"><path d="{d}" {st(PELO, 5)}/>' + linha("M-22 0 l6 -8 M-10 -3 l5 -8 M3 -4 l5 -7 M15 -3 l6 -6", 2.4, PELO_L) + '</g>'
 
+def boca_fala(n):
+    """Boca aberta de 0 a 1, para falar e mastigar."""
+    h = 8 + 58 * n; w = 40 + 10 * n
+    dentes = f'<path d="M-60 -20 H60 V{2 + 8*n:.1f} Q0 {8 + 10*n:.1f} -60 {2 + 8*n:.1f} Z" fill="#fff"/>' if n > .25 else ""
+    return forma(f"M{-w:.1f} -4 Q0 {4 - 10*n:.1f} {w:.1f} -4 Q{w*.95:.1f} {h:.1f} 0 {h + 4:.1f} Q{-w*.95:.1f} {h:.1f} {-w:.1f} -4 Z", "#5A1622", dentes + f'<ellipse cx="0" cy="{h:.1f}" rx="28" ry="{6 + 12*n:.1f}" fill="#E2646C"/>', 6)
+
 def _boca(tipo, x=0, y=84):
     """Boca no meio da barba. O bigode é desenhado depois, por cima."""
     esc = "#5A1622"
@@ -158,8 +164,14 @@ BARBA = ("M-132 -8 Q-120 24 -100 34 Q-66 50 0 46 Q66 50 100 34 Q120 24 132 -8 "
          "Q156 30 146 62 Q166 92 142 118 Q148 152 114 164 Q104 194 72 190 Q50 216 22 200 Q0 220 -22 200 "
          "Q-50 216 -72 190 Q-104 194 -114 164 Q-148 152 -142 118 Q-166 92 -146 62 Q-156 30 -132 -8 Z")
 
-def cabeca(expr="neutro", costas=False):
-    e = EXPR[expr]
+def _vivo(expr, an):
+    """Expressão com os ajustes do quadro: piscada, olhar e sobrancelha."""
+    e = dict(EXPR[expr]); an = an or {}
+    e["lid"] = max(e["lid"], an.get("pisca", 0)); ox, oy = e.get("olhar", (0, 0)); ax, ay = an.get("olhar", (0, 0)); e["olhar"] = (ox + ax, oy + ay)
+    e["b"] = (e["b"][0] + an.get("sobr", 0), e["b"][1]); return e
+
+def cabeca(expr="neutro", costas=False, an=None):
+    e = _vivo(expr, an); fala = (an or {}).get("boca")
     cranio = "M-128 20 C-140 -100 -78 -154 0 -154 C78 -154 140 -100 128 20 C126 90 80 120 0 120 C-80 120 -126 90 -128 20 Z"
     orelha = lambda s: (f'<g transform="translate({s*134} 2) scale({s} 1)"><path d="M-10 -30 C22 -44 36 -18 28 6 C22 30 4 38 -10 28 Z" {st(PELE)}/>'
                         + linha("M2 -14 Q16 -18 14 0 Q12 10 4 12", 4, PELE_S) + pelos(6, -4, 16, 8, 3, 5, 10, 60, 2.6) + '</g>')
@@ -193,13 +205,14 @@ def cabeca(expr="neutro", costas=False):
     g.append(forma(BARBA, PELO, fundo + fios(70, 11, -138, 138, 20, 170, 34, "#241209", 3) + fios(80, 12, -138, 138, 14, 170, 30, PELO_L, 2.6) + fios(24, 13, -130, 60, 30, 130, 26, "#87594080"[:7], 2.4, .8) + mechas))
     if e["boca"] == "cheia":
         g.append("".join(f'<path d="M{s*48} 28 Q{s*78} -2 {s*112} 24 Q{s*122} 60 {s*84} 66 Q{s*48} 62 {s*48} 28 Z" {st(PELE, 6)}/>' for s in (-1, 1)))
-    g.append(_boca(e["boca"]))
+    if fala is not None: g.append(f'<g transform="translate(0 84)">{boca_fala(fala)}</g>')
+    else: g.append(_boca(e["boca"], 0, 84 + (an or {}).get("mastiga", 0)))
     for s in (-1, 1):
         g.append(_olho(s * 46, -18, e, s))
     for s in (-1, 1):
         g.append(_sobr(s * 48, -18, e, s))
     # bigode e nariz de batata
-    sobe = -8 if e["boca"] in ("grito", "sorrisao", "o", "baba") else 0
+    sobe = -10 * fala if fala is not None else (-8 if e["boca"] in ("grito", "sorrisao", "o", "baba") else 0) - (an or {}).get("mastiga", 0) * .4
     g.append(f'<g transform="translate(0 {sobe})"><path d="M0 48 Q-28 34 -56 50 Q-84 60 -96 44 Q-96 86 -58 88 Q-20 90 0 70 Q20 90 58 88 Q96 86 96 44 Q84 60 56 50 Q28 34 0 48 Z" {st(PELO, 6)}/>'
              + linha("M-66 72 Q-46 78 -28 68 M66 72 Q46 78 28 68 M-84 62 Q-66 66 -52 60 M84 62 Q66 66 52 60 M-50 60 Q-32 60 -14 54 M50 60 Q32 60 14 54 M-40 80 Q-26 78 -12 70 M40 80 Q26 78 12 70", 3, PELO_L) + '</g>')
     g.append(forma("M0 -8 C20 -8 24 10 36 18 C48 34 34 54 16 50 Q0 58 -16 50 C-34 54 -48 34 -36 18 C-24 10 -20 -8 0 -8 Z", NARIZ,
@@ -212,9 +225,9 @@ def cabeca(expr="neutro", costas=False):
             g.append(f'<path d="M{s*58} 14 Q{s*84} 30 {s*80} {54+i*26} Q{s*72} {66+i*26} {s*64} {52+i*26} Q{s*66} 32 {s*48} 18 Z" fill="#9ED8F6" stroke="{INK}" stroke-width="4"/>')
     return "".join(g)
 
-def cabeca_perfil(expr="neutro"):
+def cabeca_perfil(expr="neutro", an=None):
     """Olhando para a direita."""
-    e = EXPR[expr]
+    e = _vivo(expr, an); fala = (an or {}).get("boca")
     cr = "M-118 30 C-140 -90 -80 -154 6 -154 C84 -154 116 -96 112 -40 C122 -20 118 40 96 90 Q0 130 -90 96 Q-112 70 -118 30 Z"
     g = []
     dentro = (f'<path d="M-170 -120 Q-70 -20 -60 130 L-170 130 Z" fill="{PELE_S}" opacity=".6"/>'
@@ -225,8 +238,8 @@ def cabeca_perfil(expr="neutro"):
     g.append(forma(ba, PELO, fios(60, 15, -90, 140, 40, 180, 32, "#241209", 3) + fios(66, 16, -90, 140, 30, 180, 28, PELO_L, 2.6) + linha("M-50 60 Q-58 100 -30 134 M-6 92 Q-8 138 18 166 M44 118 Q46 150 66 168 M84 110 Q92 128 88 146", 5, PELO_L)))
     g.append(f'<path d="M-62 -30 C-34 -48 -14 -24 -22 2 C-28 28 -48 32 -60 20 Z" {st(PELE)}/>' + linha("M-48 -14 Q-34 -18 -36 0", 4, PELE_S))
     bt = {"grito": "grito", "baba": "baba", "sorrisao": "sorrisao", "o": "o", "tremida": "tremida", "amarelo": "amarelo", "dentes": "dentes", "lingua": "lingua"}.get(e["boca"], "fechada")
-    g.append(f'<g transform="translate(86 88) scale(.72 .86)">{_boca(bt, 0, 0)}</g>')
-    g.append(_olho(74, -20, dict(e, olhar=(12, 0)), -.2))
+    g.append(f'<g transform="translate(86 88) scale(.72 .86)">{boca_fala(fala) if fala is not None else _boca(bt, 0, 0)}</g>')
+    g.append(_olho(74, -20, dict(e, olhar=(12 + e["olhar"][0] * .4, e["olhar"][1])), -.2))
     g.append(f'<g transform="translate(76 {-68 + e["b"][0]}) rotate({e["b"][1]*.9}) scale(-.95 1)"><path d="M-32 5 Q-26 -13 0 -14 Q26 -13 33 3 Q16 -1 0 2 Q-16 3 -32 5 Z" {st(PELO, 5)}/></g>')
     g.append(f'<path d="M126 44 Q92 34 60 52 Q36 62 24 46 Q26 84 62 86 Q104 86 134 66 Z" {st(PELO, 6)}/>')
     g.append(forma("M104 -12 C122 -12 128 4 146 12 C166 28 154 54 132 50 C112 52 98 42 100 24 Z", NARIZ, f'<ellipse cx="136" cy="18" rx="10" ry="6" fill="{PELE_L}"/>', 6))
@@ -331,19 +344,21 @@ P = {
  "caindo":      dict(E=(128, 20, "espalmada"), D=(112, -30, "espalmada"), pE=(46, -30), pD=(38, 30), giro=-24),
 }
 
-def frente(pose="em_pe", expr="neutro", dano=False, costas=False):
-    p = P[pose]; g = []
-    pe, pd = p.get("pE", (0, 0)), p.get("pD", (0, 0))
+PADRAO = dict(pE=(0, 0), pD=(0, 0), giro=0, cab=(0, 0, 0), corpo=(1, 1))
+def frente(pose="em_pe", expr="neutro", dano=False, costas=False, an=None):
+    """an: ajustes do quadro (ângulos, cabeça, corpo, boca, piscada). Sem an, sai a pose parada das folhas."""
+    p = {**PADRAO, **P[pose], **(an or {})}; g = []; pe, pd = p["pE"], p["pD"]; rc, cx, cy = p["cab"]; sx, sy = p["corpo"]
     g.append(f'<g transform="translate(-92 268) scale(-1 1)">{perna(*pe, dano)}</g><g transform="translate(92 268)">{perna(*pd, dano)}</g>')
     prop = {"coxinha": coxinha(-2, 74, 1.15, 176, True), "chave": chave(0, 74, 1.05, 180)}.get(p.get("prop"), "")
     bE = f'<g transform="translate(-196 -84) scale(-1 1)">{braco(*p["E"], "", dano, 3)}</g>'
-    bD = f'<g transform="translate(196 -84)">{braco(*p["D"], prop, dano, 4, pose == "comendo")}</g>'
+    bD = f'<g transform="translate(196 -84)">{braco(*p["D"], prop, dano, 4, p.get("prop") == "coxinha")}</g>'
+    cab = f'<g transform="translate({cx:.1f} {-300 + cy:.1f}) rotate({rc:.2f} 0 120)">{cabeca(expr, costas, an)}</g>'
     t = tronco(dano, costas)
-    cab = f'<g transform="translate(0 -300)">{cabeca(expr, costas)}</g>'
-    if costas: g += [bE, bD, t, cab]
-    elif p.get("frente"): g += [t, cab, bE, bD]
-    else: g += [t, bE, bD, cab]
-    return f'<g transform="rotate({p.get("giro", 0)})">{"".join(g)}</g>'
+    if costas: c = [bE, bD, t, cab]
+    elif p.get("frente"): c = [t, cab, bE, bD]
+    else: c = [t, bE, bD, cab]
+    # o corpo estica e achata a partir do quadril; os pés ficam no chão
+    return f'<g transform="rotate({p["giro"]:.2f} 0 {440 if abs(p["giro"]) < 20 else 0})">{g[0]}<g transform="translate({p.get("dx", 0):.1f} {250 + p.get("dy", 0):.1f}) scale({sx:.4f} {sy:.4f}) translate(0 -250)">{"".join(c)}</g></g>'
 
 # ------------------------------------------------------------------ perfil (anda para a direita)
 CORPO_P = "M-110 -150 C-172 -90 -176 40 -168 140 C-160 236 -110 286 0 288 C130 286 236 220 246 112 C252 10 186 -100 100 -152 C50 -182 -60 -182 -110 -150 Z"
@@ -354,8 +369,8 @@ PP = {
  "fugindo":  dict(bp=(112, 10), bl=(128, 14), pp=(-52, -66), pl=(60, -30), giro=6, m="espalmada"),
  "andando":  dict(bp=(-26, 26), bl=(30, 30), pp=(24, -6), pl=(-24, -16), giro=2, m="aberta"),
 }
-def perfil(pose="parado", expr="neutro", dano=False):
-    p = PP[pose]
+def perfil(pose="parado", expr="neutro", dano=False, an=None):
+    p = {**PADRAO, **PP[pose], **(an or {})}; rc, cx, cy = p["cab"]; sx, sy = p["corpo"]
     pern = lambda a, x: f'<g transform="translate({x} {268 if pose == "parado" else 256})">{perna(a[0], a[1], dano, 46 if pose == "parado" else 74)}</g>'
     br = lambda a, x: f'<g transform="translate({x} -76)">{braco(a[0], a[1], p["m"], "", dano)}</g>'
     dentro = (f'<path d="M-200 -200 Q-90 60 60 300 L-220 320 Z" fill="{AZUL_S}"/>' + linha("M-180 176 Q40 246 260 160 M-180 202 Q40 272 260 186", 5)
@@ -363,26 +378,26 @@ def perfil(pose="parado", expr="neutro", dano=False):
               + linha("M196 -20 Q226 60 204 160", 16, AZUL_L) + trama(-160, -140, 230, 270, 46, 170) + costura("M-178 166 Q40 236 258 150 M-180 212 Q40 282 262 196 M20 -160 Q60 60 10 190")
               + dobras(["M120 -80 Q90 -40 104 0", "M236 60 Q200 84 170 76", "M-150 60 Q-120 80 -96 70", "M160 210 Q120 226 90 216"], 5))
     if dano: dentro += _rasgo(90, 60, 1.6) + _rasgo(-100, 20, 1.2, 4)
-    g = [br(p["bl"], 30), pern(p["pl"], 48), pern(p["pp"], -22), forma(CORPO_P, AZUL, dentro)]
-    g.append(f'<g transform="translate(36 -300)">{cabeca_perfil(expr)}</g>')
+    g = [br(p["bl"], 30), pern(p["pl"], 48), pern(p["pp"], -22), f'<g transform="translate(0 250) scale({sx:.4f} {sy:.4f}) translate(0 -250)">{forma(CORPO_P, AZUL, dentro)}</g>']
+    g.append(f'<g transform="translate({36 + cx:.1f} {-300 + cy:.1f}) rotate({rc:.2f} 0 120)">{cabeca_perfil(expr, an)}</g>')
     g.append(br(p["bp"], -34))
-    return f'<g transform="rotate({p["giro"]})">{"".join(g)}</g>'
+    return f'<g transform="translate(0 {p.get("dy", 0):.1f}) rotate({p["giro"]:.2f})">{"".join(g)}</g>'
 
 # ------------------------------------------------------------------ saída
 VB = "-560 -520 1120 1000"        # corpo inteiro: pés em y=452
-def desenho(ident):
+def desenho(ident, an=None):
     """Devolve (conteúdo, viewBox)."""
     _n[0] = 0
     q = ident.split(":") + ["", "", ""]
     dano = "dano" in q
-    if q[0] == "frente": return frente(q[1] or "em_pe", q[2] or "neutro", dano), VB
+    if q[0] == "frente": return frente(q[1] or "em_pe", q[2] or "neutro", dano, False, an), VB
     if q[0] == "costas": return frente("em_pe", "neutro", dano, True), VB
-    if q[0] == "perfil": return perfil(q[1] or "parado", q[2] or "neutro", dano), VB
-    if q[0] == "cabeca": return cabeca(q[1] or "neutro"), "-210 -190 420 430"
+    if q[0] == "perfil": return perfil(q[1] or "parado", q[2] or "neutro", dano, an), VB
+    if q[0] == "cabeca": return cabeca(q[1] or "neutro", False, an), "-210 -190 420 430"
     raise ValueError(f"desenho desconhecido: {ident}")
 
-def svg(ident):
-    c, vb = desenho(ident); _, _, w, h = vb.split()
+def svg(ident, an=None):
+    c, vb = desenho(ident, an); _, _, w, h = vb.split()
     return f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{vb}">{c}</svg>'
 
 if __name__ == "__main__":

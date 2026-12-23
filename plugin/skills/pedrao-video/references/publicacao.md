@@ -1,14 +1,14 @@
-# Publicação no Metricool
+# Publicação no Publer
 
-Só depois do `APROVADO`. Regras em `config.json > publicacao`.
+Só depois do `APROVADO` do motor e da revisão. Horário em `config.json > publicacao`: 1 vídeo por dia, 12:00, America/Sao_Paulo.
 
-1. `metricool_blogId` vazio: o perfil do canal ainda não foi conectado. Deixe o vídeo `pronto`, avise e pare. **Nunca publique em outro perfil que apareça na conta.**
-2. Confirme em `getBrandSettings` que o ID existe e é do Pedrão Sobrevive. Para configurar pela primeira vez, mostre o nome do perfil ao usuário e grave o ID só depois da confirmação dele.
-3. Confira o tema na fila e `getScheduledPosts`: se o vídeo já estiver agendado ou publicado, não envie de novo. Escolha o primeiro dia sem vídeo do canal, às 12:00 em America/Sao_Paulo, um por dia.
-4. O Metricool precisa de um link público do vídeo e da capa. Suba os dois numa branch temporária `envio-<id>` e confira que os links respondem.
-5. Leia o schema atual de `createScheduledPost`. Monte Reels, TikTok e YouTube Shorts apenas nas redes que o perfil tiver, com título, texto de `legenda.txt`, capa e data no fuso certo.
-6. O pedido para produzir e agendar vale como autorização. Se o usuário pediu só o vídeo, mostre perfil, horário e texto e pergunte antes de agendar.
-7. Confirme com `getScheduledPosts` que o post existe e que a mídia já está no Metricool. Resposta de envio não prova publicação.
-8. Registre: `python3 ferramentas/fila.py status <id> agendado agendado_para=<data> id_publicacao=<id> url=<link>`. Só use `publicado` com confirmação do Metricool. Depois apague a branch temporária.
+O Publer é um serviço web: não se instala nada. O acesso é pelo conector `https://mcp.publer.com`, que o usuário adiciona no Claude e autoriza entrando na conta dele. Exige plano Business ou Enterprise.
 
-Erro ou timeout: consulte `getScheduledPosts` antes de repetir, para não duplicar. Se a rede recusar, deixe `pronto`, anote o erro em `obs` e avise. Não use outra API ou agendador sem autorização.
+1. Sem ferramentas do Publer na sessão: deixe o vídeo `pronto`, diga como conectar e pare.
+2. Liste as contas do Publer e mostre ao usuário quais são do Pedrão Sobrevive. Grave os IDs em `config.json > publicacao.contas` só depois da confirmação dele. Nunca publique em conta de outro canal.
+3. Confira a fila e os agendados do Publer para não repetir. Use o primeiro dia sem vídeo do canal.
+4. Leia o schema atual das ferramentas antes de enviar a mídia e agendar. Não presuma como o envio do arquivo funciona.
+5. Se o usuário pediu para produzir e agendar, isso vale como autorização. Se pediu só o vídeo, mostre contas, horário e texto e pergunte.
+6. Confirme que o post aparece nos agendados, com a mídia. Depois registre: `python3 ferramentas/fila.py status <id> agendado agendado_para=<data> id_publicacao=<id>`.
+
+Erro ou timeout: consulte os agendados antes de repetir. Não use outro agendador sem autorização.

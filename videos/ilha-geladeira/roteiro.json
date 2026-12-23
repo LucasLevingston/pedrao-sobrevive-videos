@@ -1,35 +1,34 @@
 {
  "cenas": [
   {
-   "fundo": "ilha",
+   "voz": "00",
    "fala": "Pedrão acordou numa ilha deserta. Sem barco, sem sinal e sem almoço.",
-   "camera": {
-    "zoom": [
-     1.25,
-     1
-    ],
-    "em": 1.2,
-    "foco": [
-     540,
-     1100
-    ]
-   },
+   "fundo": "ilha",
    "atores": [
     {
      "id": "frente:em_pe:cansado",
      "x": 540,
+     "y": 1660,
+     "escala": 1.0,
      "troca": [
       {
-       "t": 1.9,
+       "t": 1.1,
        "id": "frente:dando_ombros:surpresa"
-      },
-      {
-       "t": 3.7,
-       "id": "frente:barriga:chorando"
       }
      ]
     }
    ],
+   "camera": {
+    "zoom": [
+     1.35,
+     1
+    ],
+    "em": 1.4,
+    "foco": [
+     540,
+     1150
+    ]
+   },
    "tags": [
     {
      "texto": "DIA 1",
@@ -38,32 +37,102 @@
      "cor": "amarelo",
      "t": 0.2
     }
+   ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "frente:barriga:chorando",
+       "x": 540,
+       "y": 2250,
+       "escala": 1.8,
+       "sombra": false,
+       "troca": [
+        {
+         "t": 0.9,
+         "id": "frente:panico:desespero"
+        }
+       ]
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.12
+      ]
+     }
+    }
    ]
   },
   {
+   "voz": "p1",
+   "fala": "Cadê o meu almoço?",
    "fundo": "ilha",
+   "atores": [
+    {
+     "id": "frente:panico:desespero",
+     "x": 300,
+     "y": 1660,
+     "escala": 1.0,
+     "vai": [
+      780,
+      1660,
+      0.1,
+      1.4
+     ],
+     "pula": [
+      0.2,
+      0.7,
+      1.2
+     ]
+    }
+   ],
+   "quem": "pedrao",
+   "camera": {
+    "zoom": [
+     1.15,
+     1.15
+    ],
+    "foco": [
+     540,
+     1300
+    ]
+   },
+   "transicao": "chicote"
+  },
+  {
+   "voz": "01",
    "fala": "Mas ele olhou pro lado e tinha uma geladeira. Cheia.",
+   "fundo": "ilha",
    "atores": [
     {
      "id": "objeto:geladeira",
-     "x": 820,
+     "x": 800,
      "y": 1640,
+     "escala": 1.15,
+     "sombra": false,
      "entra": "cima",
-     "t": 1.0,
-     "escala": 1.15
+     "t": 1.0
     },
     {
      "id": "frente:em_pe:neutro",
-     "x": 350,
+     "x": 330,
+     "y": 1660,
+     "escala": 1.0,
      "troca": [
       {
        "t": 1.2,
        "id": "frente:apontando:surpresa"
       },
       {
-       "t": 2.4,
-       "id": "frente:barriga:fome"
+       "t": 2.3,
+       "id": "frente:comemorando:feliz"
       }
+     ],
+     "pula": [
+      2.4,
+      2.9
      ]
     }
    ],
@@ -71,7 +140,7 @@
     "tremer": [
      [
       1.33,
-      1.6
+      1.65
      ]
     ]
    },
@@ -81,27 +150,88 @@
      "thud"
     ],
     [
-     2.4,
+     2.3,
      "tada"
     ]
+   ],
+   "particulas": [
+    {
+     "tipo": "areia",
+     "x": 800,
+     "y": 1630,
+     "t": 1.33,
+     "n": 50,
+     "larg": 150
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.72,
+     "fundo": "dentro_geladeira",
+     "atores": [
+      {
+       "id": "frente:barriga:fome",
+       "x": 540,
+       "y": 1760,
+       "escala": 0.95,
+       "sombra": false,
+       "troca": [
+        {
+         "t": 0.5,
+         "id": "frente:comemorando:feliz"
+        }
+       ],
+       "pula": [
+        0.6
+       ]
+      },
+      {
+       "id": "objeto:moldura_cheia",
+       "x": 540,
+       "y": 1920,
+       "escala": 1.0,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.2,
+       1.02
+      ],
+      "em": 0.6
+     },
+     "tags": [
+      {
+       "texto": "CHEIA!",
+       "y": 300,
+       "tam": 120,
+       "cor": "amarelo",
+       "t": 0.1
+      }
+     ]
+    }
    ]
   },
   {
-   "fundo": "ilha",
+   "voz": "02",
    "fala": "Era comida pra um mês inteiro. Só precisava economizar.",
+   "fundo": "ilha",
    "atores": [
     {
      "id": "objeto:geladeira",
      "x": 820,
      "y": 1640,
-     "escala": 1.15
+     "escala": 1.15,
+     "sombra": false
     },
     {
      "id": "frente:acenando:feliz",
      "x": 350,
+     "y": 1660,
+     "escala": 1.0,
      "troca": [
       {
-       "t": 1.9,
+       "t": 1.2,
        "id": "frente:chave:corajoso"
       }
      ]
@@ -114,40 +244,65 @@
      "tam": 84,
      "cor": "verde",
      "t": 0.3
-    },
-    {
-     "texto": "É SÓ ECONOMIZAR",
-     "y": 470,
-     "tam": 70,
-     "t": 2
     }
    ],
    "sons": [
     [
-     2,
+     1.6,
      "ding"
     ]
+   ],
+   "transicao": "zoom",
+   "cortes": [
+    {
+     "f": 0.58,
+     "atores": [
+      {
+       "id": "frente:apontando:corajoso",
+       "x": 540,
+       "y": 2250,
+       "escala": 1.8,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.15
+      ]
+     },
+     "tags": [
+      {
+       "texto": "É SÓ ECONOMIZAR",
+       "y": 330,
+       "tam": 76,
+       "cor": "branco",
+       "t": 0.1
+      }
+     ]
+    }
    ]
   },
   {
-   "fundo": "ilha",
+   "voz": "03",
    "fala": "Então ele fez um plano. Uma coxinha por dia.",
+   "fundo": "ilha",
    "atores": [
     {
-     "id": "frente:barriga:corajoso",
-     "x": 540,
-     "y": 2330,
-     "escala": 1.9,
-     "sombra": false
+     "id": "frente:apontando:corajoso",
+     "x": 340,
+     "y": 1660,
+     "escala": 1.0
     },
     {
      "id": "objeto:coxinha",
-     "x": 880,
-     "y": 1330,
-     "escala": 1.7,
+     "x": 820,
+     "y": 1280,
+     "escala": 2.2,
+     "sombra": false,
      "entra": "pop",
      "t": 1.4,
-     "sombra": false,
+     "boia": 14,
      "rot": 12
     }
    ],
@@ -155,37 +310,127 @@
     {
      "texto": "O PLANO",
      "y": 300,
-     "tam": 100,
+     "tam": 110,
      "cor": "amarelo",
      "t": 0.2
     }
    ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "frente:comemorando:feliz",
+       "x": 540,
+       "y": 1660,
+       "escala": 1.0,
+       "pula": [
+        0.2,
+        0.8
+       ]
+      },
+      {
+       "id": "objeto:coxinha",
+       "x": 540,
+       "y": 760,
+       "escala": 2.6,
+       "sombra": false,
+       "entra": "pop",
+       "boia": 14
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.02,
+       1.14
+      ]
+     },
+     "tags": [
+      {
+       "texto": "1 POR DIA",
+       "y": 330,
+       "tam": 110,
+       "cor": "verde",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p2",
+   "fala": "Relaxa! É uma coxinha por dia.",
+   "fundo": "ilha",
+   "atores": [
+    {
+     "id": "objeto:coxinha",
+     "x": 830,
+     "y": 1200,
+     "escala": 1.8,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "frente:dando_ombros:feliz",
+     "x": 460,
+     "y": 2150,
+     "escala": 1.6,
+     "sombra": false,
+     "troca": [
+      {
+       "t": 1.0,
+       "id": "frente:apontando:corajoso"
+      }
+     ]
+    }
+   ],
+   "quem": "pedrao",
    "camera": {
     "zoom": [
      1,
-     1.12
+     1.1
     ]
    }
   },
   {
-   "fundo": "ilha",
+   "voz": "04",
    "fala": "Às duas da tarde, ele já estava no dia vinte e sete.",
+   "fundo": "ilha",
    "atores": [
     {
      "id": "objeto:geladeira_vazia",
      "x": 820,
      "y": 1640,
-     "escala": 1.15
+     "escala": 1.15,
+     "sombra": false
     },
     {
      "id": "frente:comendo:mastigando",
      "x": 350,
+     "y": 1660,
+     "escala": 1.0,
      "pula": [
-      0.5,
-      1.1,
-      1.7,
-      2.3
+      0.3,
+      0.9
      ]
+    }
+   ],
+   "hora": [
+    0,
+    0.45,
+    0,
+    2.6
+   ],
+   "particulas": [
+    {
+     "tipo": "migalha",
+     "x": 350,
+     "y": 1250,
+     "t": 0.2,
+     "n": 60,
+     "continuo": 1.4,
+     "dur": 0.8,
+     "forca": 0.6
     }
    ],
    "tags": [
@@ -194,111 +439,269 @@
      "y": 300,
      "tam": 110,
      "cor": "amarelo",
-     "t": 0.1,
-     "ate": 0.5
+     "t": 0.05,
+     "ate": 0.45
     },
     {
-     "texto": "DIA 6",
+     "texto": "DIA 8",
      "y": 300,
-     "tam": 110,
+     "tam": 115,
      "cor": "amarelo",
-     "t": 0.5,
-     "ate": 0.9
+     "t": 0.45,
+     "ate": 0.85
     },
     {
-     "texto": "DIA 11",
+     "texto": "DIA 15",
      "y": 300,
-     "tam": 110,
+     "tam": 120,
      "cor": "amarelo",
-     "t": 0.9,
-     "ate": 1.3
-    },
-    {
-     "texto": "DIA 16",
-     "y": 300,
-     "tam": 110,
-     "cor": "amarelo",
-     "t": 1.3,
-     "ate": 1.7
+     "t": 0.85,
+     "ate": 1.25
     },
     {
      "texto": "DIA 21",
      "y": 300,
-     "tam": 110,
+     "tam": 125,
      "cor": "amarelo",
-     "t": 1.7,
-     "ate": 2.1
+     "t": 1.25,
+     "ate": 1.7
     },
     {
      "texto": "DIA 27",
      "y": 300,
-     "tam": 140,
+     "tam": 150,
      "cor": "vermelho",
-     "cor_texto": "branco",
-     "t": 2.1
+     "t": 1.7,
+     "cor_texto": "branco"
     }
    ],
    "sons": [
     [
-     2.1,
+     0.2,
+     "crunch"
+    ],
+    [
+     0.7,
+     "crunch"
+    ],
+    [
+     1.2,
+     "crunch"
+    ],
+    [
+     1.7,
      "fail"
     ]
+   ],
+   "cortes": [
+    {
+     "f": 0.62,
+     "fundo": "dentro_geladeira",
+     "hora": 0.45,
+     "atores": [
+      {
+       "id": "frente:com_medo:surpresa",
+       "x": 540,
+       "y": 1760,
+       "escala": 0.95,
+       "sombra": false,
+       "troca": [
+        {
+         "t": 0.4,
+         "id": "frente:panico:desespero"
+        }
+       ]
+      },
+      {
+       "id": "objeto:moldura_vazia",
+       "x": 540,
+       "y": 1920,
+       "escala": 1.0,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.14
+      ]
+     },
+     "tags": [
+      {
+       "texto": "ACABOU?!",
+       "y": 300,
+       "tam": 120,
+       "cor": "vermelho",
+       "t": 0.1,
+       "cor_texto": "branco"
+      }
+     ]
+    }
    ]
   },
   {
-   "fundo": "ilha_noite",
+   "voz": "05",
    "fala": "De noite, só restava uma coxinha. A última. A sagrada.",
-   "camera": {
-    "zoom": [
-     1,
-     1.18
-    ],
-    "foco": [
-     540,
-     1050
-    ]
-   },
+   "fundo": "ilha",
    "atores": [
     {
-     "id": "frente:barriga:culpado",
-     "x": 400,
+     "id": "frente:em_pe:cansado",
+     "x": 360,
+     "y": 1660,
+     "escala": 1.0,
      "troca": [
       {
-       "t": 1.5,
-       "id": "frente:barriga:fome"
+       "t": 0.9,
+       "id": "frente:barriga:culpado"
       }
      ]
     },
     {
      "id": "objeto:coxinha",
-     "x": 830,
-     "y": 1230,
-     "escala": 2,
-     "entra": "pop",
-     "t": 1.2,
-     "boia": 16,
-     "sombra": false
+     "x": 800,
+     "y": 1300,
+     "escala": 1.6,
+     "sombra": false,
+     "boia": 10
+    }
+   ],
+   "hora": [
+    0.45,
+    1,
+    0,
+    1.6
+   ],
+   "transicao": "coxinha",
+   "cortes": [
+    {
+     "f": 0.55,
+     "hora": 1,
+     "atores": [
+      {
+       "id": "objeto:coxinha",
+       "x": 540,
+       "y": 1180,
+       "escala": 4.2,
+       "sombra": false,
+       "boia": 18
+      },
+      {
+       "id": "frente:barriga:fome",
+       "x": 250,
+       "y": 2250,
+       "escala": 1.4,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.18
+      ],
+      "foco": [
+       540,
+       1100
+      ]
+     },
+     "particulas": [
+      {
+       "tipo": "brilho",
+       "x": 540,
+       "y": 900,
+       "t": 0,
+       "n": 40,
+       "larg": 230,
+       "continuo": 1.6,
+       "dur": 0.9,
+       "forca": 0.4
+      }
+     ],
+     "sons": [],
+     "tags": [
+      {
+       "texto": "A SAGRADA",
+       "y": 330,
+       "tam": 100,
+       "cor": "amarelo",
+       "t": 0.3
+      }
+     ]
     }
    ],
    "sons": [
     [
-     1.2,
+     2.0,
      "tada"
     ]
    ]
   },
   {
-   "fundo": "ilha_noite",
-   "tensao": true,
+   "voz": "p3",
+   "fala": "Coxinha! Eu te amo!",
+   "fundo": "ilha",
+   "atores": [
+    {
+     "id": "frente:comemorando:feliz",
+     "x": 540,
+     "y": 2200,
+     "escala": 1.75,
+     "sombra": false,
+     "troca": [
+      {
+       "t": 1.0,
+       "id": "frente:barriga:chorando"
+      }
+     ]
+    },
+    {
+     "id": "objeto:coxinha",
+     "x": 860,
+     "y": 900,
+     "escala": 1.8,
+     "sombra": false,
+     "boia": 18
+    }
+   ],
+   "quem": "pedrao",
+   "hora": 1,
+   "camera": {
+    "zoom": [
+     1.12,
+     1
+    ]
+   },
+   "particulas": [
+    {
+     "tipo": "lagrima",
+     "x": 540,
+     "y": 1150,
+     "t": 0.9,
+     "n": 30,
+     "larg": 120,
+     "continuo": 0.6,
+     "dur": 0.8,
+     "forca": 0.5
+    }
+   ]
+  },
+  {
+   "voz": "06",
    "fala": "Foi aí que a maré começou a subir.",
+   "fundo": "ilha",
    "atores": [
     {
      "id": "frente:em_pe:neutro",
      "x": 540,
+     "y": 1660,
+     "escala": 1.0,
      "troca": [
       {
-       "t": 0.9,
+       "t": 0.8,
        "id": "frente:com_medo:surpresa"
+      },
+      {
+       "t": 1.7,
+       "id": "frente:panico:desespero"
       }
      ]
     },
@@ -306,88 +709,207 @@
      "id": "objeto:onda",
      "x": 540,
      "y": 2760,
+     "escala": 1.0,
+     "sombra": false,
      "vai": [
       540,
-      2310,
+      2300,
       0.2,
-      2.2
+      2.0
      ],
-     "boia": 14,
-     "sombra": false
+     "boia": 14
     }
    ],
+   "hora": 1,
+   "tensao": true,
    "sons": [
     [
      0.2,
      "agua"
+    ],
+    [
+     1.6,
+     "splash"
     ]
-   ]
+   ],
+   "camera": {
+    "tremer": [
+     [
+      1.5,
+      2.4
+     ]
+    ],
+    "zoom": [
+     1.1,
+     1
+    ]
+   },
+   "particulas": [
+    {
+     "tipo": "agua",
+     "x": 540,
+     "y": 1560,
+     "t": 1.6,
+     "n": 60,
+     "larg": 300
+    }
+   ],
+   "transicao": "chicote"
   },
   {
-   "fundo": "mar_noite",
-   "tensao": true,
+   "voz": "07",
    "fala": "Sumiu a areia. Sumiu a palmeira. E ele se agarrou na única coisa que boiava.",
+   "fundo": "mar_noite",
    "atores": [
     {
      "id": "frente:panico:desespero",
      "x": 540,
      "y": 1900,
-     "escala": 0.95,
-     "boia": 22,
-     "sombra": false,
-     "ate": 2.5
-    },
-    {
-     "id": "frente:com_medo:medo",
-     "x": 540,
-     "y": 1560,
      "escala": 0.82,
      "boia": 12,
-     "sombra": false,
-     "t": 2.5
-    },
-    {
-     "id": "objeto:geladeira_barco",
-     "x": 540,
-     "y": 1590,
-     "boia": 12,
-     "sombra": false,
-     "t": 2.5,
-     "entra": "baixo",
-     "dur": 0.4
+     "sombra": false
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
+   ],
+   "tensao": true,
+   "transicao": "onda",
+   "sons": [
+    [
+     0,
+     "splash"
+    ]
    ],
    "camera": {
     "tremer": [
      [
       0,
-      0.4
+      0.5
      ]
     ]
    },
-   "sons": [
-    [
-     0,
-     "agua"
-    ],
-    [
-     2.5,
-     "thud"
-    ]
-   ],
-   "legenda_y": 1690
+   "legenda_y": 1690,
+   "cortes": [
+    {
+     "f": 0.36,
+     "fundo": "fundo_mar",
+     "atores": [
+      {
+       "id": "frente:caindo:desespero",
+       "x": 540,
+       "y": 1350,
+       "escala": 0.85,
+       "sombra": false,
+       "gira": 45,
+       "vai": [
+        540,
+        1750,
+        0,
+        1.6
+       ]
+      },
+      {
+       "id": "objeto:geladeira_vazia",
+       "x": 820,
+       "y": 1900,
+       "escala": 0.8,
+       "sombra": false,
+       "vai": [
+        800,
+        900,
+        0,
+        1.8
+       ],
+       "gira": -30
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.1
+      ]
+     },
+     "particulas": [
+      {
+       "tipo": "bolha",
+       "x": 540,
+       "y": 1300,
+       "t": 0,
+       "n": 50,
+       "larg": 200,
+       "continuo": 1.4,
+       "dur": 1.2,
+       "forca": 0.4
+      }
+     ],
+     "sons": []
+    },
+    {
+     "f": 0.68,
+     "fundo": "mar_noite",
+     "atores": [
+      {
+       "id": "frente:com_medo:medo",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "boia": 12,
+       "sombra": false
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12,
+       "entra": "baixo",
+       "dur": 0.35
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.25,
+       1.1
+      ],
+      "foco": [
+       540,
+       1100
+      ]
+     },
+     "particulas": [
+      {
+       "tipo": "agua",
+       "x": 540,
+       "y": 1560,
+       "t": 0,
+       "n": 60,
+       "larg": 260
+      }
+     ]
+    }
+   ]
   },
   {
-   "fundo": "mar_noite",
+   "voz": "08",
    "fala": "A geladeira! Vazia, ela virou um barco. A gula salvou o Pedrão!",
+   "fundo": "mar_noite",
    "atores": [
     {
      "id": "frente:apontando:surpresa",
@@ -395,28 +917,24 @@
      "y": 1560,
      "escala": 0.82,
      "boia": 12,
-     "sombra": false,
-     "troca": [
-      {
-       "t": 1.8,
-       "id": "frente:comemorando:feliz"
-      }
-     ]
+     "sombra": false
     },
     {
      "id": "objeto:geladeira_barco",
      "x": 540,
      "y": 1590,
-     "boia": 12,
-     "sombra": false
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
    ],
    "tags": [
@@ -425,8 +943,8 @@
      "y": 330,
      "tam": 92,
      "cor": "azul",
-     "cor_texto": "branco",
-     "t": 0.9
+     "t": 0.9,
+     "cor_texto": "branco"
     }
    ],
    "sons": [
@@ -435,11 +953,122 @@
      "tada"
     ]
    ],
-   "legenda_y": 1690
+   "legenda_y": 1690,
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "frente:comemorando:feliz",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "boia": 12,
+       "sombra": false,
+       "pula": [
+        0.1,
+        0.7
+       ]
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.3,
+       1.15
+      ],
+      "foco": [
+       540,
+       1150
+      ]
+     },
+     "particulas": [
+      {
+       "tipo": "brilho",
+       "x": 540,
+       "y": 800,
+       "t": 0,
+       "n": 50,
+       "larg": 300,
+       "continuo": 1,
+       "dur": 1
+      }
+     ],
+     "tags": []
+    }
+   ]
   },
   {
+   "voz": "p4",
+   "fala": "Agora eu sou capitão!",
    "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:apontando:corajoso",
+     "x": 540,
+     "y": 2000,
+     "escala": 1.4,
+     "sombra": false,
+     "boia": 18,
+     "inclina": 4
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 2060,
+     "escala": 1.4,
+     "sombra": false,
+     "boia": 18,
+     "inclina": 4
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2620,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    }
+   ],
+   "quem": "pedrao",
+   "camera": {
+    "zoom": [
+     1,
+     1.1
+    ]
+   },
+   "legenda_y": 1760,
+   "tags": [
+    {
+     "texto": "CAPITÃO PEDRÃO",
+     "y": 330,
+     "tam": 90,
+     "cor": "amarelo",
+     "t": 0.1
+    }
+   ]
+  },
+  {
+   "voz": "09",
    "fala": "Por uns quarenta segundos.",
+   "fundo": "mar_noite",
    "atores": [
     {
      "id": "frente:comemorando:feliz",
@@ -459,26 +1088,28 @@
      "id": "objeto:geladeira_barco",
      "x": 540,
      "y": 1590,
-     "boia": 12,
-     "sombra": false
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
    ],
    "camera": {
     "zoom": [
      1.1,
-     1.25
+     1.35
     ],
     "foco": [
      540,
-     1000
+     1100
     ]
    },
    "sons": [
@@ -487,12 +1118,21 @@
      "fail"
     ]
    ],
-   "legenda_y": 1690
+   "legenda_y": 1690,
+   "tags": [
+    {
+     "texto": "40 SEGUNDOS DEPOIS",
+     "y": 330,
+     "tam": 76,
+     "cor": "branco",
+     "t": 0.1
+    }
+   ]
   },
   {
-   "fundo": "mar_noite",
-   "tensao": true,
+   "voz": "10",
    "fala": "Porque a última coxinha ainda estava cheirando. E alguém sentiu o cheiro.",
+   "fundo": "mar_noite",
    "atores": [
     {
      "id": "frente:barriga:fome",
@@ -500,77 +1140,122 @@
      "y": 1560,
      "escala": 0.82,
      "boia": 12,
-     "sombra": false,
-     "troca": [
-      {
-       "t": 2.6,
-       "id": "frente:barriga:culpado"
-      }
-     ]
+     "sombra": false
     },
     {
      "id": "objeto:geladeira_barco",
      "x": 540,
      "y": 1590,
-     "boia": 12,
-     "sombra": false
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
     },
     {
      "id": "objeto:coxinha",
      "x": 830,
      "y": 1010,
      "escala": 1.4,
-     "boia": 12,
-     "sombra": false
-    },
-    {
-     "id": "objeto:barbatana",
-     "x": 130,
-     "y": 1560,
-     "escala": 0.6,
-     "t": 2.7,
-     "entra": "pop",
-     "boia": 10,
-     "fase": 130,
-     "sombra": false
+     "sombra": false,
+     "boia": 12
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
    ],
-   "legenda_y": 1690
+   "tensao": true,
+   "legenda_y": 1690,
+   "cortes": [
+    {
+     "f": 0.52,
+     "fundo": "fundo_mar",
+     "atores": [
+      {
+       "id": "objeto:tubarao",
+       "x": -420,
+       "y": 1150,
+       "escala": 1.1,
+       "sombra": false,
+       "vai": [
+        520,
+        1000,
+        0,
+        1.6
+       ]
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 700,
+       "y": 430,
+       "escala": 0.55,
+       "sombra": false,
+       "boia": 14
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.15
+      ],
+      "foco": [
+       540,
+       900
+      ]
+     },
+     "particulas": [
+      {
+       "tipo": "bolha",
+       "x": 300,
+       "y": 1100,
+       "t": 0.2,
+       "n": 30,
+       "larg": 120,
+       "continuo": 1.2,
+       "dur": 1.2,
+       "forca": 0.3
+      }
+     ],
+     "sons": []
+    }
+   ],
+   "sons": [
+    [
+     2.4,
+     "thud"
+    ]
+   ]
   },
   {
-   "fundo": "mar_noite",
-   "tensao": true,
+   "voz": "11",
    "fala": "Uma barbatana. Depois duas. Depois cinco.",
+   "fundo": "mar_noite",
    "atores": [
     {
      "id": "objeto:barbatana",
      "x": 240,
      "y": 1290,
      "escala": 0.42,
-     "t": 1.4,
+     "sombra": false,
+     "t": 1.0,
      "entra": "pop",
      "boia": 10,
-     "fase": 240,
-     "sombra": false
+     "fase": 240
     },
     {
      "id": "objeto:barbatana",
      "x": 860,
      "y": 1300,
      "escala": 0.42,
-     "t": 2.4,
+     "sombra": false,
+     "t": 1.7,
      "entra": "pop",
      "boia": 10,
-     "fase": 860,
-     "sombra": false
+     "fase": 860
     },
     {
      "id": "frente:com_medo:medo",
@@ -581,7 +1266,7 @@
      "sombra": false,
      "troca": [
       {
-       "t": 2.4,
+       "t": 2.0,
        "id": "frente:panico:desespero"
       }
      ]
@@ -590,81 +1275,101 @@
      "id": "objeto:geladeira_barco",
      "x": 540,
      "y": 1590,
-     "boia": 12,
-     "sombra": false
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
     },
     {
      "id": "objeto:barbatana",
      "x": 140,
      "y": 1610,
      "escala": 0.86,
+     "sombra": false,
      "t": 0.1,
      "entra": "pop",
      "boia": 10,
-     "fase": 140,
-     "sombra": false
+     "fase": 140
     },
     {
      "id": "objeto:barbatana",
      "x": 560,
      "y": 1640,
      "escala": 0.69,
-     "t": 2.7,
+     "sombra": false,
+     "t": 2.1,
      "entra": "pop",
      "boia": 10,
-     "fase": 560,
-     "sombra": false
+     "fase": 560
     },
     {
      "id": "objeto:barbatana",
      "x": 940,
      "y": 1610,
      "escala": 0.86,
-     "t": 2.55,
+     "sombra": false,
+     "t": 1.9,
      "entra": "pop",
      "boia": 10,
-     "fase": 940,
-     "sombra": false
+     "fase": 940
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
    ],
+   "tensao": true,
+   "legenda_y": 1690,
    "sons": [
     [
      0.1,
      "thud"
     ],
     [
-     1.4,
+     1.0,
      "thud"
     ],
     [
-     2.4,
+     1.9,
+     "thud"
+    ],
+    [
+     2.1,
      "thud"
     ]
    ],
-   "legenda_y": 1690
+   "camera": {
+    "zoom": [
+     1.2,
+     1
+    ],
+    "tremer": [
+     [
+      2.1,
+      2.5
+     ]
+    ]
+   }
   },
   {
-   "fundo": "mar_noite",
+   "voz": "12",
    "fala": "Era só jogar a coxinha pra longe e remar pro outro lado.",
+   "fundo": "mar_noite",
    "atores": [
     {
      "id": "objeto:barbatana",
      "x": 240,
      "y": 1290,
      "escala": 0.42,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 240,
-     "sombra": false
+     "fase": 240
     },
     {
      "id": "frente:chave:corajoso",
@@ -678,52 +1383,48 @@
      "id": "objeto:geladeira_barco",
      "x": 540,
      "y": 1590,
-     "boia": 12,
-     "sombra": false
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
     },
     {
      "id": "objeto:coxinha",
      "x": 780,
      "y": 900,
-     "escala": 1.2,
-     "vai": [
-      1250,
-      560,
-      0.9,
-      1.1
-     ],
-     "gira": 260,
-     "sombra": false
+     "escala": 1.3,
+     "sombra": false,
+     "boia": 10
     },
     {
      "id": "objeto:barbatana",
      "x": 140,
      "y": 1610,
      "escala": 0.86,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 140,
-     "sombra": false
+     "fase": 140
     },
     {
      "id": "objeto:barbatana",
      "x": 940,
      "y": 1610,
      "escala": 0.86,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 940,
-     "sombra": false
+     "fase": 940
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
    ],
    "tags": [
@@ -735,64 +1436,161 @@
      "t": 0.2
     }
    ],
-   "sons": [
-    [
-     0.9,
-     "whoosh"
-    ]
-   ],
-   "legenda_y": 1690
-  },
-  {
-   "fundo": "mar_noite",
-   "tensao": true,
-   "fala": "Pedrão olhou pro tubarão. Olhou pra coxinha.",
-   "atores": [
+   "legenda_y": 1690,
+   "transicao": "zoom",
+   "cortes": [
     {
-     "id": "frente:com_medo:medo",
-     "x": 540,
-     "y": 2330,
-     "escala": 1.9,
-     "sombra": false,
-     "troca": [
+     "f": 0.5,
+     "atores": [
       {
-       "t": 1.5,
-       "id": "frente:barriga:fome"
+       "id": "objeto:barbatana",
+       "x": 240,
+       "y": 1290,
+       "escala": 0.42,
+       "sombra": false,
+       "t": 0,
+       "entra": "pop",
+       "boia": 10,
+       "fase": 240
+      },
+      {
+       "id": "frente:apontando:corajoso",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "boia": 12,
+       "sombra": false
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:coxinha",
+       "x": 780,
+       "y": 900,
+       "escala": 1.3,
+       "sombra": false,
+       "arco": [
+        1250,
+        900,
+        0.1,
+        1.1,
+        420
+       ],
+       "gira": 320
+      },
+      {
+       "id": "objeto:barbatana",
+       "x": 140,
+       "y": 1610,
+       "escala": 0.86,
+       "sombra": false,
+       "t": 0,
+       "entra": "pop",
+       "boia": 10,
+       "fase": 140
+      },
+      {
+       "id": "objeto:barbatana",
+       "x": 940,
+       "y": 1610,
+       "escala": 0.86,
+       "sombra": false,
+       "t": 0,
+       "entra": "pop",
+       "boia": 10,
+       "fase": 940
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
       }
-     ]
-    },
-    {
-     "id": "objeto:barbatana",
-     "x": 170,
-     "y": 1420,
-     "escala": 0.9,
-     "t": 0.1,
-     "entra": "pop",
-     "boia": 10,
-     "fase": 170,
-     "sombra": false
-    },
-    {
-     "id": "objeto:coxinha",
-     "x": 880,
-     "y": 1330,
-     "escala": 1.8,
-     "entra": "pop",
-     "t": 1.5,
-     "sombra": false
+     ],
+     "sons": [],
+     "camera": {
+      "zoom": [
+       1,
+       1.12
+      ]
+     }
     }
    ],
+   "sons": [
+    [
+     2.0,
+     "whoosh"
+    ]
+   ]
+  },
+  {
+   "voz": "13",
+   "fala": "Pedrão olhou pro tubarão. Olhou pra coxinha.",
+   "fundo": "fundo_mar",
+   "atores": [
+    {
+     "id": "objeto:tubarao",
+     "x": 540,
+     "y": 1100,
+     "escala": 1.5,
+     "sombra": false,
+     "boia": 20,
+     "entra": "esquerda",
+     "dur": 0.5
+    }
+   ],
+   "tensao": true,
+   "transicao": "onda",
    "camera": {
     "zoom": [
      1,
      1.2
     ]
    },
-   "legenda_y": 1690
+   "cortes": [
+    {
+     "f": 0.55,
+     "fundo": "mar_noite",
+     "atores": [
+      {
+       "id": "frente:barriga:fome",
+       "x": 540,
+       "y": 2330,
+       "escala": 1.9,
+       "sombra": false
+      },
+      {
+       "id": "objeto:coxinha",
+       "x": 860,
+       "y": 1300,
+       "escala": 1.9,
+       "sombra": false,
+       "entra": "pop",
+       "boia": 12
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.05,
+       1.2
+      ]
+     }
+    }
+   ]
   },
   {
-   "fundo": "mar_noite",
+   "voz": "14",
    "fala": "E comeu a coxinha.",
+   "fundo": "mar_noite",
    "atores": [
     {
      "id": "frente:comendo:mastigando",
@@ -810,63 +1608,163 @@
      "id": "objeto:geladeira_barco",
      "x": 540,
      "y": 1590,
-     "boia": 12,
-     "sombra": false
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
     },
     {
      "id": "objeto:barbatana",
      "x": 140,
      "y": 1610,
      "escala": 0.86,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 140,
-     "sombra": false
+     "fase": 140
     },
     {
      "id": "objeto:barbatana",
      "x": 940,
      "y": 1610,
      "escala": 0.86,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 940,
-     "sombra": false
+     "fase": 940
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
    ],
    "camera": {
     "zoom": [
-     1.15,
-     1.15
+     1.35,
+     1.2
     ],
     "foco": [
      540,
-     1050
+     1100
     ]
    },
    "sons": [
     [
-     0.3,
-     "ding"
+     0.2,
+     "crunch"
+    ],
+    [
+     0.6,
+     "crunch"
+    ],
+    [
+     1.0,
+     "crunch"
     ]
    ],
+   "particulas": [
+    {
+     "tipo": "migalha",
+     "x": 540,
+     "y": 1150,
+     "t": 0.2,
+     "n": 60,
+     "continuo": 1.0,
+     "dur": 0.8,
+     "forca": 0.6
+    }
+   ],
    "min": 2.0,
+   "legenda_y": 1690,
+   "transicao": "coxinha"
+  },
+  {
+   "voz": "p5",
+   "fala": "Desculpa, tubarão. Era a última.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:dando_ombros:culpado",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "boia": 12,
+     "sombra": false
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 140,
+     "y": 1610,
+     "escala": 0.86,
+     "sombra": false,
+     "t": 0,
+     "entra": "pop",
+     "boia": 10,
+     "fase": 140
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 940,
+     "y": 1610,
+     "escala": 0.86,
+     "sombra": false,
+     "t": 0,
+     "entra": "pop",
+     "boia": 10,
+     "fase": 940
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 560,
+     "y": 1660,
+     "escala": 0.7,
+     "sombra": false,
+     "t": 0,
+     "entra": "pop",
+     "boia": 10,
+     "fase": 560
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    }
+   ],
+   "quem": "pedrao",
+   "camera": {
+    "zoom": [
+     1.2,
+     1.3
+    ],
+    "foco": [
+     540,
+     1100
+    ]
+   },
    "legenda_y": 1690
   },
   {
-   "fundo": "mar_noite",
-   "tensao": true,
+   "voz": "15",
    "fala": "Lá no fundo, apareceu a luz de um barco. Só que a geladeira começou a afundar.",
+   "fundo": "mar_noite",
    "atores": [
     {
      "id": "objeto:navio",
@@ -884,63 +1782,52 @@
      "escala": 0.82,
      "boia": 12,
      "sombra": false,
-     "troca": [
-      {
-       "t": 2.7,
-       "id": "frente:panico:desespero"
-      }
-     ],
-     "vai": [
-      540,
-      1750,
-      2.7,
-      2.6
+     "pula": [
+      1.0,
+      1.6
      ]
     },
     {
      "id": "objeto:geladeira_barco",
      "x": 540,
      "y": 1590,
-     "boia": 12,
+     "escala": 1.0,
      "sombra": false,
-     "vai": [
-      540,
-      1780,
-      2.7,
-      2.6
-     ]
+     "boia": 12
     },
     {
      "id": "objeto:barbatana",
      "x": 140,
      "y": 1640,
      "escala": 0.86,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 140,
-     "sombra": false
+     "fase": 140
     },
     {
      "id": "objeto:barbatana",
      "x": 940,
      "y": 1640,
      "escala": 0.86,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 940,
-     "sombra": false
+     "fase": 940
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
    ],
+   "tensao": true,
    "tags": [
     {
      "texto": "RESGATE!",
@@ -948,23 +1835,128 @@
      "y": 860,
      "tam": 70,
      "cor": "verde",
-     "t": 1.0,
-     "ate": 2.7
+     "t": 1.0
     }
    ],
+   "legenda_y": 1690,
    "sons": [
     [
-     2.7,
-     "agua"
+     1.0,
+     "ding"
     ],
     [
-     2.7,
+     2.4,
+     "splash"
+    ],
+    [
+     2.8,
      "fail"
     ]
    ],
-   "legenda_y": 1690
+   "cortes": [
+    {
+     "f": 0.52,
+     "atores": [
+      {
+       "id": "objeto:navio",
+       "x": 170,
+       "y": 1100,
+       "escala": 0.8,
+       "sombra": false
+      },
+      {
+       "id": "frente:panico:desespero",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "boia": 12,
+       "sombra": false,
+       "vai": [
+        540,
+        1800,
+        0.2,
+        2.4
+       ],
+       "treme": true
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12,
+       "vai": [
+        540,
+        1830,
+        0.2,
+        2.4
+       ]
+      },
+      {
+       "id": "objeto:barbatana",
+       "x": 140,
+       "y": 1640,
+       "escala": 0.86,
+       "sombra": false,
+       "t": 0,
+       "entra": "pop",
+       "boia": 10,
+       "fase": 140
+      },
+      {
+       "id": "objeto:barbatana",
+       "x": 940,
+       "y": 1640,
+       "escala": 0.86,
+       "sombra": false,
+       "t": 0,
+       "entra": "pop",
+       "boia": 10,
+       "fase": 940
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.18
+      ],
+      "tremer": [
+       [
+        0,
+        0.5
+       ]
+      ]
+     },
+     "tags": [],
+     "particulas": [
+      {
+       "tipo": "bolha",
+       "x": 540,
+       "y": 1620,
+       "t": 0,
+       "n": 40,
+       "larg": 250,
+       "continuo": 2,
+       "dur": 1,
+       "forca": 0.4
+      }
+     ],
+     "sons": []
+    }
+   ]
   },
   {
+   "voz": "16",
    "tipo": "encerramento",
    "tensao": true,
    "fundo": "mar_noite",
@@ -983,47 +1975,91 @@
      "y": 1730,
      "escala": 0.82,
      "boia": 12,
-     "sombra": false
+     "sombra": false,
+     "vai": [
+      540,
+      1850,
+      0,
+      4.5
+     ]
     },
     {
      "id": "objeto:geladeira_barco",
      "x": 540,
      "y": 1760,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 12,
-     "sombra": false
+     "vai": [
+      540,
+      1880,
+      0,
+      4.5
+     ]
     },
     {
      "id": "objeto:barbatana",
      "x": 130,
      "y": 1590,
      "escala": 0.86,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 130,
-     "sombra": false
+     "fase": 130
     },
     {
      "id": "objeto:barbatana",
      "x": 950,
      "y": 1590,
      "escala": 0.86,
+     "sombra": false,
      "t": 0,
      "entra": "pop",
      "boia": 10,
-     "fase": 950,
-     "sombra": false
+     "fase": 950
     },
     {
      "id": "objeto:onda",
      "x": 540,
      "y": 2440,
+     "escala": 1.0,
+     "sombra": false,
      "boia": 16,
-     "fase": 1.6,
-     "sombra": false
+     "fase": 1.6
     }
    ],
-   "legenda_y": 1690
+   "legenda_y": 1690,
+   "cortes": [
+    {
+     "f": 0.6,
+     "fundo": "fundo_mar",
+     "atores": [
+      {
+       "id": "frente:panico:desespero",
+       "x": 540,
+       "y": 1500,
+       "escala": 0.8,
+       "sombra": false,
+       "boia": 20,
+       "inclina": 5
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": -500,
+       "y": 1800,
+       "escala": 1.0,
+       "sombra": false,
+       "vai": [
+        360,
+        1800,
+        0,
+        2.2
+       ]
+      }
+     ]
+    }
+   ]
   }
  ],
  "capa": {

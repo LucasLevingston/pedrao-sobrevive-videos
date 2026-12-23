@@ -1,7 +1,10 @@
 {
   "canal": "Pedrão Sobrevive?",
   "frase_final": "Comenta o que você acha, pedrão sobrevive?",
-  "personagem": { "status": "aprovado", "folhas": "personagem/" },
+  "personagem": {
+    "status": "aprovado",
+    "folhas": "personagem/"
+  },
   "voz": {
     "ferramenta": "VoiceStudio (MCP local)",
     "nome": "voz braba dos shorts",
@@ -11,11 +14,27 @@
     "max_caracteres_bloco": 180
   },
   "publicacao": {
-    "ferramenta": "Metricool (MCP)",
-    "metricool_blogId": null,
-    "redes": ["instagram", "tiktok", "youtube"],
+    "servico": "publer",
+    "contas": null,
+    "redes": [
+      "instagram",
+      "tiktok",
+      "youtube"
+    ],
+    "ferramenta": "Publer (MCP, https://mcp.publer.com)",
     "horario": "12:00",
     "fuso": "America/Sao_Paulo",
     "videos_por_dia": 1
+  },
+  "voz_pedrao": {
+    "nome": "Pedrão (personagem)",
+    "perfil_id": "e9a8b6f5",
+    "idioma": "pt",
+    "uso": "falas do próprio Pedrão"
+  },
+  "qualidade": {
+    "plano_max_s": 3.4,
+    "movimento_min": 1.0,
+    "fala_min": 0.5
   }
 }

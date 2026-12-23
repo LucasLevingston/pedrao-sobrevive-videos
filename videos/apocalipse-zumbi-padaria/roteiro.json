@@ -1,0 +1,1151 @@
+{
+ "cenas": [
+  {
+   "voz": "00",
+   "fala": "O mundo acabou. Zumbi pra todo lado. E o Pedrão correu pro lugar mais seguro.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "objeto:zumbi_b",
+     "x": 150,
+     "y": 1700,
+     "escala": 1.3,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "vai": [
+      -300,
+      1700,
+      1.4,
+      2.5
+     ]
+    },
+    {
+     "id": "perfil:correndo:desespero",
+     "x": 1400,
+     "y": 1660,
+     "escala": 1.0,
+     "vai": [
+      540,
+      1660,
+      0,
+      2.6,
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "texto": "APOCALIPSE",
+     "y": 300,
+     "tam": 110,
+     "cor": "vermelho",
+     "t": 0.2,
+     "cor_texto": "branco"
+    }
+   ],
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.6,
+     "atores": [
+      {
+       "id": "frente:comemorando:feliz",
+       "x": 540,
+       "y": 1660,
+       "escala": 1.0,
+       "pula": [
+        0.2,
+        0.8
+       ]
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.2,
+       1
+      ]
+     },
+     "tags": [
+      {
+       "texto": "A PADARIA!",
+       "y": 330,
+       "tam": 110,
+       "cor": "amarelo",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p1",
+   "fala": "Aqui ninguém me pega!",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:apontando:corajoso",
+     "x": 540,
+     "y": 2300,
+     "escala": 1.85,
+     "sombra": false
+    }
+   ],
+   "quem": "pedrao",
+   "transicao": "zoom",
+   "camera": {
+    "zoom": [
+     1,
+     1.12
+    ]
+   }
+  },
+  {
+   "voz": "01",
+   "fala": "Tinha pão pra um ano. Ele só precisava ficar quieto.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:acenando:feliz",
+     "x": 330,
+     "y": 1660,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:pao",
+     "x": 800,
+     "y": 1100,
+     "escala": 2.6,
+     "sombra": false,
+     "entra": "pop",
+     "t": 0.6,
+     "boia": 16
+    }
+   ],
+   "tags": [
+    {
+     "texto": "PÃO PRA 1 ANO",
+     "y": 330,
+     "tam": 90,
+     "cor": "verde",
+     "t": 0.3
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.6,
+     "atores": [
+      {
+       "id": "frente:barriga:fome",
+       "x": 540,
+       "y": 2300,
+       "escala": 1.85,
+       "sombra": false
+      },
+      {
+       "id": "objeto:pao",
+       "x": 850,
+       "y": 900,
+       "escala": 2.2,
+       "sombra": false,
+       "boia": 16
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.1,
+       1
+      ]
+     },
+     "tags": [
+      {
+       "texto": "FICA QUIETO...",
+       "y": 330,
+       "tam": 80,
+       "cor": "branco",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "02",
+   "fala": "O primeiro pão ele comeu por fome. O quadragésimo, por nervoso.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:comendo:mastigando",
+     "x": 540,
+     "y": 1660,
+     "escala": 1.0,
+     "pula": [
+      0.3,
+      0.9,
+      1.5
+     ]
+    }
+   ],
+   "particulas": [
+    {
+     "tipo": "migalha",
+     "x": 540,
+     "y": 1250,
+     "t": 0.2,
+     "n": 60,
+     "continuo": 1.4,
+     "dur": 0.8,
+     "forca": 0.6
+    }
+   ],
+   "sons": [
+    [
+     0.2,
+     "crunch"
+    ],
+    [
+     0.8,
+     "crunch"
+    ],
+    [
+     1.4,
+     "crunch"
+    ]
+   ],
+   "tags": [
+    {
+     "texto": "PÃO 1",
+     "y": 300,
+     "tam": 110,
+     "cor": "amarelo",
+     "t": 0.05,
+     "ate": 1.2
+    },
+    {
+     "texto": "PÃO 12",
+     "y": 300,
+     "tam": 125,
+     "cor": "amarelo",
+     "t": 1.2,
+     "ate": 2.0
+    },
+    {
+     "texto": "PÃO 40",
+     "y": 300,
+     "tam": 150,
+     "cor": "vermelho",
+     "t": 2.0,
+     "cor_texto": "branco"
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "frente:comendo:mastigando",
+       "x": 540,
+       "y": 2300,
+       "escala": 1.85,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.14
+      ]
+     },
+     "particulas": [
+      {
+       "tipo": "migalha",
+       "x": 540,
+       "y": 1250,
+       "t": 0,
+       "n": 60,
+       "continuo": 1.4,
+       "dur": 0.8,
+       "forca": 0.6
+      }
+     ],
+     "sons": []
+    }
+   ]
+  },
+  {
+   "voz": "03",
+   "fala": "Aí ele teve uma ideia genial: assar mais um.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:apontando:corajoso",
+     "x": 380,
+     "y": 1660,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:pao",
+     "x": 800,
+     "y": 900,
+     "escala": 2.4,
+     "sombra": false,
+     "entra": "pop",
+     "t": 1.0,
+     "boia": 14
+    }
+   ],
+   "tags": [
+    {
+     "texto": "IDEIA GENIAL",
+     "y": 330,
+     "tam": 95,
+     "cor": "amarelo",
+     "t": 0.2
+    }
+   ],
+   "sons": [
+    [
+     1.0,
+     "ding"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.62,
+     "atores": [
+      {
+       "id": "frente:chave:corajoso",
+       "x": 620,
+       "y": 1660,
+       "escala": 1.0,
+       "pula": [
+        0.2
+       ]
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.3,
+       1.45
+      ],
+      "foco": [
+       780,
+       1150
+      ]
+     },
+     "tags": [
+      {
+       "texto": "FORNO: LIGADO",
+       "y": 330,
+       "tam": 84,
+       "cor": "vermelho",
+       "t": 0.1,
+       "cor_texto": "branco"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p2",
+   "fala": "Só mais um pãozinho!",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "objeto:pao",
+     "x": 830,
+     "y": 1150,
+     "escala": 2.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "frente:dando_ombros:feliz",
+     "x": 480,
+     "y": 2150,
+     "escala": 1.6,
+     "sombra": false,
+     "troca": [
+      {
+       "t": 0.8,
+       "id": "frente:comemorando:feliz"
+      }
+     ]
+    }
+   ],
+   "quem": "pedrao",
+   "camera": {
+    "zoom": [
+     1.12,
+     1
+    ]
+   }
+  },
+  {
+   "voz": "04",
+   "fala": "Só que cheiro de pão quentinho atravessa parede.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:comemorando:feliz",
+     "x": 540,
+     "y": 1660,
+     "escala": 1.0,
+     "troca": [
+      {
+       "t": 1.6,
+       "id": "frente:com_medo:surpresa"
+      }
+     ]
+    }
+   ],
+   "hora": [
+    0,
+    0.6,
+    1.0,
+    2.0
+   ],
+   "particulas": [
+    {
+     "tipo": "brilho",
+     "x": 900,
+     "y": 1100,
+     "t": 0,
+     "n": 60,
+     "larg": 120,
+     "continuo": 2.5,
+     "dur": 1.2,
+     "forca": 0.5
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:zumbi",
+       "x": 200,
+       "y": 940,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      },
+      {
+       "id": "objeto:zumbi_b",
+       "x": 900,
+       "y": 960,
+       "escala": 1.1,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.35,
+       1.55
+      ],
+      "foco": [
+       540,
+       600
+      ]
+     },
+     "hora": 0.6,
+     "particulas": [],
+     "tags": [
+      {
+       "texto": "CHEIRINHO...",
+       "y": 1100,
+       "tam": 80,
+       "cor": "branco",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "05",
+   "fala": "Em um minuto, a rua inteira estava na vitrine.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "objeto:zumbi",
+     "x": 200,
+     "y": 930,
+     "escala": 0.9,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4
+    },
+    {
+     "id": "objeto:zumbi_b",
+     "x": 880,
+     "y": 950,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "t": 0.5,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:zumbi",
+     "x": 420,
+     "y": 960,
+     "escala": 0.8,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "t": 1.0,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:zumbi_b",
+     "x": 660,
+     "y": 940,
+     "escala": 0.85,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "t": 1.5,
+     "entra": "pop"
+    },
+    {
+     "id": "frente:panico:desespero",
+     "x": 540,
+     "y": 1660,
+     "escala": 1.0
+    }
+   ],
+   "hora": 0.8,
+   "tensao": true,
+   "transicao": "chicote",
+   "sons": [
+    [
+     0.5,
+     "thud"
+    ],
+    [
+     1.0,
+     "thud"
+    ],
+    [
+     1.5,
+     "thud"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "frente:com_medo:medo",
+       "x": 540,
+       "y": 2300,
+       "escala": 1.85,
+       "sombra": false
+      },
+      {
+       "id": "objeto:zumbi",
+       "x": 140,
+       "y": 1100,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      },
+      {
+       "id": "objeto:zumbi_b",
+       "x": 940,
+       "y": 1120,
+       "escala": 1.1,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.18
+      ],
+      "tremer": [
+       [
+        0,
+        0.5
+       ]
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p3",
+   "fala": "Sai fora! O pão é meu!",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:apontando:bravo",
+     "x": 540,
+     "y": 2200,
+     "escala": 1.7,
+     "sombra": false,
+     "troca": [
+      {
+       "t": 0.9,
+       "id": "frente:chave:bravo"
+      }
+     ]
+    },
+    {
+     "id": "objeto:zumbi_b",
+     "x": 930,
+     "y": 1200,
+     "escala": 0.9,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4
+    }
+   ],
+   "quem": "pedrao",
+   "hora": 1,
+   "camera": {
+    "zoom": [
+     1.15,
+     1
+    ],
+    "tremer": [
+     [
+      0,
+      0.4
+     ]
+    ]
+   }
+  },
+  {
+   "voz": "06",
+   "fala": "A porta começou a rachar. E os zumbis entraram.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:com_medo:medo",
+     "x": 540,
+     "y": 1660,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:zumbi",
+     "x": -300,
+     "y": 1720,
+     "escala": 1.35,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "vai": [
+      190,
+      1720,
+      0.8,
+      1.6
+     ]
+    },
+    {
+     "id": "objeto:zumbi_b",
+     "x": 1400,
+     "y": 1730,
+     "escala": 1.4,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "vai": [
+      900,
+      1730,
+      1.2,
+      1.6
+     ]
+    }
+   ],
+   "hora": 1,
+   "tensao": true,
+   "sons": [
+    [
+     0.8,
+     "thud"
+    ],
+    [
+     1.3,
+     "thud"
+    ],
+    [
+     1.9,
+     "thud"
+    ]
+   ],
+   "particulas": [
+    {
+     "tipo": "areia",
+     "x": 540,
+     "y": 1660,
+     "t": 1.2,
+     "n": 60,
+     "larg": 450
+    }
+   ],
+   "camera": {
+    "tremer": [
+     [
+      0.8,
+      2.0
+     ]
+    ],
+    "zoom": [
+     1.08,
+     1
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.6,
+     "atores": [
+      {
+       "id": "frente:panico:desespero",
+       "x": 540,
+       "y": 2300,
+       "escala": 1.85,
+       "sombra": false
+      },
+      {
+       "id": "objeto:zumbi",
+       "x": 120,
+       "y": 1500,
+       "escala": 1.3,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      },
+      {
+       "id": "objeto:zumbi_b",
+       "x": 960,
+       "y": 1520,
+       "escala": 1.35,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.15
+      ]
+     },
+     "particulas": [],
+     "sons": []
+    }
+   ]
+  },
+  {
+   "voz": "07",
+   "fala": "Só restava uma saída: dividir o último pão.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:em_pe:culpado",
+     "x": 400,
+     "y": 1660,
+     "escala": 1.0,
+     "troca": [
+      {
+       "t": 0.9,
+       "id": "frente:barriga:fome"
+      }
+     ]
+    },
+    {
+     "id": "objeto:pao",
+     "x": 820,
+     "y": 1150,
+     "escala": 2.2,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:zumbi_b",
+     "x": 1400,
+     "y": 1720,
+     "escala": 1.3,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "vai": [
+      930,
+      1720,
+      0.3,
+      1.5
+     ]
+    }
+   ],
+   "hora": 1,
+   "transicao": "coxinha",
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:pao",
+       "x": 540,
+       "y": 1150,
+       "escala": 4.4,
+       "sombra": false,
+       "boia": 18
+      },
+      {
+       "id": "frente:barriga:fome",
+       "x": 240,
+       "y": 2250,
+       "escala": 1.4,
+       "sombra": false
+      },
+      {
+       "id": "objeto:zumbi",
+       "x": 940,
+       "y": 1900,
+       "escala": 1.5,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.18
+      ],
+      "foco": [
+       540,
+       1100
+      ]
+     },
+     "particulas": [
+      {
+       "tipo": "brilho",
+       "x": 540,
+       "y": 1000,
+       "t": 0,
+       "n": 40,
+       "larg": 230,
+       "continuo": 1.6,
+       "dur": 0.9,
+       "forca": 0.4
+      }
+     ],
+     "tags": [
+      {
+       "texto": "O ÚLTIMO PÃO",
+       "y": 330,
+       "tam": 100,
+       "cor": "amarelo",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p4",
+   "fala": "Nem vem, esse é meu!",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "frente:comendo:mastigando",
+     "x": 540,
+     "y": 1660,
+     "escala": 1.0,
+     "pula": [
+      0.6
+     ]
+    },
+    {
+     "id": "objeto:zumbi",
+     "x": 170,
+     "y": 1720,
+     "escala": 1.3,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4
+    },
+    {
+     "id": "objeto:zumbi_b",
+     "x": 910,
+     "y": 1730,
+     "escala": 1.4,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4
+    }
+   ],
+   "quem": "pedrao",
+   "hora": 1,
+   "particulas": [
+    {
+     "tipo": "migalha",
+     "x": 540,
+     "y": 1250,
+     "t": 0.3,
+     "n": 60,
+     "continuo": 1.4,
+     "dur": 0.8,
+     "forca": 0.6
+    }
+   ],
+   "sons": [
+    [
+     0.3,
+     "crunch"
+    ],
+    [
+     0.9,
+     "crunch"
+    ]
+   ],
+   "camera": {
+    "zoom": [
+     1.2,
+     1.3
+    ],
+    "foco": [
+     540,
+     1200
+    ]
+   }
+  },
+  {
+   "voz": "08",
+   "fala": "Agora o forno apitou. E o zumbi da frente está de avental.",
+   "fundo": "padaria",
+   "atores": [
+    {
+     "id": "objeto:zumbi",
+     "x": -300,
+     "y": 1720,
+     "escala": 1.5,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "vai": [
+      300,
+      1720,
+      0.4,
+      1.4
+     ]
+    },
+    {
+     "id": "frente:com_medo:surpresa",
+     "x": 800,
+     "y": 1660,
+     "escala": 0.9
+    }
+   ],
+   "hora": 1,
+   "tensao": true,
+   "sons": [
+    [
+     0.2,
+     "ding"
+    ],
+    [
+     0.5,
+     "ding"
+    ],
+    [
+     1.8,
+     "thud"
+    ]
+   ],
+   "tags": [
+    {
+     "texto": "PIIIII!",
+     "y": 330,
+     "tam": 120,
+     "cor": "vermelho",
+     "t": 0.2,
+     "cor_texto": "branco"
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:zumbi_padeiro",
+       "x": 540,
+       "y": 2100,
+       "escala": 2.6,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      },
+      {
+       "id": "objeto:pao",
+       "x": 820,
+       "y": 1500,
+       "escala": 2.0,
+       "sombra": false,
+       "boia": 10
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.2
+      ],
+      "foco": [
+       540,
+       900
+      ]
+     },
+     "tags": [
+      {
+       "texto": "O PADEIRO?!",
+       "y": 330,
+       "tam": 100,
+       "cor": "amarelo",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "09",
+   "tipo": "encerramento",
+   "tensao": true,
+   "fundo": "padaria",
+   "hora": 1,
+   "fala": "Comenta o que você acha, pedrão sobrevive?",
+   "atores": [
+    {
+     "id": "objeto:zumbi",
+     "x": 140,
+     "y": 1720,
+     "escala": 1.3,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "vai": [
+      280,
+      1720,
+      0,
+      4.5
+     ]
+    },
+    {
+     "id": "frente:panico:desespero",
+     "x": 540,
+     "y": 1660,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:zumbi_b",
+     "x": 940,
+     "y": 1730,
+     "escala": 1.4,
+     "sombra": false,
+     "boia": 10,
+     "inclina": 4,
+     "vai": [
+      800,
+      1730,
+      0,
+      4.5
+     ]
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.6,
+     "atores": [
+      {
+       "id": "frente:com_medo:medo",
+       "x": 540,
+       "y": 2300,
+       "escala": 1.85,
+       "sombra": false
+      },
+      {
+       "id": "objeto:zumbi",
+       "x": 100,
+       "y": 1600,
+       "escala": 1.3,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      },
+      {
+       "id": "objeto:zumbi_b",
+       "x": 980,
+       "y": 1620,
+       "escala": 1.3,
+       "sombra": false,
+       "boia": 10,
+       "inclina": 4
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "capa": {
+  "fundo": "padaria",
+  "hora": 1,
+  "atores": [
+   {
+    "id": "frente:panico:desespero",
+    "x": 540,
+    "y": 1660,
+    "escala": 1.05
+   },
+   {
+    "id": "objeto:zumbi",
+    "x": 150,
+    "y": 1750,
+    "escala": 1.3,
+    "sombra": false,
+    "boia": 10,
+    "inclina": 4
+   },
+   {
+    "id": "objeto:zumbi_b",
+    "x": 930,
+    "y": 1760,
+    "escala": 1.35,
+    "sombra": false,
+    "boia": 10,
+    "inclina": 4
+   }
+  ],
+  "texto": [
+   "PEDRÃO",
+   "SOBREVIVE?"
+  ]
+ },
+ "post": {
+  "titulo": "Pedrão preso numa padaria no apocalipse zumbi",
+  "descricao": "Zumbi pra todo lado e o Pedrão trancado numa padaria. Tinha pão pra um ano. Tinha.",
+  "hashtags": [
+   "#pedraosobrevive",
+   "#apocalipsezumbi",
+   "#animacao",
+   "#humor",
+   "#sobrevivencia"
+  ]
+ }
+}

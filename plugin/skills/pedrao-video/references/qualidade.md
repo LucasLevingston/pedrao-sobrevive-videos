@@ -16,8 +16,11 @@ Rode `validar` e `voz`, confira o `video.mp4` com ffprobe e olhe pelo menos um q
 
 **Imagem e som**
 - 1080x1920, com vídeo e áudio de duração igual.
+- O comando `video` terminou com `APROVADO`: cada fala foi achada no som do arquivo pronto. Sem essa linha, reprova.
+- Pedrão se mexe em toda cena, o cenário se move e a imagem muda a cada corte.
 - Texto sem cobrir o rosto, sem corte e dentro da área segura.
 - Nada flutuando, cortado sem querer ou atrás do objeto errado.
+- Narrador e Pedrão com as vozes certas, a boca dele mexendo quando fala.
 - Voz oficial em todos os blocos, sem corte, repetição ou troca de volume. A trilha não cobre a fala.
 
 **Post:** título, descrição, hashtags e capa prontos, sem erro de português e sem nada de outro canal.

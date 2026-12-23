@@ -8,4 +8,4 @@ Produz os vídeos do canal Pedrão Sobrevive.
 
 Todo vídeo termina com "Comenta o que você acha, pedrão sobrevive?".
 
-Precisa de: acesso ao repositório no GitHub, VoiceStudio aberto no computador e, para publicar, o perfil do canal no Metricool.
+Precisa de: acesso ao repositório no GitHub, VoiceStudio aberto no computador e, para publicar, o conector do Publer autorizado na sua conta.

@@ -1,18 +1,112 @@
 {
  "00": {
-  "audio_id": "1485ec4f",
-  "ok": true
+  "texto": "Pedrão acordou numa ilha deserta. Sem barco, sem sinal e sem almoço.",
+  "perfil": "d3ffebf1",
+  "audio_id": "1485ec4f"
  },
  "01": {
-  "audio_id": "cec4c82d",
-  "ok": true
+  "texto": "Mas ele olhou pro lado e tinha uma geladeira. Cheia.",
+  "perfil": "d3ffebf1",
+  "audio_id": "cec4c82d"
  },
  "02": {
-  "audio_id": "1bcf33c1",
-  "ok": true
+  "texto": "Era comida pra um mês inteiro. Só precisava economizar.",
+  "perfil": "d3ffebf1",
+  "audio_id": "1bcf33c1"
  },
  "16": {
-  "audio_id": "76ed6288",
-  "ok": true
+  "texto": "Comenta o que você acha, pedrão sobrevive?",
+  "perfil": "d3ffebf1",
+  "audio_id": "76ed6288"
+ },
+ "03": {
+  "texto": "Então ele fez um plano. Uma coxinha por dia.",
+  "perfil": "d3ffebf1",
+  "audio_id": "b2b9b20f"
+ },
+ "04": {
+  "texto": "Às duas da tarde, ele já estava no dia vinte e sete.",
+  "perfil": "d3ffebf1",
+  "audio_id": "3479b1d1"
+ },
+ "05": {
+  "texto": "De noite, só restava uma coxinha. A última. A sagrada.",
+  "perfil": "d3ffebf1",
+  "audio_id": "eb0c0b8c"
+ },
+ "14": {
+  "texto": "E comeu a coxinha.",
+  "perfil": "d3ffebf1",
+  "audio_id": "910396e9"
+ },
+ "p1": {
+  "texto": "Cadê o meu almoço?",
+  "perfil": "e9a8b6f5",
+  "audio_id": "c7e001a0"
+ },
+ "p2": {
+  "texto": "Relaxa! É uma coxinha por dia.",
+  "perfil": "e9a8b6f5",
+  "audio_id": "3bcbe8cb"
+ },
+ "p3": {
+  "texto": "Coxinha! Eu te amo!",
+  "perfil": "e9a8b6f5",
+  "audio_id": "4561de7a"
+ },
+ "06": {
+  "texto": "Foi aí que a maré começou a subir.",
+  "perfil": "d3ffebf1",
+  "audio_id": "b5f673f9"
+ },
+ "07": {
+  "texto": "Sumiu a areia. Sumiu a palmeira. E ele se agarrou na única coisa que boiava.",
+  "perfil": "d3ffebf1",
+  "audio_id": "6284393d"
+ },
+ "08": {
+  "texto": "A geladeira! Vazia, ela virou um barco. A gula salvou o Pedrão!",
+  "perfil": "d3ffebf1",
+  "audio_id": "25ba5d07"
+ },
+ "p4": {
+  "texto": "Agora eu sou capitão!",
+  "perfil": "e9a8b6f5",
+  "audio_id": "b74e044a"
+ },
+ "09": {
+  "texto": "Por uns quarenta segundos.",
+  "perfil": "d3ffebf1",
+  "audio_id": "1d8af503"
+ },
+ "10": {
+  "texto": "Porque a última coxinha ainda estava cheirando. E alguém sentiu o cheiro.",
+  "perfil": "d3ffebf1",
+  "audio_id": "114d4b86"
+ },
+ "11": {
+  "texto": "Uma barbatana. Depois duas. Depois cinco.",
+  "perfil": "d3ffebf1",
+  "audio_id": "56ffe7fd"
+ },
+ "12": {
+  "texto": "Era só jogar a coxinha pra longe e remar pro outro lado.",
+  "perfil": "d3ffebf1",
+  "audio_id": "e17837a3"
+ },
+ "p5": {
+  "texto": "Desculpa, tubarão. Era a última.",
+  "perfil": "e9a8b6f5",
+  "audio_id": "c0efcf9e"
+ },
+ "13": {
+  "texto": "Pedrão olhou pro tubarão. Olhou pra coxinha.",
+  "perfil": "d3ffebf1",
+  "audio_id": "3773f7f2"
+ },
+ "15": {
+  "texto": "Lá no fundo, apareceu a luz de um barco. Só que a geladeira começou a afundar.",
+  "perfil": "d3ffebf1",
+  "audio_id": "cf172744"
  }
 }
