@@ -22,3 +22,6 @@ Ama comer e pensa em comida em quase toda situação. É guloso, atrapalhado, es
 
 ## Comida na história
 A comida motiva a decisão ruim: ele arrisca a segurança por ela, troca equipamento por ela, esconde dos outros, distrai-se com o cheiro. Use quando render piada ou mover a história; não enfie em toda cena. A graça vem das escolhas dele, nunca de humilhar o corpo.
+
+## Nível de detalhe
+Ambiente, objetos e personagem são detalhados: textura, costuras, veios, desgaste, brilho e sombra. Prefira poucos objetos bem trabalhados a muitos objetos simples; cada um precisa servir à cena. Use o nível atual do `kit/` como piso.
