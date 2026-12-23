@@ -1,0 +1,72 @@
+{
+ "00": {
+  "texto": "O mundo acabou. Zumbi pra todo lado. E o Pedrão correu pro lugar mais seguro.",
+  "perfil": "d3ffebf1",
+  "audio_id": "481bda1c"
+ },
+ "p1": {
+  "texto": "Aqui ninguém me pega!",
+  "perfil": "b3302a2f",
+  "audio_id": "5d3b202c"
+ },
+ "01": {
+  "texto": "Tinha pão pra um ano. Ele só precisava ficar quieto.",
+  "perfil": "d3ffebf1",
+  "audio_id": "34c6665b"
+ },
+ "02": {
+  "texto": "O primeiro pão ele comeu por fome. O quadragésimo, por nervoso.",
+  "perfil": "d3ffebf1",
+  "audio_id": "d693ec6f"
+ },
+ "03": {
+  "texto": "Aí ele teve uma ideia genial: assar mais um.",
+  "perfil": "d3ffebf1",
+  "audio_id": "c6dcb28c"
+ },
+ "p2": {
+  "texto": "Só mais um pãozinho!",
+  "perfil": "b3302a2f",
+  "audio_id": "27c5dddd"
+ },
+ "04": {
+  "texto": "Só que cheiro de pão quentinho atravessa parede.",
+  "perfil": "d3ffebf1",
+  "audio_id": "c4fce465"
+ },
+ "05": {
+  "texto": "Em um minuto, a rua inteira estava na vitrine.",
+  "perfil": "d3ffebf1",
+  "audio_id": "b1cca097"
+ },
+ "p3": {
+  "texto": "Sai fora! O pão é meu!",
+  "perfil": "b3302a2f",
+  "audio_id": "63b7b325"
+ },
+ "06": {
+  "texto": "A porta começou a rachar. E os zumbis entraram.",
+  "perfil": "d3ffebf1",
+  "audio_id": "11924bbf"
+ },
+ "07": {
+  "texto": "Só restava uma saída: dividir o último pão.",
+  "perfil": "d3ffebf1",
+  "audio_id": "c0177878"
+ },
+ "p4": {
+  "texto": "Nem vem, esse é meu!",
+  "perfil": "b3302a2f",
+  "audio_id": "5cf1adfe"
+ },
+ "08": {
+  "texto": "Agora o forno apitou. E o zumbi da frente está de avental.",
+  "perfil": "d3ffebf1",
+  "audio_id": "e519fc61"
+ },
+ "09": {
+  "texto": "Comenta o que você acha, pedrão sobrevive?",
+  "perfil": "d3ffebf1",
+  "audio_id": "76ed6288"
+ }
+}

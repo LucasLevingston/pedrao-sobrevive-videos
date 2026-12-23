@@ -2,12 +2,6 @@
 
 30 temas. O próximo vídeo está em [PROXIMO.md](PROXIMO.md).
 
-## Em produção (1)
-
-| Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
-|---|---|---|---|---|---|
-| Pedrão preso numa padaria no apocalipse zumbi | apocalipse | Os zumbis cercam o bairro e ele se tranca no melhor lugar possível: a padaria. | O pão acaba, a porta racha e o forno apita. | cozinha | `apocalipse-zumbi-padaria` |
-
 ## Na fila (8)
 
 | Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
@@ -21,11 +15,12 @@
 | Pedrão, um tubarão e uma marmita | natureza | A boia furou, o tubarão chegou e a marmita ainda está quente. | O tubarão devolve a marmita vazia e quer mais. | ilha | `tubarao-marmita` |
 | Pedrão num bunker com comida para dez anos | apocalipse | O mundo acabou e ele achou um bunker com estoque para dez anos. | Sobra uma lata sem rótulo, e alguém bate na porta por dentro. | cozinha | `bunker-estoque` |
 
-## Pronto (1)
+## Pronto (2)
 
 | Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
 |---|---|---|---|---|---|
 | Pedrão numa ilha deserta com uma geladeira | natureza | Ele acorda numa ilha deserta e a única coisa que veio junto foi uma geladeira cheia. | A maré sobe, a geladeira vira barco e uma barbatana começa a dar voltas. | ilha | `ilha-geladeira` |
+| Pedrão preso numa padaria no apocalipse zumbi | apocalipse | Os zumbis cercam o bairro e ele se tranca no melhor lugar possível: a padaria. | O pão acaba, a porta racha e o forno apita. | cozinha | `apocalipse-zumbi-padaria` |
 
 ## Ideia (20)
 

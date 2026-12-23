@@ -33,12 +33,12 @@
    "gancho": "Os zumbis cercam o bairro e ele se tranca no melhor lugar possível: a padaria.",
    "comida": "O cheiro de pão quentinho atrai mais zumbi do que gente.",
    "final_em_aberto": "O pão acaba, a porta racha e o forno apita.",
-   "status": "em_producao",
-   "video": null,
+   "status": "pronto",
+   "video": "videos/apocalipse-zumbi-padaria/video.mp4",
    "agendado_para": null,
    "url": null,
    "id_publicacao": null,
-   "obs": "Roteiro e cenário prontos; gravando vozes"
+   "obs": "Aguardando conta do Publer para agendar"
   },
   {
    "id": "floresta-churrasco",
