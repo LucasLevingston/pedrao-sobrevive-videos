@@ -9,7 +9,7 @@ O VoiceStudio roda no computador do usuário e chega pelo MCP local. Procure as 
 - O resultado foi um WAV no computador, com o caminho em `output_path`.
 - Os blocos seguintes levaram 63, 110 e 137 s. Depois, até uma frase de quatro palavras estourou o tempo várias vezes, com `check_health` ainda respondendo `ok`. Saúde `ok` não prova que ele gera.
 - Geração que estoura o tempo pode aparecer no histórico, mas o arquivo não foi gravado na pasta: refaça o bloco.
-- A voz do Pedrão é o perfil "pedrao audio" (`b3302a2f`), criado pelo usuário; cada fala curta levou de 95 a 130 s.
+- A voz do Pedrão é o perfil "Pedrão (voz real)" (`1ec80a8a`), clonado do áudio do usuário. Gere com `speed` 1.8 (na velocidade normal sai arrastada); se a transcrição mostrar palavra errada, repita com 1.5 a 1.6.
 - O serviço não informou limite de texto. Os 180 caracteres por bloco são uma escolha de segurança, não um limite medido.
 
 ## Passos

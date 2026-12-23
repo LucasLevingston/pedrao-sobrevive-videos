@@ -322,7 +322,35 @@
      1
     ]
    },
-   "quem": "pedrao"
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:ovo",
+       "x": 780,
+       "y": 1700,
+       "escala": 1.8,
+       "sombra": false,
+       "boia": 10
+      },
+      {
+       "id": "frente:apontando:feliz",
+       "x": 330,
+       "y": 1880,
+       "escala": 1.19,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     }
+    }
+   ]
   },
   {
    "voz": "03",
@@ -537,7 +565,35 @@
      1.14
     ]
    },
-   "quem": "pedrao"
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:dando_ombros:bravo",
+       "x": 540,
+       "y": 2180,
+       "escala": 1.57,
+       "sombra": false
+      },
+      {
+       "id": "objeto:cebola",
+       "x": 900,
+       "y": 1150,
+       "escala": 1.8,
+       "sombra": false,
+       "boia": 14
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     }
+    }
+   ]
   },
   {
    "voz": "05",
@@ -770,7 +826,35 @@
      1
     ]
    },
-   "quem": "pedrao"
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:dino",
+       "x": 800,
+       "y": 1480,
+       "escala": 1.3,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "frente:panico:desespero",
+       "x": 290,
+       "y": 2030,
+       "escala": 1.27,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     }
+    }
+   ]
   },
   {
    "voz": "07",

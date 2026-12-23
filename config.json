@@ -27,10 +27,11 @@
     "videos_por_dia": 1
   },
   "voz_pedrao": {
-    "nome": "pedrao audio",
-    "perfil_id": "b3302a2f",
+    "nome": "Pedrão (voz real)",
+    "perfil_id": "1ec80a8a",
     "idioma": "pt",
-    "uso": "falas do próprio Pedrão"
+    "uso": "falas do próprio Pedrão",
+    "velocidade": 1.8
   },
   "qualidade": {
     "plano_max_s": 3.4,

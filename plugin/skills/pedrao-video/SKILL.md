@@ -12,7 +12,7 @@ Só uma autorização explícita do usuário no chat altera estes pontos. Passe-
 
 1. **Final.** A última fala de TODO vídeo é, exatamente: **"Comenta o que você acha, pedrão sobrevive?"** Nada vem depois. A história para com o destino do Pedrão em aberto.
 2. **Personagem.** Pedrão é gordão, careca, de barba cheia, peludo e usa macacão de mecânico. Leia `references/personagem.md`.
-3. **Vozes.** Narrador: "voz braba dos shorts". Falas do próprio Pedrão: "pedrao audio" (criada pelo usuário). As duas no VoiceStudio local, um bloco por vez. O Pedrão fala em todo vídeo. Leia `references/voz.md`. Nunca troque por outra voz ou ferramenta.
+3. **Vozes.** Narrador: "voz braba dos shorts". Falas do próprio Pedrão: "Pedrão (voz real)" (criada do áudio do usuário). As duas no VoiceStudio local, um bloco por vez. O Pedrão fala em todo vídeo. Leia `references/voz.md`. Nunca troque por outra voz ou ferramenta.
 6. **Nunca sem som.** Só entregue o `video.mp4` que o comando `video` aprovar. Não monte prévia por fora do motor, não use silêncio ou áudio provisório no lugar de uma fala e não chame `render` por outro caminho. Faltou voz: não há vídeo, só quadros parados.
 7. **Nada parado.** Pedrão se mexe o tempo todo, o cenário tem camadas em movimento e nenhum plano passa de 3,4 s sem corte. A história muda de imagem: hora do dia, maré, lugar, ângulo, objeto que vira outra coisa.
 4. **Publicação.** Publer, 1 vídeo por dia às 12h (America/Sao_Paulo). Leia `references/publicacao.md`.
