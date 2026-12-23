@@ -1,0 +1,23 @@
+# Voz por partes no VoiceStudio
+
+O VoiceStudio roda no computador do usuário e chega pelo MCP local. Procure as ferramentas com "voicestudio" no nome (com prefixo de dispositivo remoto numa sessão na nuvem). Leia o schema atual antes de usar; não invente operações.
+
+## Verificado em 23/12/2026
+- Operações usadas: `check_health`, `list_voices`, `generate_speech` (`text`, `profile_id`, `language`).
+- O perfil "voz braba dos shorts" (`722402e9`) recusou gerar: não tem transcrição e não havia modelo de transcrição instalado.
+- O perfil "voz braba dos shorts (mcp)" (`d3ffebf1`) tem transcrição e gerou a frase final: 2,95 s de áudio em 54 s, na CPU. É o perfil do `config.json`.
+- O resultado foi um WAV no computador, com o caminho em `output_path`.
+- O serviço não informou limite de texto. Os 180 caracteres por bloco são uma escolha de segurança, não um limite medido.
+
+## Passos
+1. `check_health`. Falhou: tente mais uma vez; persistindo, pare e diga o que falta (computador ligado, aplicativo do Claude e VoiceStudio abertos).
+2. `list_voices` e confirme `voz.perfil_id` e `voz.perfil_nome` do `config.json`. Se sumiu, procure pelo nome oficial e confirme com o usuário. Não use outra voz.
+3. Liste os blocos: `python3 motor/video.py videos/<id>/roteiro.json blocos`. Guarde o andamento em `videos/<id>/voz/estado.json`: `{"00": {"texto": "...", "audio_id": "...", "output_path": "...", "ok": true}}`.
+4. Gere **um bloco por vez**, em ordem, e espere terminar. Não gere em paralelo: isso não foi confirmado como suportado.
+5. Se der timeout, consulte `list_history` antes de repetir; a geração pode ter terminado. Máximo de 2 novas tentativas por bloco.
+6. Traga cada WAV para `videos/<id>/voz/NN.wav`. Na nuvem, copie de `output_path` pelas ferramentas de arquivos do computador; se a pasta não estiver conectada, peça acesso a ela uma vez. Se não for WAV PCM de 16 bits, converta com ffmpeg.
+7. Rode `python3 motor/video.py videos/<id>/roteiro.json voz`. Ele confere integridade, duração, volume e ritmo. Refaça só os blocos reprovados.
+8. O motor junta os blocos em ordem na montagem. Confira pausas e volume no vídeo final.
+
+Ao retomar, pule os blocos `ok` cujo texto não mudou. Guarde os áudios até o vídeo ser aprovado.
+O motor só conhece os arquivos `NN.wav`; se a integração mudar, atualize apenas este documento e o `config.json`.

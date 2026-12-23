@@ -1,17 +1,21 @@
 {
- "serie": "30 dias pro Ruan",
- "metricool_blogId": null,
- "metricool_redes": [
-  "instagram",
-  "tiktok",
-  "youtube"
- ],
- "horarios": [
-  "11:00",
-  "15:00",
-  "19:00"
- ],
- "fuso": "America/Sao_Paulo",
- "obs": "metricool_blogId fica null até o canal ser conectado no Metricool. Com null, os episódios são produzidos e ficam na fila (status pronto) sem agendar.",
- "canal": "LUNEX (conta será conectada no Metricool)"
+  "canal": "Pedrão Sobrevivência",
+  "frase_final": "Comenta o que você acha, pedrão sobrevive?",
+  "personagem": { "status": "aprovado", "folhas": "personagem/" },
+  "voz": {
+    "ferramenta": "VoiceStudio (MCP local)",
+    "nome": "voz braba dos shorts",
+    "perfil_id": "d3ffebf1",
+    "perfil_nome": "voz braba dos shorts (mcp)",
+    "idioma": "pt",
+    "max_caracteres_bloco": 180
+  },
+  "publicacao": {
+    "ferramenta": "Metricool (MCP)",
+    "metricool_blogId": null,
+    "redes": ["instagram", "tiktok", "youtube"],
+    "horario": "12:00",
+    "fuso": "America/Sao_Paulo",
+    "videos_por_dia": 1
+  }
 }
