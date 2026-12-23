@@ -5,7 +5,11 @@ S = lambda t, hz, fase=0: math.sin(2 * math.pi * (hz * t + fase))
 def suave(t): t = min(max(t, 0), 1); return t * t * (3 - 2 * t)
 def mola(t, k=1.9): t = min(max(t, 0), 1) - 1; return 1 + (k + 1) * t**3 + k * t**2
 def mix(a, b, q): return tuple(x + (y - x) * q for x, y in zip(a, b))
-TROCA = .30   # segundos para ir de uma pose à outra
+TROCA = .55   # segundos para ir de uma pose à outra
+def liso(t): t = min(max(t, 0), 1); return t * t * t * (t * (t * 6 - 15) + 10)   # acelera e freia sem tranco
+def interp(a, b, q):
+    if isinstance(a, tuple): return tuple(x + (y - x) * q for x, y in zip(a, b))
+    return a + (b - a) * q
 
 def base(pose):
     p = {**K.PADRAO, **K.P[pose]}
@@ -41,7 +45,7 @@ def quadro(trilha, t, boca=None, sem=1):
     """trilha: [(início, 'frente:pose:expr:dano'), ...]. Devolve (id, ajustes, salto em pixels)."""
     i = max(k for k, (ini, _) in enumerate(trilha) if ini <= t or k == 0); ini, ident = trilha[i]; q = ident.split(":") + ["", "", ""]; vista, pose, expr = q[0], q[1], q[2] or "neutro"; tt = t - ini
     pis, olh = olhos(t, sem, expr)
-    if i and tt < .12: pis = max(pis, 1 - tt / .12)          # pisca na troca de expressão
+    if i and tt < .2: pis = max(pis, math.sin(math.pi * tt / .2))          # pisca na troca de expressão
     an = dict(pisca=pis, olhar=olh, sobr=-5 * max(0, S(t, .7)) - (10 * boca if boca else 0))
     if boca is not None: an["boca"] = boca
     if vista == "perfil":
@@ -58,11 +62,15 @@ def quadro(trilha, t, boca=None, sem=1):
     if i:
         ant = trilha[i - 1][1].split(":") + ["", ""]
         if ant[0] == "frente" and tt < TROCA:
-            o = base(ant[1] or "em_pe"); k = mola(tt / TROCA)
+            r = tt / TROCA; k = liso(r) + .07 * math.sin(math.pi * r) * r * r          # chega com um leve balanço
+            o = base(ant[1] or "em_pe"); gv = gesto(ant[1] or "em_pe", t - trilha[i - 1][0] + .15)
             for c in ("E", "D", "pE", "pD"): n[c] = mix(o[c], n[c], k)
-            n["giro"] = o["giro"] + (n["giro"] - o["giro"]) * k
-            if tt < TROCA * .35: n["mE"], n["mD"], n["prop"], n["frente"] = o["mE"], o["mD"], o["prop"], o["frente"]
-            am = math.sin(min(tt / TROCA, 1) * math.pi); g["corpo"] = (g["corpo"][0] + .05*am, g["corpo"][1] - .07*am)   # antecipação
+            n["giro"] = interp(o["giro"], n["giro"], k)
+            # o gesto antigo se desfaz enquanto o novo nasce: sem salto de posição
+            w = liso(r); zero = {"mastiga": 0, "salto": 0}
+            g = {c: interp(gv.get(c, zero.get(c, 0)), g.get(c, zero.get(c, 0)), w) for c in {*g, *gv}}
+            if r < .5: n["mE"], n["mD"], n["prop"], n["frente"] = o["mE"], o["mD"], o["prop"], o["frente"]
+            am = math.sin(r * math.pi) ** 2; g["corpo"] = (g["corpo"][0] + .025*am, g["corpo"][1] - .035*am)
     an.update({k: v for k, v in n.items() if k not in ("mE", "mD", "E", "D")})
     for c in ("E", "D"): an[c] = (n[c][0] + g[c][0], n[c][1] + g[c][1], n["m" + c])
     for c in ("pE", "pD"): an[c] = (n[c][0] + g[c][0], n[c][1] + g[c][1])

@@ -18,7 +18,7 @@ AQUI = os.path.dirname(os.path.abspath(__file__)); RAIZ = os.path.dirname(AQUI)
 sys.path[:0] = [AQUI, os.path.join(RAIZ, "kit")]
 import animacao, cenarios, pedrao, svg as SVG  # noqa: E402
 CFG = json.load(open(os.path.join(RAIZ, "config.json"), encoding="utf-8")); FRASE_FINAL = CFG["frase_final"]; REG = CFG["qualidade"]
-W, H, FPS, PASSO = 1080, 1920, 30, 15      # desenho animado a 15 desenhos por segundo; câmera e deslocamento a 30
+W, H, FPS, PASSO = 1080, 1920, 30, 30      # o boneco é redesenhado em todos os quadros
 INK = (27, 20, 32)
 CORES = {"amarelo": (255, 214, 64), "vermelho": (214, 62, 56), "azul": (92, 140, 196), "verde": (110, 190, 100), "branco": (255, 255, 255), "preto": INK, "creme": (241, 231, 208)}
 PEDRAO = ("frente", "perfil", "costas", "cabeca"); PX0, PY0, PX1, PY1, PE = -800, -760, 800, 560, 452
@@ -40,7 +40,7 @@ def camadas(nome):
         if piv: m = 30; bb = (max(0, bb[0] - m), max(0, bb[1] - m), min(1280, bb[2] + m), min(H, bb[3] + m))
         out.append((im.crop(bb), bb[0] - 100, bb[1], mov, piv))
     return out
-def suave(t): t = min(max(t, 0), 1); return 1 - (1 - t) ** 3
+def suave(t): t = min(max(t, 0), 1); return t * t * t * (t * (t * 6 - 15) + 10)
 def mola(t, k=1.7): t = min(max(t, 0), 1) - 1; return 1 + (k + 1) * t**3 + k * t**2
 
 def texto(c, s, x, y, tam, cor=(255, 255, 255), borda=10, maxw=980):
@@ -140,7 +140,7 @@ class Video:
     @lru_cache(None)
     def envelope(self, k):
         w = wave.open(self.wav(k)); sr = w.getframerate(); x = np.frombuffer(w.readframes(w.getnframes()), np.int16) / 32768; j = sr // PASSO; n = -(-len(x) // j); x = np.pad(x, (0, n * j - len(x)))
-        e = np.sqrt((x.reshape(n, j) ** 2).mean(1)); e = e / (np.percentile(e, 92) + 1e-6); return np.clip(e, 0, 1) ** .8
+        e = np.sqrt((x.reshape(n, j) ** 2).mean(1)); e = e / (np.percentile(e, 92) + 1e-6); return np.convolve(np.clip(e, 0, 1) ** .8, [.2, .6, .2], 'same')   # a boca abre e fecha sem piscar
 
     # ---------------------------------------------------------------- linha do tempo
     def montar(self):
@@ -225,7 +225,7 @@ class Video:
         if k and self.quem(c0) == "pedrao":
             e = self.envelope(k); n = int((t - c0.get("espera", .12)) * PASSO + 1e-6); boca = round(float(e[n]), 2) if 0 <= n < len(e) else 0.0
         ho = pl.get("hora", 0); ho = ho[0] + (ho[1] - ho[0]) * min(max((t - ho[2]) / ho[3], 0), 1) if isinstance(ho, list) else ho
-        tq = math.floor((T + .001) * PASSO) / PASSO; cv = (pl["fundo"], tq, round(ho, 3)); b = self._ult.get("fundo")
+        tq = math.floor((T + .001) * 15) / 15; cv = (pl["fundo"], tq, round(ho, 3)); b = self._ult.get("fundo")
         if not b or b[0] != cv: b = (cv, fundo(pl["fundo"], tq, ho)); self._fundo = b
         self._ult["fundo"] = b; c = b[1].copy()
         if pl.get("desfoque"): c = c.filter(ImageFilter.BoxBlur(pl["desfoque"]))
