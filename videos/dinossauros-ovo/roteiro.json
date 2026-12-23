@@ -100,6 +100,32 @@
      1.12
     ]
    },
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:ovo",
+       "x": 680,
+       "y": 1660,
+       "escala": 2.3,
+       "sombra": false
+      },
+      {
+       "id": "frente:comemorando:fome",
+       "x": 260,
+       "y": 1660,
+       "escala": 1.0
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.2,
+       1.0
+      ]
+     }
+    }
+   ],
    "quem": "pedrao"
   },
   {
