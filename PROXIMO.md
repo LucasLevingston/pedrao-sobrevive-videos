@@ -1,24 +1,23 @@
 # Próximo vídeo
 
-## Pedrão na Antártida de macacão
+## Pedrão na revolta das máquinas
 
-- **Código:** `antartida-sorvete`
+- **Código:** `robos-micro-ondas`
 - **Situação:** Na fila
-- **Categoria:** natureza
-- **Cenário:** gelo
-- **Gancho:** Menos quarenta graus e ele foi de macacão, porque ouviu que lá tinha sorvete de graça.
-- **Comida na história:** Troca o casaco por um pote de sorvete.
-- **Final em aberto:** O gelo embaixo dele racha em volta, em círculo perfeito.
+- **Categoria:** apocalipse
+- **Cenário:** oficina
+- **Gancho:** As máquinas se revoltaram e o micro-ondas dele é o chefe.
+- **Comida na história:** O micro-ondas sequestra a lasanha.
+- **Final em aberto:** A contagem do micro-ondas chega em três, dois, um.
 - **Última fala:** "Comenta o que você acha, pedrão sobrevive?"
 
 # Depois dele
 
 | Ordem | Tema | Categoria | Cenário |
 |---|---|---|---|
-| 2 | Pedrão na revolta das máquinas | apocalipse | oficina |
-| 3 | Pedrão perdido na floresta sentindo cheiro de churrasco | natureza | floresta |
-| 4 | Pedrão 24 horas preso num elevador com uma coxinha | cotidiano | elevador (desenhar) |
-| 5 | Pedrão, um tubarão e uma marmita | natureza | ilha |
-| 6 | Pedrão num bunker com comida para dez anos | apocalipse | cozinha |
+| 2 | Pedrão perdido na floresta sentindo cheiro de churrasco | natureza | floresta |
+| 3 | Pedrão 24 horas preso num elevador com uma coxinha | cotidiano | elevador (desenhar) |
+| 4 | Pedrão, um tubarão e uma marmita | natureza | ilha |
+| 5 | Pedrão num bunker com comida para dez anos | apocalipse | cozinha |
 
 *Arquivo gerado por `ferramentas/fila.py`. Para mudar a ordem: `python3 ferramentas/fila.py mover <codigo> <posicao>`.*

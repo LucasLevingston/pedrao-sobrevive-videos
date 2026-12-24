@@ -1,0 +1,1008 @@
+{
+ "cenas": [
+  {
+   "voz": "00",
+   "fala": "Menos quarenta graus. E Pedrão chegou na Antártida de macacão e um casaquinho.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "perfil:andando:feliz",
+     "x": -150,
+     "y": 1700,
+     "escala": 1.0,
+     "vai": [
+      520,
+      1700,
+      0,
+      2.4,
+      0,
+      1
+     ]
+    },
+    {
+     "id": "objeto:casaco",
+     "x": 900,
+     "y": 900,
+     "escala": 0.6,
+     "sombra": false,
+     "boia": 30
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "-40 GRAUS",
+     "y": 300,
+     "cor": "azul",
+     "tam": 130,
+     "t": 0.1
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:com_medo:surpresa",
+       "x": 540,
+       "y": 1950,
+       "escala": 1.35,
+       "treme": true
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p1",
+   "fala": "Cadê o sorvete de graça?",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "objeto:barraca",
+     "x": 760,
+     "y": 1640,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "frente:apontando:fome",
+     "x": 300,
+     "y": 1800,
+     "escala": 1.15
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.12
+    ]
+   },
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:apontando:fome",
+       "x": 540,
+       "y": 2050,
+       "escala": 1.45
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.12,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "01",
+   "fala": "Um pinguim explicou a regra: sorvete de graça, só para quem entregar o casaco.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "objeto:barraca",
+     "x": 540,
+     "y": 1500,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "objeto:pinguim",
+     "x": 230,
+     "y": 1780,
+     "escala": 0.9,
+     "sombra": false,
+     "entra": "pop"
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "A REGRA",
+     "y": 300,
+     "cor": "vermelho",
+     "tam": 90,
+     "t": 0.1
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:pinguim",
+       "x": 760,
+       "y": 1720,
+       "escala": 1.1,
+       "sombra": false,
+       "boia": 14
+      },
+      {
+       "id": "objeto:casaco",
+       "x": 300,
+       "y": 1350,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 22
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.1,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "SORVETE = CASACO",
+       "y": 300,
+       "cor": "preto",
+       "tam": 80,
+       "t": 0.1,
+       "cor_texto": "branco"
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "02",
+   "fala": "O vento estava tão forte que a barba dele quase virou picolé.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "frente:com_medo:medo",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.05,
+     "treme": true
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.15
+    ]
+   },
+   "tensao": true,
+   "sons": [
+    [
+     0.1,
+     "whoosh"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:dando_ombros:cansado",
+       "x": 540,
+       "y": 2050,
+       "escala": 1.45,
+       "treme": true
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "CONGELANDO",
+       "y": 300,
+       "cor": "azul",
+       "tam": 90,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "03",
+   "fala": "Mesmo assim, ele trocou o casaco por um pote gigante.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "objeto:casaco",
+     "x": 260,
+     "y": 1300,
+     "escala": 1.0,
+     "sombra": false,
+     "vai": [
+      830,
+      1350,
+      0.2,
+      1.2,
+      0,
+      1
+     ]
+    },
+    {
+     "id": "frente:acenando:feliz",
+     "x": 300,
+     "y": 1700,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:pinguim",
+     "x": 840,
+     "y": 1700,
+     "escala": 0.95,
+     "sombra": false
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:sorvete",
+       "x": 760,
+       "y": 1700,
+       "escala": 1.3,
+       "sombra": false,
+       "entra": "pop"
+      },
+      {
+       "id": "frente:comemorando:feliz",
+       "x": 320,
+       "y": 1700,
+       "escala": 1.0,
+       "pula": [
+        0.1
+       ]
+      },
+      {
+       "id": "objeto:pinguim_casaco",
+       "x": 930,
+       "y": 1420,
+       "escala": 0.55,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.1,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "TROCADO!",
+       "y": 300,
+       "cor": "amarelo",
+       "tam": 90,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "tada"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p2",
+   "fala": "Casaco eu arrumo outro. Sorvete de graça, nunca!",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "frente:comemorando:feliz",
+     "x": 540,
+     "y": 2000,
+     "escala": 1.4
+    },
+    {
+     "id": "objeto:sorvete",
+     "x": 880,
+     "y": 1760,
+     "escala": 0.8,
+     "sombra": false,
+     "boia": 16
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.12
+    ]
+   },
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:apontando:corajoso",
+       "x": 300,
+       "y": 1750,
+       "escala": 1.1
+      },
+      {
+       "id": "objeto:sorvete",
+       "x": 800,
+       "y": 1700,
+       "escala": 1.25,
+       "sombra": false,
+       "boia": 14
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.12,
+       1.0
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "04",
+   "fala": "Ele sentou no gelo e começou a comer, tremendo da careca até a bota.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "frente:sorvete:mastigando",
+     "x": 420,
+     "y": 1700,
+     "escala": 1.1,
+     "treme": true
+    },
+    {
+     "id": "objeto:sorvete",
+     "x": 830,
+     "y": 1720,
+     "escala": 1.0,
+     "sombra": false
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:sorvete:mastigando",
+       "x": 540,
+       "y": 2050,
+       "escala": 1.5,
+       "treme": true
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.14
+      ]
+     },
+     "tags": [
+      {
+       "texto": "BRRR!",
+       "y": 300,
+       "cor": "azul",
+       "tam": 130,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "crunch"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "05",
+   "fala": "Em cinco minutos, já não sentia o nariz. Em dez, não sentia a colher.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "frente:com_medo:surpresa",
+     "x": 540,
+     "y": 2000,
+     "escala": 1.4,
+     "treme": true
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "5 MINUTOS",
+     "y": 300,
+     "cor": "preto",
+     "tam": 110,
+     "t": 0.1,
+     "cor_texto": "branco"
+    }
+   ],
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:sorvete:cansado",
+       "x": 320,
+       "y": 1700,
+       "escala": 1.0,
+       "treme": true
+      },
+      {
+       "id": "objeto:sorvete",
+       "x": 800,
+       "y": 1700,
+       "escala": 1.15,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.14,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "10 MINUTOS",
+       "y": 300,
+       "cor": "vermelho",
+       "tam": 110,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "06",
+   "fala": "O pinguim avisou que o barco de volta saía naquele instante.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "objeto:navio",
+     "x": 760,
+     "y": 1340,
+     "escala": 0.8,
+     "sombra": false
+    },
+    {
+     "id": "objeto:pinguim_casaco",
+     "x": 300,
+     "y": 1720,
+     "escala": 1.05,
+     "sombra": false,
+     "entra": "esquerda"
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "ÚLTIMO BARCO",
+     "y": 300,
+     "cor": "vermelho",
+     "tam": 90,
+     "t": 0.1
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:navio",
+       "x": 540,
+       "y": 1380,
+       "escala": 1.1,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:pinguim_casaco",
+       "x": 900,
+       "y": 1760,
+       "escala": 0.75,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p3",
+   "fala": "Só mais uma bolinha e eu vou!",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "frente:sorvete:feliz",
+     "x": 360,
+     "y": 1800,
+     "escala": 1.2
+    },
+    {
+     "id": "objeto:sorvete",
+     "x": 820,
+     "y": 1720,
+     "escala": 1.05,
+     "sombra": false,
+     "boia": 10
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.14
+    ]
+   },
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:apontando:feliz",
+       "x": 540,
+       "y": 2050,
+       "escala": 1.45
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.14,
+       1.0
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "07",
+   "fala": "Ele comeu mais doze, e o barco foi embora sem ele.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "frente:barriga:feliz",
+     "x": 540,
+     "y": 2000,
+     "escala": 1.35
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "+12 BOLAS",
+     "y": 300,
+     "cor": "amarelo",
+     "tam": 120,
+     "t": 0.1
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:navio",
+       "x": 420,
+       "y": 1340,
+       "escala": 0.7,
+       "sombra": false,
+       "vai": [
+        1400,
+        1340,
+        0,
+        2.0,
+        0,
+        1
+       ]
+      },
+      {
+       "id": "frente:panico:desespero",
+       "x": 300,
+       "y": 1760,
+       "escala": 1.0,
+       "treme": true
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.1,
+       1.0
+      ]
+     },
+     "tags": [],
+     "sons": [
+      [
+       0,
+       "fail"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "08",
+   "fala": "Aí veio um estalo bem alto, logo debaixo da bota.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "objeto:rachadura",
+     "x": 540,
+     "y": 1790,
+     "escala": 0.45,
+     "sombra": false,
+     "entra": "pop"
+    },
+    {
+     "id": "frente:com_medo:surpresa",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.0
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.18
+    ]
+   },
+   "tensao": true,
+   "hora": [
+    0,
+    1,
+    0,
+    2.0
+   ],
+   "sons": [
+    [
+     0.2,
+     "thud"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:rachadura",
+       "x": 540,
+       "y": 1800,
+       "escala": 0.75,
+       "sombra": false
+      },
+      {
+       "id": "frente:com_medo:medo",
+       "x": 540,
+       "y": 1750,
+       "escala": 1.15,
+       "treme": true
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.2,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "CRAC!",
+       "y": 300,
+       "cor": "vermelho",
+       "tam": 160,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p4",
+   "fala": "Foi a minha barriga, né?",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "objeto:rachadura",
+     "x": 540,
+     "y": 1790,
+     "escala": 0.85,
+     "sombra": false
+    },
+    {
+     "id": "frente:barriga:medo",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.1
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "hora": 1,
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:barriga:culpado",
+       "x": 540,
+       "y": 2050,
+       "escala": 1.45
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.1,
+       1.0
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "09",
+   "fala": "Não foi. O gelo rachou em volta dele, num círculo perfeito.",
+   "fundo": "gelo",
+   "atores": [
+    {
+     "id": "objeto:rachadura",
+     "x": 540,
+     "y": 1810,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "frente:panico:desespero",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.0,
+     "treme": true
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.15,
+     1.0
+    ]
+   },
+   "tensao": true,
+   "hora": 1,
+   "sons": [
+    [
+     0.1,
+     "thud"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:rachadura",
+       "x": 540,
+       "y": 1780,
+       "escala": 1.25,
+       "sombra": false,
+       "entra": "pop"
+      },
+      {
+       "id": "frente:panico:desespero",
+       "x": 540,
+       "y": 1640,
+       "escala": 0.8,
+       "treme": true
+      },
+      {
+       "id": "objeto:sorvete",
+       "x": 760,
+       "y": 1600,
+       "escala": 0.4,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     },
+     "tags": [
+      {
+       "texto": "CÍRCULO PERFEITO",
+       "y": 300,
+       "cor": "preto",
+       "tam": 80,
+       "t": 0.1,
+       "cor_texto": "branco"
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "thud"
+      ],
+      [
+       0.5,
+       "agua"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "10",
+   "tipo": "encerramento",
+   "fundo": "gelo",
+   "fala": "Comenta o que você acha, pedrão sobrevive?",
+   "atores": [
+    {
+     "id": "objeto:rachadura",
+     "x": 540,
+     "y": 1790,
+     "escala": 1.1,
+     "sombra": false
+    },
+    {
+     "id": "frente:com_medo:desespero",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.0,
+     "treme": true
+    }
+   ],
+   "hora": 1
+  }
+ ],
+ "capa": {
+  "fundo": "gelo",
+  "ator": "frente:sorvete:feliz",
+  "texto": [
+   "PEDRÃO",
+   "SOBREVIVE?"
+  ]
+ },
+ "post": {
+  "titulo": "Ele trocou o casaco por sorvete 🍦🥶",
+  "descricao": "Menos quarenta graus, e o Pedrão só pensava no sorvete de graça.",
+  "hashtags": [
+   "#pedraosobrevive",
+   "#antartida",
+   "#sorvete",
+   "#frio",
+   "#humor"
+  ]
+ }
+}

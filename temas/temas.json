@@ -1,6 +1,5 @@
 {
  "fila": [
-  "antartida-sorvete",
   "robos-micro-ondas",
   "floresta-churrasco",
   "elevador-coxinha",
@@ -76,8 +75,8 @@
    "gancho": "Menos quarenta graus e ele foi de macacão, porque ouviu que lá tinha sorvete de graça.",
    "comida": "Troca o casaco por um pote de sorvete.",
    "final_em_aberto": "O gelo embaixo dele racha em volta, em círculo perfeito.",
-   "status": "na_fila",
-   "video": null,
+   "status": "pronto",
+   "video": "videos/antartida-sorvete",
    "agendado_para": null,
    "url": null,
    "id_publicacao": null,

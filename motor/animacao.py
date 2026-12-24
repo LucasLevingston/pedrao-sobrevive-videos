@@ -22,7 +22,7 @@ def gesto(pose, t):
     elif pose == "apontando": k = max(0, S(t, 1.8)); g.update(D=(-10 + 14*k, 5*k), E=(3*a, 14*b), cab=(6*k, 14*k, 0), dx=16*k, giro=2.5*k)
     elif pose == "comemorando": k = abs(S(t, 1.5)); g.update(E=(18*S(t, 3), 24*S(t, 3, .2)), D=(18*S(t, 3, .5), 24*S(t, 3, .7)), dy=0, salto=70*k, corpo=(1 + .05*(1-k), 1 - .07*(1-k)), cab=(7*S(t, 1.5), 0, -8*k), pE=(16*k, -22*k), pD=(16*k, -22*k))
     elif pose == "barriga": g.update(E=(5*S(t, 1.6), 13*S(t, 1.6, .25)), D=(5*S(t, 1.6, .5), 13*S(t, 1.6, .75)), corpo=(1 + .022*S(t, 1.6), 1 - .018*S(t, 1.6)), cab=(5*S(t, .8), 6*S(t, .8), 6*a))
-    elif pose == "comendo": k = (1 + S(t, 1.7)) / 2; g.update(D=(-22*k, -46*k), E=(3*a, 10*b), cab=(5 - 7*k, 9*(1-k), 7*(1-k)), mastiga=11*S(t, 3.4), corpo=(1 + .02*k, 1 - .015*k))
+    elif pose in ("comendo", "sorvete"): k = (1 + S(t, 1.7)) / 2; g.update(D=(-22*k, -46*k), E=(3*a, 10*b), cab=(5 - 7*k, 9*(1-k), 7*(1-k)), mastiga=11*S(t, 3.4), corpo=(1 + .02*k, 1 - .015*k))
     elif pose == "com_medo": g.update(E=(5*S(t, 7), 7*S(t, 8)), D=(5*S(t, 7, .4), 7*S(t, 8, .4)), dx=6*S(t, 9), cab=(3*S(t, 8), 4*S(t, 7), 0), corpo=(1.01, .97 + .012*S(t, 6)), pE=(3*S(t, 7), 0), pD=(3*S(t, 7, .5), 0))
     elif pose == "chave": g.update(D=(14*S(t, 2), 22*S(t, 2, .15)), E=(3*a, 9*b), cab=(5*S(t, 1), 0, 4*a), giro=2.5*S(t, 1), corpo=(1, 1 + .025*S(t, 2)))
     elif pose == "dando_ombros": k = max(0, S(t, 1.1)); g.update(E=(14*k, 12*k), D=(14*k, 12*k), dy=-10*k, cab=(9*S(t, .7), 0, 10*k))

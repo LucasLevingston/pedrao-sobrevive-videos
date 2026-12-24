@@ -502,3 +502,58 @@ CENARIOS["casa_assombrada"] = lambda: "".join(c[1] for c in camadas_casa_assombr
 OBJETOS.update({"fantasma": lambda: (fantasma(0, -6), "-340 -720 680 730"), "fantasma_faca": lambda: (fantasma(0, -6, 1, True), "-340 -720 680 730"), "panelao": lambda: (panelao(0, -5), "-260 -600 520 610"),
                 "pudim": lambda: (pudim(0, -8), "-190 -200 380 224"), "porta_aberta": lambda: (porta(0, -52), "-310 -800 620 810"), "porta_fechada": lambda: (porta(0, -6, 1, False), "-240 -760 480 770"),
                 "janelinha": lambda: (janelinha(), "0 0 1080 1920")})
+
+# ------------------------------------------------------------------ Antártida (episódio 5)
+def pinguim(x=0, y=0, s=1, casaco=False):
+    pes = "".join(f'<ellipse cx="{a}" cy="-6" rx="52" ry="18" {st("#F0A030", 5)}/>' for a in (-56, 56))
+    corpo = forma("M-130 -10 Q-176 -250 -96 -370 Q-52 -436 0 -436 Q60 -436 100 -370 Q176 -250 130 -10 Q0 26 -130 -10 Z", "#2A3148", '<path d="M50 -460 Q170 -260 90 30 H200 V-460 Z" fill="#1C2236"/>') + forma("M-86 -16 Q-126 -210 -52 -268 Q0 -240 52 -268 Q126 -210 86 -16 Q0 4 -86 -16 Z", "#FFFFFF")
+    asas = forma("M-124 -280 Q-230 -190 -196 -96 Q-150 -120 -118 -190 Z", "#2A3148") + forma("M124 -280 Q240 -250 252 -340 Q196 -344 112 -312 Z", "#2A3148")
+    cara = "".join(f'<circle cx="{a}" cy="-348" r="30" {st("#fff", 5)}/><circle cx="{a+4}" cy="-344" r="13" fill="{INK}"/><circle cx="{a}" cy="-350" r="5" fill="#fff"/>' for a in (-40, 40)) + forma("M-34 -312 Q0 -330 34 -312 L0 -268 Z", "#F0A030", "", 5)
+    gorro = forma("M-84 -398 Q-60 -486 0 -488 Q62 -486 84 -398 Z", "#D63E38") + f'<rect x="-92" y="-408" width="184" height="30" rx="14" {st("#fff", 5)}/><circle cy="-496" r="24" {st("#fff", 5)}/>'
+    veste = (forma("M-140 -40 Q-160 -230 -90 -270 L-20 -240 L0 -200 L20 -240 L90 -270 Q160 -230 140 -40 Z", "#E8822A", linha("M0 -200 V-40 M-130 -130 H130", 7, "#A9561A")) + forma("M-96 -282 Q0 -214 96 -282 Q70 -236 0 -226 Q-70 -236 -96 -282 Z", "#F4EBD8")) if casaco else ""
+    return f'<g transform="translate({x} {y}) scale({s})">' + pes + corpo + veste + asas + cara + gorro + '</g>'
+
+def pote_sorvete(x=0, y=0, s=1):
+    bola = lambda a, b, r, c: f'<circle cx="{a}" cy="{b}" r="{r}" {st(c)}/><path d="M{a-r*.55} {b-r*.25} q{r*.25} {-r*.45} {r*.7} {-r*.5}" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>'
+    return (f'<g transform="translate({x} {y}) scale({s})">' + bola(-70, -250, 70, "#F59FB8") + bola(70, -250, 70, "#F6E3A6") + bola(0, -300, 82, "#8A5A3A") + f'<circle cx="6" cy="-392" r="22" {st("#D63E38", 5)}/>'
+            + forma("M-160 -240 H160 L126 0 H-126 Z", "#6FB8E0", "".join(f'<path d="M{a} -260 L{a*.8+10} 20 H{a*.8+44} L{a+40} -260 Z" fill="#FFFFFF"/>' for a in (-130, -40, 50)) + '<path d="M70 -260 H190 V20 H50 Z" fill="#000" opacity=".12"/>') + f'<rect x="-172" y="-256" width="344" height="34" rx="16" {st("#FFFFFF")}/></g>')
+
+def casaco(x=0, y=0, s=1):
+    return (f'<g transform="translate({x} {y}) scale({s})">' + forma("M-90 -330 Q0 -370 90 -330 L190 -200 L134 -160 L100 -200 V0 H-100 V-200 L-134 -160 L-190 -200 Z", "#E8822A", '<path d="M30 -370 H210 V20 H60 Z" fill="#C4661C"/>' + linha("M0 -300 V0 M-100 -90 H-30 M30 -90 H100", 7, "#A9561A"))
+            + forma("M-96 -334 Q0 -260 96 -334 Q70 -380 0 -384 Q-70 -380 -96 -334 Z", "#F4EBD8") + '</g>')
+
+def barraca_sorvete(x=0, y=0, s=1):
+    teto = "".join(forma(f"M{a} -520 h80 v70 q-40 46 -80 0 Z", "#D63E38" if k % 2 else "#FFFFFF", "", 5) for k, a in enumerate(range(-240, 240, 80)))
+    return (f'<g transform="translate({x} {y}) scale({s})">' + "".join(f'<rect x="{a}" y="-470" width="20" height="470" {st("#8A5E34", 5)}/>' for a in (-224, 204)) + forma("M-230 -200 H230 V0 H-230 Z", "#6FB8E0", linha("M-230 -140 H230", 8, "#fff"))
+            + f'<rect x="-250" y="-224" width="500" height="36" rx="10" {st("#F4EBD8")}/>' + teto + f'<rect x="-190" y="-150" width="380" height="100" rx="14" {st("#FFFFFF")}/><text x="0" y="-78" font-family="Anton, Impact, sans-serif" font-size="66" text-anchor="middle" fill="#D63E38">SORVETE GRÁTIS</text></g>')
+
+def rachadura(x=0, y=0, s=1):
+    q = R(12); pts = [(math.cos(a) * 380 * q.uniform(.93, 1.07), -120 + math.sin(a) * 105 * q.uniform(.93, 1.07)) for a in [i * math.pi / 18 for i in range(36)]]
+    d = "M" + " L".join(f"{a:.0f} {b:.0f}" for a, b in pts) + " Z"
+    ramos = " ".join(f"M{a:.0f} {b:.0f} l{a*.16+q.uniform(-20,20):.0f} {(b+120)*.3+q.uniform(-10,10):.0f}" for a, b in pts[::4])
+    return f'<g transform="translate({x} {y}) scale({s})"><path d="{d}" fill="none" stroke="#1F6C96" stroke-width="30" stroke-linejoin="round"/><path d="{d}" fill="none" stroke="#0C3352" stroke-width="12" stroke-linejoin="round"/>' + linha(ramos, 8, "#1F6C96") + '</g>'
+
+def camadas_gelo():
+    q = R(46)
+    ceu = grad("#3D7FB4", "#E4F5FB").replace(f'<rect width="{W}"', '<rect x="-100" width="1280"')
+    aurora = lambda y, c: f'<path d="M-160 {y} Q300 {y-170} 620 {y-30} T1240 {y-130} V{y-55} Q900 {y+30} 620 {y+40} T-160 {y+80} Z" fill="{c}" opacity=".35"/>'
+    def mont(x, y, s): return (f'<g transform="translate({x} {y}) scale({s})">' + forma("M-160 0 L-96 -150 L-70 -140 L0 -330 L34 -256 L58 -268 L160 0 Z", "#8FB6D2", '<path d="M0 -340 L34 -200 L6 -120 L40 0 H180 V-340 Z" fill="#6D97B8"/><path d="M0 -340 L-60 -160 L-34 -186 L-16 -150 L4 -200 L22 -150 L40 -190 L62 -160 L80 -230 Z" fill="#F6FCFF"/>', 4) + '</g>')
+    mar = f'<rect x="-100" y="1220" width="1280" height="180" fill="#2C7DA6"/>'
+    chao = forma("M-120 1360 Q400 1300 1210 1350 V1960 H-120 Z", "#F4FBFF", '<path d="M-120 1800 Q520 1700 1210 1800 V1960 H-120 Z" fill="#CFE5F2"/>' + bolas(90, 47, -80, 1160, 1400, 1900, (3, 8), "#CFE5F2") + tracos(60, 48, -80, 1120, 1410, 1890, "#B4D3E4", 5, (30, 90), .7))
+    neve = lambda s: bolas(75, s, -120, 1200, 0, H, (3, 11), "#fff", .9) + bolas(75, s, -120, 1200, -H, 0, (3, 11), "#fff", .9)
+    return [("ceu", ceu, NADA, None),
+            ("aurora_a", aurora(440, "#8CF0C0"), lambda t, h: dict(dx=50 * sen(t, .12), dy=12 * sen(t, .2)), None),
+            ("aurora_b", aurora(590, "#C9A8FF"), lambda t, h: dict(dx=-60 * sen(t, .1, .3), dy=14 * sen(t, .17)), None),
+            ("nuvens", nuvem(260, 320, 1.0, "#F4FAFD", "#C6DDEA") + nuvem(900, 700, .75, "#F4FAFD", "#C6DDEA"), lambda t, h: dict(dx=(t * 30) % 1500 - 400), None),
+            ("montes", mont(150, 1240, 2.2) + mont(900, 1240, 2.7) + mont(520, 1250, 1.5), NADA, None),
+            ("mar", mar, NADA, None),
+            ("ondas", cristas(1246, 1330, 6, 49, "#D8F6FA", "#1B5F84"), lambda t, h: dict(dx=60 * sen(t, .22), dy=6 * sen(t, .45)), None),
+            ("chao", chao + pedra(1020, 1640, .55, "#B6D4E4", "#8FB4CA") + pedra(70, 1500, .5, "#B6D4E4", "#8FB4CA"), NADA, None),
+            ("bando", pinguim(110, 1420, .34) + pinguim(190, 1446, .26) + pinguim(975, 1410, .3), lambda t, h: dict(dy=-abs(10 * sen(t, .9))), None),
+            ("neve_a", neve(50), lambda t, h: dict(dy=(t * 190) % H, dx=34 * sen(t, .3)), None),
+            ("neve_b", neve(51), lambda t, h: dict(dy=(t * 320) % H, dx=-44 * sen(t, .4)), None),
+            ("frio", '<rect x="-100" width="1280" height="1920" fill="#0E2A52"/>', lambda t, h: dict(alfa=.42 * h), None)]
+CAMADAS["gelo"] = camadas_gelo
+CENARIOS["gelo"] = lambda: "".join(c[1] for c in camadas_gelo())
+OBJETOS.update({"pinguim": lambda: (pinguim(0, -16), "-260 -540 520 550"), "pinguim_casaco": lambda: (pinguim(0, -16, 1, True), "-260 -540 520 550"), "sorvete": lambda: (pote_sorvete(0, -8), "-185 -430 370 440"),
+                "casaco": lambda: (casaco(0, -8), "-200 -400 400 410"), "barraca": lambda: (barraca_sorvete(0, -6), "-260 -540 520 550"), "rachadura": lambda: (rachadura(0, -20), "-470 -300 940 340")})

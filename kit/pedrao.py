@@ -337,6 +337,7 @@ P = {
  "comemorando": dict(E=(146, 12, "punho"), D=(146, 12, "punho"), pE=(8, 0), pD=(8, 0)),
  "barriga":     dict(E=(38, -92, "aberta"), D=(38, -92, "aberta"), frente=1),
  "comendo":     dict(E=(34, -96, "aberta"), D=(58, 176, "punho"), prop="coxinha", frente=1),
+ "sorvete":     dict(E=(34, -96, "aberta"), D=(58, 176, "punho"), prop="colher", frente=1),
  "com_medo":    dict(E=(78, 134, "espalmada"), D=(78, 134, "espalmada"), frente=1, pE=(-7, 0), pD=(-7, 0)),
  "chave":       dict(E=(34, -100, "punho"), D=(112, 50, "punho"), prop="chave"),
  "dando_ombros":dict(E=(48, 84, "espalmada"), D=(48, 84, "espalmada")),
@@ -349,9 +350,10 @@ def frente(pose="em_pe", expr="neutro", dano=False, costas=False, an=None):
     """an: ajustes do quadro (ângulos, cabeça, corpo, boca, piscada). Sem an, sai a pose parada das folhas."""
     p = {**PADRAO, **P[pose], **(an or {})}; g = []; pe, pd = p["pE"], p["pD"]; rc, cx, cy = p["cab"]; sx, sy = p["corpo"]
     g.append(f'<g transform="translate(-92 268) scale(-1 1)">{perna(*pe, dano)}</g><g transform="translate(92 268)">{perna(*pd, dano)}</g>')
-    prop = {"coxinha": coxinha(-2, 74, 1.15, 176, True), "chave": chave(0, 74, 1.05, 180)}.get(p.get("prop"), "")
+    prop = {"coxinha": coxinha(-2, 74, 1.15, 176, True), "chave": chave(0, 74, 1.05, 180),
+            "colher": f'<rect x="-9" y="58" width="18" height="84" rx="9" fill="#C9D3DC" stroke="{INK}" stroke-width="5"/><circle cx="0" cy="166" r="40" fill="#F59FB8" stroke="{INK}" stroke-width="6"/><path d="M-20 176 q10 16 30 8" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/>'}.get(p.get("prop"), "")
     bE = f'<g transform="translate(-196 -84) scale(-1 1)">{braco(*p["E"], "", dano, 3)}</g>'
-    bD = f'<g transform="translate(196 -84)">{braco(*p["D"], prop, dano, 4, p.get("prop") == "coxinha")}</g>'
+    bD = f'<g transform="translate(196 -84)">{braco(*p["D"], prop, dano, 4, p.get("prop") in ("coxinha", "colher"))}</g>'
     cab = f'<g transform="translate({cx:.1f} {-300 + cy:.1f}) rotate({rc:.2f} 0 120)">{cabeca(expr, costas, an)}</g>'
     t = tronco(dano, costas)
     if costas: c = [bE, bD, t, cab]
