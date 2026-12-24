@@ -1,6 +1,5 @@
 {
  "fila": [
-  "casa-assombrada-cozinha",
   "antartida-sorvete",
   "robos-micro-ondas",
   "floresta-churrasco",
@@ -182,8 +181,8 @@
    "gancho": "Todo mundo fugiu da casa. Ele ficou porque o fantasma cozinha bem.",
    "comida": "Elogia o tempero do fantasma e pede para repetir.",
    "final_em_aberto": "O fantasma avisa que o prato principal é ele.",
-   "status": "na_fila",
-   "video": null,
+   "status": "pronto",
+   "video": "videos/casa-assombrada-cozinha",
    "agendado_para": null,
    "url": null,
    "id_publicacao": null,

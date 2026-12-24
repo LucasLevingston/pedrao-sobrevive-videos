@@ -427,3 +427,78 @@ CAMADAS["prehistoria"] = camadas_prehistoria
 CENARIOS["prehistoria"] = lambda: "".join(c[1] for c in camadas_prehistoria())
 OBJETOS.update({"ovo": lambda: (ovo(0, -5), "-130 -285 260 290"), "ovo_rachado": lambda: (ovo(0, -5, 1, True), "-130 -285 260 290"), "frigideira": lambda: (frigideira(0, -5), "-380 -180 760 190"),
                 "frigideira_vazia": lambda: (frigideira(0, -5, 1, False), "-380 -180 760 190"), "cebola": lambda: (cebola(0, -16), "-80 -175 160 180"), "dino": lambda: (dino(0, -6), "-500 -780 1000 790")})
+
+# ------------------------------------------------------------------ casa assombrada (episódio 4)
+def fantasma(x=0, y=0, s=1, faca=False):
+    """Fantasma cozinheiro: lençol, chapéu de chef e colher de pau; com 'faca', sorriso maldoso."""
+    corpo = forma("M-190 0 Q-214 -250 -150 -390 Q-90 -500 0 -500 Q96 -500 152 -390 Q214 -250 190 0 Q150 -52 110 -8 Q70 -60 30 -12 Q-10 -62 -52 -12 Q-92 -60 -130 -8 Q-160 -48 -190 0 Z", "#EAF6F4",
+                  '<path d="M60 -520 Q190 -360 130 40 H240 V-520 Z" fill="#C2DEDD"/>' + linha("M-120 -250 q-20 90 -8 170 M-30 -190 q10 80 -6 140", 7, "#C2DEDD"))
+    olhos = "".join(f'<ellipse cx="{a}" cy="-350" rx="30" ry="42" fill="{INK}"/><circle cx="{a-8}" cy="-366" r="10" fill="#fff"/>' for a in (-56, 56))
+    if faca: olhos += linha("M-100 -420 L-24 -386 M100 -420 L24 -386", 16, INK)
+    boca = (forma("M-92 -276 Q0 -190 92 -282 Q60 -160 -8 -168 Q-70 -176 -92 -276 Z", "#3B2334") + '<path d="M-60 -250 l14 28 l18 -20 l16 26 l18 -24 l18 20 l18 -30" fill="#fff"/>') if faca else forma("M-52 -278 Q0 -256 52 -278 Q40 -214 0 -212 Q-40 -214 -52 -278 Z", "#3B2334", '<ellipse cx="0" cy="-214" rx="28" ry="16" fill="#E8708A"/>')
+    chapeu = forma("M-84 -484 V-548 Q-160 -556 -134 -624 Q-110 -676 -52 -652 Q-30 -720 34 -690 Q90 -712 114 -652 Q170 -648 146 -590 Q136 -556 86 -550 V-484 Z", "#FFFFFF", linha("M-40 -548 v-40 M0 -548 v-54 M40 -548 v-40", 6, "#C9CDD6") + '<path d="M-90 -512 H90 V-482 H-90 Z" fill="#DDE2EA"/>')
+    if faca: mao = forma("M208 -250 L236 -440 Q300 -400 280 -250 Z", METAL, '<path d="M250 -430 Q286 -380 268 -260" stroke="#fff" stroke-width="10" fill="none"/>') + f'<rect x="200" y="-258" width="86" height="34" rx="10" {st("#6B4324")}/>'
+    else: mao = f'<path d="M206 -200 L270 -410" stroke="{INK}" stroke-width="34" stroke-linecap="round"/><path d="M206 -200 L270 -410" stroke="#B9813F" stroke-width="20" stroke-linecap="round"/><ellipse cx="276" cy="-430" rx="34" ry="48" transform="rotate(18 276 -430)" {st("#B9813F")}/>'
+    bracos = forma("M-160 -290 Q-264 -270 -272 -196 Q-220 -170 -150 -200 Z", "#EAF6F4") + mao + forma("M150 -290 Q236 -270 244 -212 Q206 -168 150 -196 Z", "#EAF6F4")
+    return f'<g transform="translate({x} {y}) scale({s})">' + halo(0, -300, 340, "#BFFFF0", .35) + corpo + bracos + olhos + boca + chapeu + '</g>'
+
+def panelao(x=0, y=0, s=1):
+    fogo = "".join(forma(f"M{a-30} 0 Q{a-40} -44 {a} -84 Q{a+38} -40 {a+28} 0 Z", "#FF8A3C", f'<path d="M{a-12} 0 Q{a-14} -24 {a+2} -44 Q{a+18} -22 {a+12} 0 Z" fill="#FFE27A"/>', 5) for a in (-110, -38, 38, 110))
+    caldo = f'<ellipse cx="0" cy="-330" rx="186" ry="38" {st("#4A2A1C")}/>' + bolas(16, 81, -140, 140, -348, -316, (8, 18), "#6E3F28") + bolas(7, 82, -130, 130, -346, -318, (9, 14), "#C9503A")
+    pote = forma("M-190 -330 Q-226 -60 -90 -52 H90 Q226 -60 190 -330 Q0 -270 -190 -330 Z", "#4A4654", '<path d="M70 -340 Q200 -200 60 -40 H260 V-340 Z" fill="#332F3D"/><path d="M-150 -270 Q-170 -170 -116 -100" stroke="#fff" stroke-width="14" fill="none" opacity=".3" stroke-linecap="round"/>')
+    alcas = "".join(f'<circle cx="{a}" cy="-270" r="30" fill="none" stroke="{INK}" stroke-width="18"/>' for a in (-208, 208))
+    vapor = linha("M-90 -380 q-30 -40 0 -80 q30 -40 0 -80 M20 -390 q-30 -44 0 -88 q30 -44 0 -80 M112 -380 q-24 -36 0 -70 q26 -36 0 -64", 14, "#F4F1EA", 'opacity=".6"')
+    return f'<g transform="translate({x} {y}) scale({s})">' + alcas + caldo + pote + fogo + vapor + '</g>'
+
+def pudim(x=0, y=0, s=1):
+    return (f'<g transform="translate({x} {y}) scale({s})"><ellipse cx="0" cy="-8" rx="176" ry="30" {st("#FFFFFF")}/>' + forma("M-130 -16 L-96 -150 Q0 -186 96 -150 L130 -16 Q0 24 -130 -16 Z", "#F2B64A", '<path d="M50 -190 L140 20 H170 V-190 Z" fill="#D9922E"/>')
+            + forma("M-96 -150 Q0 -190 96 -150 L104 -118 Q84 -92 70 -120 Q56 -74 34 -116 Q10 -96 -8 -120 Q-30 -70 -52 -118 Q-76 -96 -104 -118 Z", "#8A3E1C") + f'<ellipse cx="0" cy="-152" rx="34" ry="10" fill="#5A2610"/></g>')
+
+def porta(x=0, y=0, s=1, aberta=True):
+    batente = forma("M-230 0 V-740 H230 V0 H190 V-700 H-190 V0 Z", "#5A3A22")
+    if aberta:
+        dentro = f'<rect x="-190" y="-700" width="380" height="700" fill="#1C2A55"/>' + lua(70, -560, 60) + bolas(22, 83, -180, 180, -690, -360, (3, 6), "#fff") + '<path d="M-190 -170 Q-60 -250 40 -180 Q120 -230 190 -190 V0 H-190 Z" fill="#12301F"/>'
+        folha = forma("M-190 -700 L-300 -660 V46 L-190 0 Z", "#8A5A32", linha("M-270 -600 V-380 M-270 -310 V-60", 8, "#5A3A22"))
+        return f'<g transform="translate({x} {y}) scale({s})">' + dentro + batente + folha + '</g>'
+    folha = f'<rect x="-190" y="-700" width="380" height="700" {st("#8A5A32")}/>' + "".join(f'<rect x="{a}" y="{b}" width="132" height="270" rx="10" fill="#7A4A28" stroke="{INK}" stroke-width="6"/>' for a in (-154, 22) for b in (-660, -340)) + f'<circle cx="140" cy="-360" r="24" {st("#E3B23C")}/>'
+    return f'<g transform="translate({x} {y}) scale({s})">' + folha + batente + '</g>'
+
+def janelinha():
+    """Parede com uma janela pequena: fica na frente do Pedrão, para ele ficar entalado."""
+    buraco = "M340 800 H740 V1240 H340 Z"
+    tij = "".join(f'<rect x="{x + (y // 90 % 2) * 90 - 90}" y="{y}" width="172" height="80" rx="8" fill="#6E3F55" stroke="{INK}" stroke-width="5"/>' for y in range(0, 1920, 90) for x in range(0, 1270, 180))
+    cid = uid() if callable(uid) else "janela"
+    return (f'<defs><clipPath id="{cid}"><path clip-rule="evenodd" d="M-100 0 H1180 V1920 H-100 Z {buraco}"/></clipPath></defs><g clip-path="url(#{cid})"><rect x="-100" width="1280" height="1920" fill="#4A2A3C"/>{tij}</g>'
+            + forma("M310 770 H770 V1270 H310 Z M340 800 V1240 H740 V800 Z", "#8A5A32").replace('<path ', '<path fill-rule="evenodd" ', 1) + forma("M280 1240 H800 V1292 H280 Z", "#A9713F"))
+
+def camadas_casa_assombrada():
+    q = R(91)
+    parede = f'<rect x="-100" width="1280" height="{H}" fill="#4B3868"/>' + "".join(f'<rect x="{x}" y="0" width="54" height="1500" fill="#43325E"/>' for x in range(-100, 1200, 130)) + linha("M150 80 l30 90 l-24 70 l40 100 M920 900 l-30 70 l26 60", 6, "#2C2140")
+    jan = (f'<rect x="90" y="330" width="380" height="420" fill="#141E44"/>' + lua(350, 440, 70) + bolas(24, 92, 100, 460, 340, 700, (2, 4), "#fff") + '<path d="M90 690 Q200 620 300 690 Q380 640 470 690 V750 H90 Z" fill="#0D2418"/>'
+           + forma("M70 310 H490 V770 H70 Z M90 330 V750 H470 V330 Z", "#6B4A34").replace('<path ', '<path fill-rule="evenodd" ', 1) + linha("M280 330 V750 M90 540 H470", 16, "#6B4A34"))
+    cort = forma("M60 290 H200 Q190 520 100 640 Q80 700 96 790 L66 760 L40 800 Z", "#7E2E45") + forma("M500 290 H360 Q370 520 460 640 Q480 700 464 790 L494 760 L520 800 Z", "#7E2E45") + f'<rect x="30" y="276" width="500" height="22" rx="11" {st("#5A3A22", 5)}/>'
+    teia = "".join(linha(f"M1180 0 L{a} {b}", 4, "#C9C4DA", 'opacity=".7"') for a, b in [(760, 0), (820, 190), (960, 330), (1080, 420)]) + "".join(linha(f"M{1080-r} 0 Q{1100-r*.72} {r*.62} 1080 {r}", 3, "#C9C4DA", 'opacity=".7"') for r in (90, 180, 280))
+    aranha = linha("M900 -60 V300", 3, "#C9C4DA") + f'<circle cx="900" cy="322" r="26" fill="{INK}"/><circle cx="891" cy="316" r="6" fill="#fff"/><circle cx="910" cy="316" r="6" fill="#fff"/>' + linha("M878 312 l-30 -18 M878 326 l-34 4 M880 338 l-26 22 M922 312 l30 -18 M922 326 l34 4 M920 338 l26 22", 6)
+    arm = forma("M590 420 H1010 V700 H590 Z", "#3F5A52") + "".join(f'<rect x="{a}" y="444" width="180" height="232" rx="8" fill="#4F6E64" stroke="{INK}" stroke-width="5"/>' for a in (608, 812)) + f'<circle cx="772" cy="560" r="11" {st("#E3B23C", 4)}/><circle cx="828" cy="560" r="11" {st("#E3B23C", 4)}/>' + linha("M600 716 H1000", 14, "#8C96A5")
+    pan = lambda a, c, e: f'<g transform="translate({a} 722) scale({e})"><path d="M0 0 V76" stroke="{INK}" stroke-width="14"/><circle cy="126" r="58" {st(c)}/><circle cy="126" r="40" fill="none" stroke="#fff" stroke-width="5" opacity=".3"/></g>'
+    vela = lambda a, b: f'<rect x="{a-18}" y="{b}" width="36" height="90" rx="6" {st("#F1E7D0", 5)}/>'
+    chama = lambda a, b: halo(a, b - 30, 190, "#FFB85C", .55) + forma(f"M{a-16} {b-8} Q{a-22} {b-40} {a} {b-72} Q{a+22} {b-38} {a+16} {b-8} Q{a} {b+4} {a-16} {b-8} Z", "#FFC23C", "", 4)
+    balc = forma("M-100 1130 H470 V1180 H-100 Z", "#8C96A5") + forma("M-100 1180 H450 V1500 H-100 Z", "#3F5A52", "".join(f'<rect x="{a}" y="1210" width="200" height="270" rx="8" fill="#4F6E64" stroke="{INK}" stroke-width="5"/>' for a in (-60, 190))) + vela(70, 1040) + vela(400, 1056)
+    piso = (forma("M-100 1500 H1180 V1960 H-100 Z", "#7A5234", "".join(linha(f"M-100 {y} H1180", 6, "#4F3220") for y in range(1580, 1920, 80)) + "".join(linha(f"M{q.randint(-60,1100)} {y} v80", 5, "#4F3220") for y in range(1500, 1920, 80) for _ in range(3)) + tracos(50, 93, -80, 1100, 1510, 1900, "#96693F", 4, (30, 90), .8))
+            + osso(880, 1830, 1.1, -18))
+    olhos = "".join(f'<ellipse cx="{a}" cy="{b}" rx="13" ry="18" fill="#FFF27A"/><ellipse cx="{a+40}" cy="{b}" rx="13" ry="18" fill="#FFF27A"/>' for a, b in [(520, 360), (990, 1010), (30, 940)])
+    return [("parede", parede, NADA, None), ("janela", jan, NADA, None),
+            ("relampago", '<path d="M180 340 L140 470 L200 470 L150 620" fill="none" stroke="#FFF7C2" stroke-width="12"/><rect x="90" y="330" width="380" height="420" fill="#DCE6FF" opacity=".45"/>', lambda t, h: dict(alfa=1 if (t % 4.3) < .12 or .22 < (t % 4.3) < .3 else 0), None),
+            ("cortina", cort, lambda t, h: dict(dx=7 * sen(t, .45)), None), ("armario", arm, NADA, None),
+            ("pan_a", pan(660, "#4A4654", 1), lambda t, h: dict(rot=9 * sen(t, .6)), (660, 722)), ("pan_b", pan(800, "#A8453C", .85), lambda t, h: dict(rot=11 * sen(t, .7, .3)), (800, 722)), ("pan_c", pan(940, "#9A6A36", .75), lambda t, h: dict(rot=13 * sen(t, .8, .6)), (940, 722)),
+            ("teia", teia, NADA, None), ("aranha", aranha, lambda t, h: dict(dy=80 * sen(t, .22)), None),
+            ("olhos", olhos, lambda t, h: dict(alfa=1 if (t % 3.1) > .3 else 0), None),
+            ("piso", piso, NADA, None), ("balcao", balc, NADA, None),
+            ("chamas", chama(70, 1036) + chama(400, 1052), lambda t, h: dict(alfa=.82 + .18 * sen(t, 3.1) * sen(t, 1.7)), None),
+            ("nevoa", "".join(f'<ellipse cx="{a}" cy="{b}" rx="330" ry="52" fill="#CFE8E4" opacity=".16"/>' for a, b in [(120, 1780), (600, 1850), (1040, 1760)]), lambda t, h: dict(dx=80 * sen(t, .13)), None),
+            ("perigo", '<rect x="-100" width="1280" height="1920" fill="#7A0F2A"/>', lambda t, h: dict(alfa=.32 * h), None)]
+CAMADAS["casa_assombrada"] = camadas_casa_assombrada
+CENARIOS["casa_assombrada"] = lambda: "".join(c[1] for c in camadas_casa_assombrada())
+OBJETOS.update({"fantasma": lambda: (fantasma(0, -6), "-340 -720 680 730"), "fantasma_faca": lambda: (fantasma(0, -6, 1, True), "-340 -720 680 730"), "panelao": lambda: (panelao(0, -5), "-260 -600 520 610"),
+                "pudim": lambda: (pudim(0, -8), "-190 -200 380 224"), "porta_aberta": lambda: (porta(0, -52), "-310 -800 620 810"), "porta_fechada": lambda: (porta(0, -6, 1, False), "-240 -760 480 770"),
+                "janelinha": lambda: (janelinha(), "0 0 1080 1920")})

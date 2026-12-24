@@ -2,11 +2,10 @@
 
 30 temas. O próximo vídeo está em [PROXIMO.md](PROXIMO.md).
 
-## Na fila (7)
+## Na fila (6)
 
 | Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
 |---|---|---|---|---|---|
-| Pedrão numa casa assombrada com a cozinha cheia | terror | Todo mundo fugiu da casa. Ele ficou porque o fantasma cozinha bem. | O fantasma avisa que o prato principal é ele. | cozinha | `casa-assombrada-cozinha` |
 | Pedrão na Antártida de macacão | natureza | Menos quarenta graus e ele foi de macacão, porque ouviu que lá tinha sorvete de graça. | O gelo embaixo dele racha em volta, em círculo perfeito. | gelo | `antartida-sorvete` |
 | Pedrão na revolta das máquinas | apocalipse | As máquinas se revoltaram e o micro-ondas dele é o chefe. | A contagem do micro-ondas chega em três, dois, um. | oficina | `robos-micro-ondas` |
 | Pedrão perdido na floresta sentindo cheiro de churrasco | natureza | Três dias perdido, sem sinal, e de repente vem um cheiro de picanha no meio do mato. | O churrasco existe, mas quem está na grelha não é humano. | floresta | `floresta-churrasco` |
@@ -14,13 +13,14 @@
 | Pedrão, um tubarão e uma marmita | natureza | A boia furou, o tubarão chegou e a marmita ainda está quente. | O tubarão devolve a marmita vazia e quer mais. | ilha | `tubarao-marmita` |
 | Pedrão num bunker com comida para dez anos | apocalipse | O mundo acabou e ele achou um bunker com estoque para dez anos. | Sobra uma lata sem rótulo, e alguém bate na porta por dentro. | cozinha | `bunker-estoque` |
 
-## Pronto (3)
+## Pronto (4)
 
 | Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
 |---|---|---|---|---|---|
 | Pedrão numa ilha deserta com uma geladeira | natureza | Ele acorda numa ilha deserta e a única coisa que veio junto foi uma geladeira cheia. | A maré sobe, a geladeira vira barco e uma barbatana começa a dar voltas. | ilha | `ilha-geladeira` |
 | Pedrão preso numa padaria no apocalipse zumbi | apocalipse | Os zumbis cercam o bairro e ele se tranca no melhor lugar possível: a padaria. | O pão acaba, a porta racha e o forno apita. | cozinha | `apocalipse-zumbi-padaria` |
 | Pedrão faz omelete com ovo de dinossauro | ficcao | Voltou 66 milhões de anos e a primeira ideia foi: quanto rende um ovo desses? | A mãe do ovo sente o cheiro de cebola. | floresta | `dinossauros-ovo` |
+| Pedrão numa casa assombrada com a cozinha cheia | terror | Todo mundo fugiu da casa. Ele ficou porque o fantasma cozinha bem. | O fantasma avisa que o prato principal é ele. | cozinha | `casa-assombrada-cozinha` |
 
 ## Ideia (20)
 

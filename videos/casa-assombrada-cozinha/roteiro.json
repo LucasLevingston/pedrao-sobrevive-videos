@@ -1,0 +1,1033 @@
+{
+ "cenas": [
+  {
+   "voz": "00",
+   "fala": "Todo mundo fugiu da casa assombrada. Pedrão ficou, porque sentiu cheiro de feijoada.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "perfil:correndo:desespero",
+     "x": -150,
+     "y": 1700,
+     "escala": 1.0,
+     "vai": [
+      1250,
+      1700,
+      0,
+      2.0,
+      0,
+      1
+     ]
+    },
+    {
+     "id": "frente:em_pe:fome",
+     "x": 330,
+     "y": 1700,
+     "escala": 1.0
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "CASA ASSOMBRADA",
+     "y": 300,
+     "cor": "vermelho",
+     "tam": 90,
+     "t": 0.1
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:panelao",
+       "x": 760,
+       "y": 1700,
+       "escala": 1.2,
+       "sombra": false,
+       "entra": "pop"
+      },
+      {
+       "id": "frente:barriga:fome",
+       "x": 290,
+       "y": 1700,
+       "escala": 1.0
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "ronco"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p1",
+   "fala": "Que cheirinho é esse?",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "frente:apontando:fome",
+     "x": 540,
+     "y": 2050,
+     "escala": 1.45
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.15
+    ]
+   },
+   "quem": "pedrao"
+  },
+  {
+   "voz": "01",
+   "fala": "Na cozinha, um fantasma de chapéu de cozinheiro mexia o panelão sozinho.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "objeto:panelao",
+     "x": 760,
+     "y": 1700,
+     "escala": 1.15,
+     "sombra": false
+    },
+    {
+     "id": "objeto:fantasma",
+     "x": 330,
+     "y": 1500,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 26,
+     "entra": "cima"
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.08
+    ]
+   },
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:fantasma",
+       "x": 540,
+       "y": 1640,
+       "escala": 1.5,
+       "sombra": false,
+       "boia": 20
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.14
+      ]
+     },
+     "tags": [
+      {
+       "texto": "CHEF FANTASMA",
+       "y": 300,
+       "cor": "verde",
+       "tam": 90,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "02",
+   "fala": "Regra da casa: quem estiver lá dentro à meia-noite nunca mais sai.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "frente:com_medo:medo",
+     "x": 330,
+     "y": 1700,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:fantasma",
+     "x": 800,
+     "y": 1450,
+     "escala": 0.8,
+     "sombra": false,
+     "boia": 24
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "REGRA DA CASA",
+     "y": 300,
+     "cor": "vermelho",
+     "tam": 90,
+     "t": 0.1
+    }
+   ],
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:panico:surpresa",
+       "x": 540,
+       "y": 2000,
+       "escala": 1.4
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "MEIA-NOITE: NINGUÉM SAI",
+       "y": 300,
+       "cor": "preto",
+       "tam": 72,
+       "t": 0.1,
+       "cor_texto": "branco"
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "03",
+   "fala": "Faltavam dez minutos, e a porta da rua ainda estava aberta.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "objeto:porta_aberta",
+     "x": 720,
+     "y": 1640,
+     "escala": 1.1,
+     "sombra": false
+    },
+    {
+     "id": "frente:apontando:surpresa",
+     "x": 260,
+     "y": 1700,
+     "escala": 1.0
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "23:50",
+     "y": 300,
+     "cor": "preto",
+     "tam": 130,
+     "t": 0.1,
+     "cor_texto": "branco"
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:porta_aberta",
+       "x": 540,
+       "y": 1680,
+       "escala": 1.35,
+       "sombra": false,
+       "entra": "pop"
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.15
+      ]
+     },
+     "tags": [
+      {
+       "texto": "SAÍDA",
+       "y": 300,
+       "cor": "verde",
+       "tam": 120,
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p2",
+   "fala": "Dá tempo de provar só um pouquinho!",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "objeto:panelao",
+     "x": 790,
+     "y": 1700,
+     "escala": 1.1,
+     "sombra": false
+    },
+    {
+     "id": "frente:comemorando:feliz",
+     "x": 320,
+     "y": 1700,
+     "escala": 1.05,
+     "pula": [
+      0.2
+     ]
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.1,
+     1.0
+    ]
+   },
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:comendo:fome",
+       "x": 540,
+       "y": 2050,
+       "escala": 1.45
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.14
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "crunch"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "04",
+   "fala": "Ele provou, elogiou o tempero e pediu para repetir.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "frente:comendo:mastigando",
+     "x": 330,
+     "y": 1750,
+     "escala": 1.15
+    },
+    {
+     "id": "objeto:panelao",
+     "x": 820,
+     "y": 1700,
+     "escala": 0.9,
+     "sombra": false
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:comemorando:feliz",
+       "x": 300,
+       "y": 1700,
+       "escala": 1.0
+      },
+      {
+       "id": "objeto:fantasma",
+       "x": 780,
+       "y": 1550,
+       "escala": 1.05,
+       "sombra": false,
+       "boia": 24
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.12,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "NOTA DEZ!",
+       "y": 300,
+       "cor": "amarelo",
+       "tam": 90,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "tada"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "05",
+   "fala": "Depois repetiu mais quatro vezes, e o fantasma ficou todo orgulhoso.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "frente:comendo:mastigando",
+     "x": 540,
+     "y": 2050,
+     "escala": 1.45
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.12
+    ]
+   },
+   "tags": [
+    {
+     "texto": "PRATO 5",
+     "y": 300,
+     "cor": "amarelo",
+     "tam": 120,
+     "t": 0.1
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:fantasma",
+       "x": 540,
+       "y": 1640,
+       "escala": 1.45,
+       "sombra": false,
+       "boia": 34
+      },
+      {
+       "id": "objeto:panelao",
+       "x": 900,
+       "y": 1820,
+       "escala": 0.7,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.1,
+       1.0
+      ]
+     },
+     "tags": [],
+     "sons": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p3",
+   "fala": "Seu fantasma, capricha no torresmo!",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "frente:barriga:feliz",
+     "x": 320,
+     "y": 1700,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:fantasma",
+     "x": 790,
+     "y": 1500,
+     "escala": 0.95,
+     "sombra": false,
+     "boia": 24
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.12
+    ]
+   },
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:apontando:fome",
+       "x": 540,
+       "y": 2050,
+       "escala": 1.45
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.14,
+       1.0
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "pop"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "06",
+   "fala": "Quando o relógio marcou cinco para a meia-noite, as panelas começaram a voar.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "frente:com_medo:surpresa",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:panelao",
+     "x": 150,
+     "y": 700,
+     "escala": 0.5,
+     "sombra": false,
+     "vai": [
+      1250,
+      520,
+      0,
+      2.2,
+      0,
+      1
+     ],
+     "gira": 220
+    },
+    {
+     "id": "objeto:fantasma",
+     "x": 880,
+     "y": 1350,
+     "escala": 0.6,
+     "sombra": false,
+     "boia": 40
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tags": [
+    {
+     "texto": "23:55",
+     "y": 300,
+     "cor": "vermelho",
+     "tam": 130,
+     "t": 0.1
+    }
+   ],
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:panico:desespero",
+       "x": 540,
+       "y": 2000,
+       "escala": 1.35,
+       "treme": true
+      },
+      {
+       "id": "objeto:panelao",
+       "x": 1200,
+       "y": 640,
+       "escala": 0.55,
+       "sombra": false,
+       "vai": [
+        -200,
+        900,
+        0,
+        1.8,
+        0,
+        1
+       ],
+       "gira": -260
+      },
+      {
+       "id": "objeto:panelao",
+       "x": -150,
+       "y": 1100,
+       "escala": 0.4,
+       "sombra": false,
+       "vai": [
+        1250,
+        760,
+        0.1,
+        1.8,
+        0,
+        1
+       ],
+       "gira": 300
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     },
+     "sons": [
+      [
+       0,
+       "whoosh"
+      ],
+      [
+       0.6,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "07",
+   "fala": "Pedrão correu para a saída, mas lembrou da sobremesa.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "objeto:porta_aberta",
+     "x": 840,
+     "y": 1640,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "perfil:correndo:desespero",
+     "x": -100,
+     "y": 1700,
+     "escala": 1.0,
+     "vai": [
+      520,
+      1700,
+      0,
+      1.5,
+      0,
+      1
+     ]
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:porta_aberta",
+       "x": 840,
+       "y": 1640,
+       "escala": 1.0,
+       "sombra": false
+      },
+      {
+       "id": "frente:dando_ombros:fome",
+       "x": 330,
+       "y": 1700,
+       "escala": 1.0
+      },
+      {
+       "id": "objeto:pudim",
+       "x": 330,
+       "y": 620,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 18,
+       "entra": "pop"
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.1,
+       1.0
+      ]
+     },
+     "tags": [],
+     "sons": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p4",
+   "fala": "Tem pudim? Aí eu volto!",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "objeto:pudim",
+     "x": 790,
+     "y": 1500,
+     "escala": 1.4,
+     "sombra": false,
+     "boia": 14
+    },
+    {
+     "id": "frente:apontando:fome",
+     "x": 350,
+     "y": 1900,
+     "escala": 1.3
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.14
+    ]
+   },
+   "quem": "pedrao"
+  },
+  {
+   "voz": "08",
+   "fala": "A porta bateu nas costas dele, e a chave sumiu no escuro.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "objeto:porta_fechada",
+     "x": 540,
+     "y": 1660,
+     "escala": 1.25,
+     "sombra": false,
+     "entra": "direita"
+    },
+    {
+     "id": "frente:caindo:surpresa",
+     "x": 470,
+     "y": 1700,
+     "escala": 0.95
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.15,
+     1.0
+    ]
+   },
+   "tensao": true,
+   "sons": [
+    [
+     0.1,
+     "thud"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:porta_fechada",
+       "x": 760,
+       "y": 1660,
+       "escala": 1.0,
+       "sombra": false
+      },
+      {
+       "id": "frente:com_medo:desespero",
+       "x": 300,
+       "y": 1700,
+       "escala": 1.0
+      },
+      {
+       "id": "objeto:chave",
+       "x": 620,
+       "y": 900,
+       "escala": 1.2,
+       "sombra": false,
+       "vai": [
+        1250,
+        300,
+        0,
+        1.4,
+        0,
+        1
+       ],
+       "gira": 400
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     },
+     "tags": [
+      {
+       "texto": "TRANCADO",
+       "y": 300,
+       "cor": "vermelho",
+       "tam": 90,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "whoosh"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "09",
+   "fala": "Só sobrou uma janelinha. E Pedrão, de barriga cheia, ficou entalado nela.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "frente:apontando:corajoso",
+     "x": 300,
+     "y": 1700,
+     "escala": 1.0
+    },
+    {
+     "id": "objeto:janelinha",
+     "x": 540,
+     "y": 1920,
+     "escala": 1.0,
+     "sombra": false,
+     "entra": "direita"
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.06
+    ]
+   },
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.45,
+     "atores": [
+      {
+       "id": "frente:panico:desespero",
+       "x": 540,
+       "y": 1760,
+       "escala": 1.05,
+       "treme": true
+      },
+      {
+       "id": "objeto:janelinha",
+       "x": 540,
+       "y": 1920,
+       "escala": 1.0,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.14
+      ]
+     },
+     "tags": [
+      {
+       "texto": "ENTALADO!",
+       "y": 300,
+       "cor": "amarelo",
+       "tam": 130,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "fail"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "10",
+   "fala": "Atrás dele, o fantasma afiou a faca e avisou: o prato principal é você.",
+   "fundo": "casa_assombrada",
+   "atores": [
+    {
+     "id": "frente:com_medo:medo",
+     "x": 290,
+     "y": 1800,
+     "escala": 1.05,
+     "treme": true
+    },
+    {
+     "id": "objeto:fantasma_faca",
+     "x": 800,
+     "y": 1500,
+     "escala": 1.05,
+     "sombra": false,
+     "boia": 24,
+     "entra": "direita"
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.0,
+     1.1
+    ]
+   },
+   "tensao": true,
+   "hora": 1,
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:fantasma_faca",
+       "x": 540,
+       "y": 1760,
+       "escala": 1.65,
+       "sombra": false,
+       "boia": 16
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.18
+      ]
+     },
+     "tags": [
+      {
+       "texto": "PRATO PRINCIPAL: PEDRÃO",
+       "y": 300,
+       "cor": "vermelho",
+       "tam": 70,
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "11",
+   "tipo": "encerramento",
+   "fundo": "casa_assombrada",
+   "fala": "Comenta o que você acha, pedrão sobrevive?",
+   "atores": [
+    {
+     "id": "frente:com_medo:desespero",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.0,
+     "treme": true
+    },
+    {
+     "id": "objeto:fantasma_faca",
+     "x": 860,
+     "y": 1350,
+     "escala": 0.75,
+     "sombra": false,
+     "boia": 24
+    }
+   ],
+   "hora": 1
+  }
+ ],
+ "capa": {
+  "fundo": "casa_assombrada",
+  "ator": "frente:panico:desespero",
+  "texto": [
+   "PEDRÃO",
+   "SOBREVIVE?"
+  ]
+ },
+ "post": {
+  "titulo": "O fantasma cozinha bem demais 👻🍲",
+  "descricao": "Todo mundo fugiu da casa assombrada, menos o Pedrão. Culpa da feijoada.",
+  "hashtags": [
+   "#pedraosobrevive",
+   "#casaassombrada",
+   "#fantasma",
+   "#feijoada",
+   "#humor"
+  ]
+ }
+}
