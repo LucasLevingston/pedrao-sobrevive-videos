@@ -48,7 +48,7 @@ Delegue ao agente `revisor`, que não participou da criação, ou siga você `re
 ## 6. Entregar e publicar
 1. Mostre o vídeo ao usuário e marque `fila.py status <id> pronto video=videos/<id>`.
 2. Siga `references/publicacao.md`. Sem perfil do canal configurado, pare em `pronto`.
-3. Envie ao GitHub o roteiro, a legenda, mudanças do kit e a fila. Áudios e vídeos não entram na `main`.
+3. Envie ao GitHub o roteiro, a legenda, mudanças do kit e a fila. O `video.mp4` e a `capa.jpg` também vão para o GitHub (pedido do usuário, para não perder). Os áudios de voz ficam fora, porque o repositório é público.
 
 ## Mensagem final
 Diga em poucas linhas: tema, duração, situação (pronto, agendado com horário, ou travado e por quê) e qual é o próximo da fila.
