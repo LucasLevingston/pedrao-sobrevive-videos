@@ -12,6 +12,9 @@ O VoiceStudio roda no computador do usuário e chega pelo MCP local. Procure as 
 - A voz do Pedrão é o perfil "Pedrão (voz real)" (`1ec80a8a`), clonado do áudio do usuário. Gere com `speed` 1.8 (na velocidade normal sai arrastada); se a transcrição mostrar palavra errada, repita com 1.5 a 1.6.
 - O serviço não informou limite de texto. Os 180 caracteres por bloco são uma escolha de segurança, não um limite medido.
 
+## Frase final
+Não gere a frase final: copie `assets/frase_final.wav` para `videos/<id>/voz/<bloco>.wav` e registre em `voz.json` com o perfil do narrador e `"audio_id": "frase_final"`. Ela já tem a pausa e a entonação de pergunta que o usuário pediu (feita com `ferramentas/pergunta.py`).
+
 ## Passos
 1. `check_health`. Falhou: tente mais uma vez; persistindo, pare e diga o que falta (computador ligado, aplicativo do Claude e VoiceStudio abertos).
 2. `list_voices` e confirme os perfis de `voz` (narrador) e `voz_pedrao` do `config.json`. Se sumiu, procure pelo nome oficial e confirme com o usuário. Não use outra voz.
