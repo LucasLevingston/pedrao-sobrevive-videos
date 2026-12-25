@@ -1,0 +1,1808 @@
+{
+ "cenas": [
+  {
+   "voz": "00",
+   "fala": "No outro episódio, o Pedrão estava quase sendo devorado.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:com_medo:desespero",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "treme": true
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 140,
+     "y": 1620,
+     "escala": 0.86,
+     "sombra": false,
+     "boia": 10,
+     "fase": 140,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 940,
+     "y": 1620,
+     "escala": 0.86,
+     "sombra": false,
+     "boia": 10,
+     "fase": 940,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    }
+   ],
+   "legenda_y": 1690,
+   "tags": [
+    {
+     "texto": "NO OUTRO EPISÓDIO",
+     "y": 330,
+     "cor": "amarelo",
+     "tam": 86
+    }
+   ],
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.5,
+     "fundo": "fundo_mar",
+     "atores": [
+      {
+       "id": "objeto:tubarao",
+       "x": 540,
+       "y": 1150,
+       "escala": 1.5,
+       "sombra": false,
+       "entra": "esquerda",
+       "dur": 0.5,
+       "boia": 20
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "01",
+   "fala": "E o inscrito Lorenzo Fernandes acertou!",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:apontando:surpresa",
+     "x": 540,
+     "y": 1640,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1670,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2480,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    },
+    {
+     "id": "objeto:comentario",
+     "x": 540,
+     "y": 760,
+     "escala": 1.0,
+     "sombra": false,
+     "entra": "pop"
+    }
+   ],
+   "legenda_y": 1690,
+   "tags": [
+    {
+     "texto": "ACERTOU!",
+     "y": 260,
+     "cor": "verde",
+     "tam": 86,
+     "t": 0.5
+    }
+   ],
+   "transicao": "zoom",
+   "min": 4.0,
+   "sons": [
+    [
+     0.1,
+     "ding"
+    ]
+   ],
+   "camera": {
+    "zoom": [
+     1,
+     1.04
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.55,
+     "camera": {
+      "zoom": [
+       1.08,
+       1.12
+      ],
+      "foco": [
+       540,
+       800
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "02",
+   "fala": "A geladeira afundando. Cinco tubarões em volta. E zero coxinhas.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:panico:desespero",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "vai": [
+      540,
+      1680,
+      0,
+      3
+     ]
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12,
+     "vai": [
+      540,
+      1710,
+      0,
+      3
+     ]
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 120,
+     "y": 1640,
+     "escala": 0.7,
+     "sombra": false,
+     "boia": 10,
+     "fase": 120,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 330,
+     "y": 1640,
+     "escala": 0.7,
+     "sombra": false,
+     "boia": 10,
+     "fase": 330,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 760,
+     "y": 1640,
+     "escala": 0.7,
+     "sombra": false,
+     "boia": 10,
+     "fase": 760,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 960,
+     "y": 1640,
+     "escala": 0.7,
+     "sombra": false,
+     "boia": 10,
+     "fase": 960,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 540,
+     "y": 1700,
+     "escala": 0.7,
+     "sombra": false,
+     "boia": 10,
+     "fase": 540,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    }
+   ],
+   "legenda_y": 1690,
+   "tensao": true,
+   "tags": [
+    {
+     "texto": "5 TUBARÕES",
+     "y": 330,
+     "cor": "vermelho",
+     "tam": 86,
+     "cor_texto": "branco"
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.36,
+     "camera": {
+      "zoom": [
+       1.3,
+       1.4
+      ],
+      "foco": [
+       540,
+       1500
+      ]
+     }
+    },
+    {
+     "f": 0.68,
+     "atores": [
+      {
+       "id": "frente:barriga:chorando",
+       "x": 540,
+       "y": 2330,
+       "escala": 1.9,
+       "sombra": false,
+       "boia": 0
+      }
+     ],
+     "tags": [
+      {
+       "texto": "COXINHAS: 0",
+       "y": 330,
+       "cor": "branco",
+       "tam": 86
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.05,
+       1.15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "p1",
+   "fala": "Calma! Eu sou mecânico!",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:chave:corajoso",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "pula": [
+      0.2
+     ]
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 140,
+     "y": 1620,
+     "escala": 0.86,
+     "sombra": false,
+     "boia": 10,
+     "fase": 140,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 940,
+     "y": 1620,
+     "escala": 0.86,
+     "sombra": false,
+     "boia": 10,
+     "fase": 940,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    }
+   ],
+   "legenda_y": 1690,
+   "quem": "pedrao",
+   "camera": {
+    "zoom": [
+     1.2,
+     1.3
+    ],
+    "foco": [
+     540,
+     1150
+    ]
+   },
+   "transicao": "chicote"
+  },
+  {
+   "voz": "03",
+   "fala": "Ele arrancou o fio da geladeira e fez duas coleiras.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:chave:bravo",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "treme": true
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 140,
+     "y": 1620,
+     "escala": 0.86,
+     "sombra": false,
+     "boia": 10,
+     "fase": 140,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 940,
+     "y": 1620,
+     "escala": 0.86,
+     "sombra": false,
+     "boia": 10,
+     "fase": 940,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    }
+   ],
+   "legenda_y": 1690,
+   "tags": [
+    {
+     "texto": "MODO MECÂNICO",
+     "y": 330,
+     "cor": "verde",
+     "tam": 86
+    }
+   ],
+   "sons": [
+    [
+     0.6,
+     "whoosh"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:comemorando:feliz",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
+      },
+      {
+       "id": "objeto:coleiras",
+       "x": 540,
+       "y": 1100,
+       "escala": 1.5,
+       "sombra": false,
+       "entra": "pop"
+      }
+     ],
+     "tags": [
+      {
+       "texto": "2 COLEIRAS",
+       "y": 330,
+       "cor": "amarelo",
+       "tam": 86
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.05,
+       1.15
+      ],
+      "foco": [
+       540,
+       1000
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "04",
+   "fala": "Prendeu um tubarão. Depois o outro. E saiu puxado pelo mar.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:apontando:corajoso",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 190,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "espelhar": true,
+     "entra": "esquerda"
+    },
+    {
+     "id": "objeto:coleiras",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.15,
+     "sombra": false,
+     "boia": 10,
+     "t": 0.6,
+     "entra": "pop"
+    }
+   ],
+   "legenda_y": 1690,
+   "sons": [
+    [
+     0.5,
+     "ding"
+    ],
+    [
+     1.5,
+     "ding"
+    ],
+    [
+     2.4,
+     "whoosh"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.36,
+     "atores": [
+      {
+       "id": "frente:apontando:corajoso",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
+      },
+      {
+       "id": "objeto:coleiras",
+       "x": 540,
+       "y": 1700,
+       "escala": 1.15,
+       "sombra": false,
+       "boia": 10
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 190,
+       "y": 1770,
+       "escala": 0.5,
+       "sombra": false,
+       "boia": 14,
+       "espelhar": true
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 890,
+       "y": 1770,
+       "escala": 0.5,
+       "sombra": false,
+       "boia": 14,
+       "fase": 2
+      }
+     ]
+    },
+    {
+     "f": 0.68,
+     "atores": [
+      {
+       "id": "frente:comemorando:feliz",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "sombra": false,
+       "boia": 12,
+       "treme": true
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
+      },
+      {
+       "id": "objeto:coleiras",
+       "x": 540,
+       "y": 1700,
+       "escala": 1.15,
+       "sombra": false,
+       "boia": 10
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 190,
+       "y": 1770,
+       "escala": 0.5,
+       "sombra": false,
+       "boia": 14,
+       "espelhar": true
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 890,
+       "y": 1770,
+       "escala": 0.5,
+       "sombra": false,
+       "boia": 14,
+       "fase": 2
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.15
+      ],
+      "tremer": [
+       [
+        0,
+        1.2
+       ]
+      ]
+     },
+     "particulas": [
+      {
+       "tipo": "agua",
+       "x": 540,
+       "y": 1650,
+       "t": 0,
+       "n": 60,
+       "larg": 400,
+       "continuo": 1.5,
+       "dur": 0.8,
+       "forca": 0.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p2",
+   "fala": "Sai da frente, que eu tô sem freio!",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:comemorando:feliz",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "treme": true
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    },
+    {
+     "id": "objeto:coleiras",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.15,
+     "sombra": false,
+     "boia": 10
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 190,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "espelhar": true
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 890,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "fase": 2
+    }
+   ],
+   "legenda_y": 1690,
+   "quem": "pedrao",
+   "camera": {
+    "zoom": [
+     1.15,
+     1.3
+    ],
+    "foco": [
+     540,
+     1300
+    ],
+    "tremer": [
+     [
+      0,
+      3
+     ]
+    ]
+   },
+   "tags": [
+    {
+     "texto": "SEM FREIO",
+     "y": 330,
+     "cor": "vermelho",
+     "tam": 86,
+     "cor_texto": "branco"
+    }
+   ]
+  },
+  {
+   "voz": "05",
+   "fala": "E olha o resgate! O navio jogou uma corda.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "objeto:navio",
+     "x": 170,
+     "y": 1100,
+     "escala": 0.9,
+     "sombra": false,
+     "entra": "esquerda",
+     "dur": 1.0
+    },
+    {
+     "id": "frente:acenando:feliz",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "pula": [
+      0.6
+     ]
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    },
+    {
+     "id": "objeto:coleiras",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.15,
+     "sombra": false,
+     "boia": 10
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 190,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "espelhar": true
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 890,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "fase": 2
+    }
+   ],
+   "legenda_y": 1690,
+   "tags": [
+    {
+     "texto": "RESGATE!",
+     "y": 330,
+     "cor": "verde",
+     "tam": 86
+    }
+   ],
+   "transicao": "onda",
+   "sons": [
+    [
+     0.3,
+     "ding"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.52,
+     "atores": [
+      {
+       "id": "objeto:navio",
+       "x": 330,
+       "y": 900,
+       "escala": 2.4,
+       "sombra": false,
+       "boia": 8
+      },
+      {
+       "id": "objeto:corda",
+       "x": 580,
+       "y": 1330,
+       "escala": 1.0,
+       "sombra": false,
+       "entra": "cima"
+      },
+      {
+       "id": "frente:apontando:surpresa",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
+      },
+      {
+       "id": "objeto:coleiras",
+       "x": 540,
+       "y": 1700,
+       "escala": 1.15,
+       "sombra": false,
+       "boia": 10
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 190,
+       "y": 1770,
+       "escala": 0.5,
+       "sombra": false,
+       "boia": 14,
+       "espelhar": true
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 890,
+       "y": 1770,
+       "escala": 0.5,
+       "sombra": false,
+       "boia": 14,
+       "fase": 2
+      }
+     ],
+     "tags": []
+    }
+   ]
+  },
+  {
+   "voz": "06",
+   "fala": "Era só segurar com as duas mãos.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "objeto:navio",
+     "x": 330,
+     "y": 900,
+     "escala": 2.4,
+     "sombra": false,
+     "boia": 8
+    },
+    {
+     "id": "objeto:corda",
+     "x": 580,
+     "y": 1330,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "frente:comemorando:corajoso",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    },
+    {
+     "id": "objeto:coleiras",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.15,
+     "sombra": false,
+     "boia": 10
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 190,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "espelhar": true
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 890,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "fase": 2
+    }
+   ],
+   "legenda_y": 1690,
+   "tags": [
+    {
+     "texto": "2 MÃOS NA CORDA",
+     "y": 330,
+     "cor": "amarelo",
+     "tam": 86
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.1,
+     1.22
+    ],
+    "foco": [
+     560,
+     1100
+    ]
+   }
+  },
+  {
+   "voz": "07",
+   "fala": "Mas o cozinheiro do navio apareceu com uma bandeja de coxinha.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "objeto:navio",
+     "x": 540,
+     "y": 1150,
+     "escala": 3.0,
+     "sombra": false,
+     "boia": 8
+    },
+    {
+     "id": "objeto:cozinheiro",
+     "x": 640,
+     "y": 1000,
+     "escala": 1.0,
+     "sombra": false,
+     "entra": "baixo",
+     "boia": 8
+    }
+   ],
+   "legenda_y": 1690,
+   "tensao": true,
+   "sons": [
+    [
+     0.2,
+     "ding"
+    ]
+   ],
+   "transicao": "chicote",
+   "camera": {
+    "zoom": [
+     1,
+     1.12
+    ],
+    "foco": [
+     540,
+     800
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "frente:barriga:fome",
+       "x": 540,
+       "y": 2330,
+       "escala": 1.9,
+       "sombra": false,
+       "boia": 0
+      },
+      {
+       "id": "objeto:coxinha",
+       "x": 850,
+       "y": 900,
+       "escala": 2.2,
+       "sombra": false,
+       "entra": "pop",
+       "boia": 14
+      }
+     ],
+     "tags": [
+      {
+       "texto": "COXINHA!",
+       "y": 330,
+       "cor": "amarelo",
+       "tam": 86
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.05,
+       1.2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "p3",
+   "fala": "Joga uma que eu pego!",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "objeto:navio",
+     "x": 330,
+     "y": 900,
+     "escala": 2.4,
+     "sombra": false,
+     "boia": 8
+    },
+    {
+     "id": "objeto:cozinheiro",
+     "x": 640,
+     "y": 800,
+     "escala": 0.75,
+     "sombra": false,
+     "entra": "pop",
+     "boia": 8
+    },
+    {
+     "id": "objeto:corda",
+     "x": 580,
+     "y": 1330,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "frente:acenando:fome",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "pula": [
+      0.3
+     ]
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    },
+    {
+     "id": "objeto:coleiras",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.15,
+     "sombra": false,
+     "boia": 10
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 190,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "espelhar": true
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 890,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "fase": 2
+    }
+   ],
+   "legenda_y": 1690,
+   "quem": "pedrao",
+   "camera": {
+    "zoom": [
+     1.05,
+     1.12
+    ]
+   }
+  },
+  {
+   "voz": "08",
+   "fala": "Agora ele tinha uma corda, dois tubarões e uma coxinha. Pra duas mãos.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "objeto:navio",
+     "x": 330,
+     "y": 900,
+     "escala": 2.4,
+     "sombra": false,
+     "boia": 8
+    },
+    {
+     "id": "objeto:cozinheiro",
+     "x": 640,
+     "y": 800,
+     "escala": 0.75,
+     "sombra": false,
+     "entra": "pop",
+     "boia": 8
+    },
+    {
+     "id": "objeto:corda",
+     "x": 620,
+     "y": 1330,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "frente:apontando:surpresa",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    },
+    {
+     "id": "objeto:coleiras",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.15,
+     "sombra": false,
+     "boia": 10
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 190,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "espelhar": true
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 890,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "fase": 2
+    },
+    {
+     "id": "objeto:coxinha",
+     "x": 520,
+     "y": 660,
+     "escala": 1.3,
+     "sombra": false,
+     "arco": [
+      360,
+      1220,
+      0.2,
+      1.0,
+      260
+     ],
+     "gira": 300
+    }
+   ],
+   "legenda_y": 1690,
+   "cortes": [
+    {
+     "f": 0.36,
+     "atores": [
+      {
+       "id": "objeto:corda",
+       "x": 700,
+       "y": 1400,
+       "escala": 1.4,
+       "sombra": false
+      },
+      {
+       "id": "objeto:coleiras",
+       "x": 330,
+       "y": 1300,
+       "escala": 1.2,
+       "sombra": false,
+       "boia": 10
+      },
+      {
+       "id": "frente:comemorando:surpresa",
+       "x": 540,
+       "y": 1900,
+       "escala": 1.3,
+       "sombra": false,
+       "boia": 0
+      },
+      {
+       "id": "objeto:coxinha",
+       "x": 860,
+       "y": 800,
+       "escala": 1.8,
+       "sombra": false,
+       "boia": 14
+      }
+     ],
+     "tags": [
+      {
+       "texto": "1 CORDA + 2 TUBARÕES",
+       "y": 330,
+       "cor": "amarelo",
+       "tam": 70
+      },
+      {
+       "texto": "+ 1 COXINHA",
+       "y": 450,
+       "cor": "branco",
+       "tam": 70
+      }
+     ]
+    },
+    {
+     "f": 0.7,
+     "atores": [
+      {
+       "id": "frente:dando_ombros:desespero",
+       "x": 540,
+       "y": 2200,
+       "escala": 1.7,
+       "sombra": false,
+       "boia": 0
+      }
+     ],
+     "tags": [
+      {
+       "texto": "MÃOS: 2",
+       "y": 330,
+       "cor": "vermelho",
+       "tam": 86,
+       "cor_texto": "branco"
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.05,
+       1.15
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "09",
+   "fala": "E ele não ia soltar a coxinha.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "frente:comendo:feliz",
+     "x": 540,
+     "y": 2300,
+     "escala": 1.9,
+     "sombra": false,
+     "boia": 0
+    }
+   ],
+   "legenda_y": 1690,
+   "tags": [
+    {
+     "texto": "NUNCA.",
+     "y": 330,
+     "cor": "verde",
+     "tam": 86
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1,
+     1.18
+    ]
+   },
+   "sons": [
+    [
+     1.0,
+     "crunch"
+    ]
+   ],
+   "transicao": "coxinha"
+  },
+  {
+   "voz": "10",
+   "fala": "Os tubarões sentiram o cheiro e puxaram pro outro lado.",
+   "fundo": "fundo_mar",
+   "atores": [
+    {
+     "id": "objeto:tubarao",
+     "x": 540,
+     "y": 1100,
+     "escala": 1.5,
+     "sombra": false,
+     "boia": 20,
+     "entra": "direita",
+     "dur": 0.6
+    }
+   ],
+   "legenda_y": 1690,
+   "tensao": true,
+   "transicao": "onda",
+   "camera": {
+    "zoom": [
+     1,
+     1.2
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.5,
+     "fundo": "mar_noite",
+     "atores": [
+      {
+       "id": "objeto:navio",
+       "x": 330,
+       "y": 900,
+       "escala": 2.4,
+       "sombra": false,
+       "boia": 8
+      },
+      {
+       "id": "objeto:corda",
+       "x": 620,
+       "y": 1330,
+       "escala": 1.0,
+       "sombra": false
+      },
+      {
+       "id": "frente:panico:desespero",
+       "x": 540,
+       "y": 1560,
+       "escala": 0.82,
+       "sombra": false,
+       "boia": 12,
+       "treme": true,
+       "vai": [
+        470,
+        1600,
+        0,
+        1.5
+       ]
+      },
+      {
+       "id": "objeto:geladeira_barco",
+       "x": 540,
+       "y": 1590,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 12,
+       "vai": [
+        470,
+        1630,
+        0,
+        1.5
+       ]
+      },
+      {
+       "id": "objeto:onda",
+       "x": 540,
+       "y": 2400,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 16,
+       "fase": 1.6
+      },
+      {
+       "id": "objeto:coleiras",
+       "x": 540,
+       "y": 1700,
+       "escala": 1.15,
+       "sombra": false,
+       "boia": 10
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 190,
+       "y": 1770,
+       "escala": 0.5,
+       "sombra": false,
+       "boia": 14,
+       "espelhar": true,
+       "vai": [
+        540,
+        1770,
+        9,
+        1
+       ]
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 890,
+       "y": 1770,
+       "escala": 0.5,
+       "sombra": false,
+       "boia": 14,
+       "fase": 2,
+       "vai": [
+        540,
+        1770,
+        9,
+        1
+       ]
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.12
+      ],
+      "tremer": [
+       [
+        0,
+        1.5
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "11",
+   "fala": "A corda começou a arrebentar. E os tubarões abriram a boca.",
+   "fundo": "mar_noite",
+   "atores": [
+    {
+     "id": "objeto:navio",
+     "x": 330,
+     "y": 900,
+     "escala": 2.4,
+     "sombra": false,
+     "boia": 8
+    },
+    {
+     "id": "objeto:corda_rompendo",
+     "x": 580,
+     "y": 1330,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "frente:com_medo:desespero",
+     "x": 540,
+     "y": 1560,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "treme": true
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1590,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2400,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    },
+    {
+     "id": "objeto:coleiras",
+     "x": 540,
+     "y": 1700,
+     "escala": 1.15,
+     "sombra": false,
+     "boia": 10
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 190,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "espelhar": true
+    },
+    {
+     "id": "objeto:tubarao",
+     "x": 890,
+     "y": 1770,
+     "escala": 0.5,
+     "sombra": false,
+     "boia": 14,
+     "fase": 2
+    }
+   ],
+   "legenda_y": 1690,
+   "tensao": true,
+   "sons": [
+    [
+     1.0,
+     "fail"
+    ]
+   ],
+   "camera": {
+    "zoom": [
+     1.15,
+     1.35
+    ],
+    "foco": [
+     570,
+     950
+    ],
+    "tremer": [
+     [
+      0,
+      1.5
+     ]
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.52,
+     "fundo": "fundo_mar",
+     "atores": [
+      {
+       "id": "objeto:tubarao",
+       "x": 300,
+       "y": 900,
+       "escala": 1.0,
+       "sombra": false,
+       "espelhar": true,
+       "boia": 20,
+       "entra": "esquerda",
+       "dur": 0.4
+      },
+      {
+       "id": "objeto:tubarao",
+       "x": 780,
+       "y": 1300,
+       "escala": 1.0,
+       "sombra": false,
+       "boia": 20,
+       "fase": 2,
+       "entra": "direita",
+       "dur": 0.4
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1,
+       1.18
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "12",
+   "tipo": "encerramento",
+   "tensao": true,
+   "fundo": "mar_noite",
+   "fala": "Comenta o que você acha, pedrão sobrevive?",
+   "atores": [
+    {
+     "id": "objeto:navio",
+     "x": 170,
+     "y": 1100,
+     "escala": 0.8,
+     "sombra": false
+    },
+    {
+     "id": "frente:com_medo:desespero",
+     "x": 540,
+     "y": 1730,
+     "escala": 0.82,
+     "sombra": false,
+     "boia": 12,
+     "vai": [
+      540,
+      1850,
+      0,
+      4.5
+     ]
+    },
+    {
+     "id": "objeto:geladeira_barco",
+     "x": 540,
+     "y": 1760,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 12,
+     "vai": [
+      540,
+      1880,
+      0,
+      4.5
+     ]
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 130,
+     "y": 1590,
+     "escala": 0.86,
+     "sombra": false,
+     "boia": 10,
+     "fase": 130,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:barbatana",
+     "x": 950,
+     "y": 1590,
+     "escala": 0.86,
+     "sombra": false,
+     "boia": 10,
+     "fase": 950,
+     "entra": "pop"
+    },
+    {
+     "id": "objeto:onda",
+     "x": 540,
+     "y": 2500,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 16,
+     "fase": 1.6
+    }
+   ]
+  }
+ ],
+ "capa": {
+  "fundo": "mar_noite",
+  "ator": "frente:panico:desespero",
+  "texto": [
+   "PEDRÃO",
+   "SOBREVIVE?"
+  ]
+ },
+ "post": {
+  "titulo": "Pedrão na ilha, parte 2: Sobrevive? #shorts",
+  "descricao": "Um inscrito acertou: o Pedrão prendeu dois tubarões e o resgate chegou. Só que o resgate trouxe coxinha.",
+  "hashtags": [
+   "#pedraosobrevive",
+   "#shorts",
+   "#animacao",
+   "#humor"
+  ]
+ }
+}

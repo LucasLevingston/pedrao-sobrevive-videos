@@ -557,3 +557,32 @@ CAMADAS["gelo"] = camadas_gelo
 CENARIOS["gelo"] = lambda: "".join(c[1] for c in camadas_gelo())
 OBJETOS.update({"pinguim": lambda: (pinguim(0, -16), "-260 -540 520 550"), "pinguim_casaco": lambda: (pinguim(0, -16, 1, True), "-260 -540 520 550"), "sorvete": lambda: (pote_sorvete(0, -8), "-185 -430 370 440"),
                 "casaco": lambda: (casaco(0, -8), "-200 -400 400 410"), "barraca": lambda: (barraca_sorvete(0, -6), "-260 -540 520 550"), "rachadura": lambda: (rachadura(0, -20), "-470 -300 940 340")})
+
+# ---- ilha, parte 2
+def comentario():
+    return (f'<rect x="-470" y="-330" width="940" height="320" rx="36" {st("#FFFFFF", 9)}/><circle cx="-366" cy="-226" r="62" {st("#7A4CC2", 6)}/>'
+            '<text x="-366" y="-202" text-anchor="middle" font-family="Anton" font-size="68" fill="#fff">L</text>'
+            '<text x="-276" y="-240" font-family="Anton" font-size="44" fill="#606060">@LorenzoFernandes-t3k · há 2 horas</text>'
+            '<text x="-276" y="-160" font-family="Anton" font-size="48" fill="#111111">Na parte 2 ele prende 2 tubarões</text>'
+            '<text x="-276" y="-86" font-family="Anton" font-size="48" fill="#111111">e o resgate chega eu sou o primeiro</text>'
+            f'<path d="M-270 -48 h14 l14 -30 q22 0 16 26 h22 q14 6 4 18 q8 10 -4 18 q2 14 -16 12 h-36 Z" {st("#fff", 5)}/>'), "-480 -340 960 340"
+def coleiras():
+    d = "M0 -250 Q-150 -40 -340 -20 M0 -250 Q150 -40 340 -20"
+    aneis = "".join(f'<ellipse cx="{x}" cy="-20" rx="20" ry="36" fill="none" stroke="#2E2A36" stroke-width="14"/>' for x in (-340, 340))
+    return linha(d, 18, "#2E2A36") + linha(d, 5, "#B9B4C4") + aneis, "-370 -270 740 290"
+def corda():
+    d = "M0 -600 Q26 -300 0 -20"
+    return linha(d, 26, "#6B4A24") + linha(d, 14, "#D9B36A") + linha(d, 14, "#8A6330", 'stroke-dasharray="4 22"') + f'<circle cx="0" cy="-22" r="24" {st("#D9B36A", 6)}/>', "-60 -610 120 620"
+def corda_rompendo():
+    a, b = "M0 -600 Q20 -450 4 -340", "M-2 -280 Q-14 -150 0 -20"
+    corpo = "".join(linha(d, 26, "#6B4A24") + linha(d, 14, "#D9B36A") for d in (a, b))
+    fios = linha("M4 -340 l-30 34 M4 -340 l4 44 M4 -340 l32 28 M-2 -280 l-30 -28 M-2 -280 l6 -40 M-2 -280 l30 -30", 7, "#D9B36A")
+    return corpo + linha("M2 -340 Q14 -316 -2 -280", 5, "#D9B36A") + fios + linha("M-60 -340 l-26 -12 M62 -300 l28 -8 M-58 -270 l-24 14", 8, "#FFD84A"), "-100 -610 200 620"
+def cozinheiro():
+    c = (forma("M-110 0 Q-130 -230 0 -240 Q130 -230 110 0 Z", "#F7FAFC", "", 7) + linha("M0 -200 V-10", 5, "#B8C6D0") + "".join(f'<circle cx="24" cy="{y}" r="9" fill="{INK}"/>' for y in (-160, -110, -60))
+         + f'<circle cx="0" cy="-300" r="82" {st("#E0A97E", 7)}/>' + f'<path d="M-70 -356 Q-130 -440 -56 -450 Q-40 -510 20 -480 Q90 -510 92 -444 Q140 -420 70 -356 Z" {st("#fff", 7)}/>'
+         + f'<circle cx="-28" cy="-312" r="10" fill="{INK}"/><circle cx="28" cy="-312" r="10" fill="{INK}"/>' + linha("M-44 -268 Q-20 -284 0 -268 Q20 -284 44 -268", 11, "#3A2A20") + linha("M-20 -250 Q0 -232 20 -250", 6)
+         + linha("M-96 -180 Q-170 -120 -230 -160", 34, "#F7FAFC") + f'<ellipse cx="-250" cy="-172" rx="140" ry="24" {st(METAL, 7)}/>' + "".join(coxinha(x, y, .62) for x, y in [(-320, -188), (-250, -186), (-180, -188), (-285, -250), (-215, -250), (-250, -312)])
+         + f'<circle cx="-228" cy="-158" r="26" {st("#E0A97E", 6)}/>')
+    return c, "-400 -500 540 510"
+OBJETOS.update({"comentario": comentario, "coleiras": coleiras, "corda": corda, "corda_rompendo": corda_rompendo, "cozinheiro": cozinheiro})
