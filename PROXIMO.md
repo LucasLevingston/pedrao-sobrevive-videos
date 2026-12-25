@@ -1,23 +1,22 @@
 # Próximo vídeo
 
-## Pedrão na revolta das máquinas
+## Pedrão perdido na floresta sentindo cheiro de churrasco
 
-- **Código:** `robos-micro-ondas`
+- **Código:** `floresta-churrasco`
 - **Situação:** Na fila
-- **Categoria:** apocalipse
-- **Cenário:** oficina
-- **Gancho:** As máquinas se revoltaram e o micro-ondas dele é o chefe.
-- **Comida na história:** O micro-ondas sequestra a lasanha.
-- **Final em aberto:** A contagem do micro-ondas chega em três, dois, um.
+- **Categoria:** natureza
+- **Cenário:** floresta
+- **Gancho:** Três dias perdido, sem sinal, e de repente vem um cheiro de picanha no meio do mato.
+- **Comida na história:** Ele larga a bússola para seguir o cheiro.
+- **Final em aberto:** O churrasco existe, mas quem está na grelha não é humano.
 - **Última fala:** "Comenta o que você acha, pedrão sobrevive?"
 
 # Depois dele
 
 | Ordem | Tema | Categoria | Cenário |
 |---|---|---|---|
-| 2 | Pedrão perdido na floresta sentindo cheiro de churrasco | natureza | floresta |
-| 3 | Pedrão 24 horas preso num elevador com uma coxinha | cotidiano | elevador (desenhar) |
-| 4 | Pedrão, um tubarão e uma marmita | natureza | ilha |
-| 5 | Pedrão num bunker com comida para dez anos | apocalipse | cozinha |
+| 2 | Pedrão 24 horas preso num elevador com uma coxinha | cotidiano | elevador (desenhar) |
+| 3 | Pedrão, um tubarão e uma marmita | natureza | ilha |
+| 4 | Pedrão num bunker com comida para dez anos | apocalipse | cozinha |
 
 *Arquivo gerado por `ferramentas/fila.py`. Para mudar a ordem: `python3 ferramentas/fila.py mover <codigo> <posicao>`.*

@@ -2,21 +2,25 @@
 
 30 temas. O próximo vídeo está em [PROXIMO.md](PROXIMO.md).
 
-## Na fila (5)
+## Na fila (4)
 
 | Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
 |---|---|---|---|---|---|
-| Pedrão na revolta das máquinas | apocalipse | As máquinas se revoltaram e o micro-ondas dele é o chefe. | A contagem do micro-ondas chega em três, dois, um. | oficina | `robos-micro-ondas` |
 | Pedrão perdido na floresta sentindo cheiro de churrasco | natureza | Três dias perdido, sem sinal, e de repente vem um cheiro de picanha no meio do mato. | O churrasco existe, mas quem está na grelha não é humano. | floresta | `floresta-churrasco` |
 | Pedrão 24 horas preso num elevador com uma coxinha | cotidiano | O elevador para entre dois andares e ele só tem uma coxinha no bolso. | O cabo estala e a luz de emergência apaga. | elevador (desenhar) | `elevador-coxinha` |
 | Pedrão, um tubarão e uma marmita | natureza | A boia furou, o tubarão chegou e a marmita ainda está quente. | O tubarão devolve a marmita vazia e quer mais. | ilha | `tubarao-marmita` |
 | Pedrão num bunker com comida para dez anos | apocalipse | O mundo acabou e ele achou um bunker com estoque para dez anos. | Sobra uma lata sem rótulo, e alguém bate na porta por dentro. | cozinha | `bunker-estoque` |
 
-## Pronto (5)
+## Pronto (1)
 
 | Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
 |---|---|---|---|---|---|
-| Pedrão numa ilha deserta com uma geladeira | natureza | Ele acorda numa ilha deserta e a única coisa que veio junto foi uma geladeira cheia. | A maré sobe, a geladeira vira barco e uma barbatana começa a dar voltas. | ilha | `ilha-geladeira` |
+| Pedrão na revolta das máquinas | apocalipse | As máquinas se revoltaram e o micro-ondas dele é o chefe. | A contagem do micro-ondas chega em três, dois, um. | oficina | `robos-micro-ondas` |
+
+## Agendado (4)
+
+| Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
+|---|---|---|---|---|---|
 | Pedrão preso numa padaria no apocalipse zumbi | apocalipse | Os zumbis cercam o bairro e ele se tranca no melhor lugar possível: a padaria. | O pão acaba, a porta racha e o forno apita. | cozinha | `apocalipse-zumbi-padaria` |
 | Pedrão na Antártida de macacão | natureza | Menos quarenta graus e ele foi de macacão, porque ouviu que lá tinha sorvete de graça. | O gelo embaixo dele racha em volta, em círculo perfeito. | gelo | `antartida-sorvete` |
 | Pedrão faz omelete com ovo de dinossauro | ficcao | Voltou 66 milhões de anos e a primeira ideia foi: quanto rende um ovo desses? | A mãe do ovo sente o cheiro de cebola. | floresta | `dinossauros-ovo` |
@@ -46,5 +50,11 @@
 | Pedrão abduzido por causa da receita da coxinha | ficcao | Os alienígenas atravessaram a galáxia por uma receita: a da coxinha dele. | Eles ligam a máquina que lê pensamento. | nave (desenhar) | `alienigenas-receita` |
 | Pedrão preso no topo da montanha-russa | cotidiano | A trava não fechou por causa da barriga e o carrinho já subiu. | O carrinho desengata bem no topo. | parque (desenhar) | `parque-montanha-russa` |
 | Pedrão entalado na chaminé | cotidiano | Foi roubar rabanada pelo telhado e entalou na chaminé. | Alguém acende a lareira. | telhado (desenhar) | `natal-chamine` |
+
+## Publicado (1)
+
+| Tema | Categoria | Gancho | Final em aberto | Cenário | Código |
+|---|---|---|---|---|---|
+| Pedrão numa ilha deserta com uma geladeira | natureza | Ele acorda numa ilha deserta e a única coisa que veio junto foi uma geladeira cheia. | A maré sobe, a geladeira vira barco e uma barbatana começa a dar voltas. | ilha | `ilha-geladeira` |
 
 *Arquivo gerado por `ferramentas/fila.py` a partir de `temas/temas.json`.*
