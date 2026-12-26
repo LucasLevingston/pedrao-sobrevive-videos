@@ -26,3 +26,6 @@ Rode `validar` e `voz`, confira o `video.mp4` com ffprobe e olhe pelo menos um q
 **Post:** título, descrição, hashtags e capa prontos, sem erro de português e sem nada de outro canal.
 
 Devolva `APROVADO` ou uma lista: cena, tempo, problema, responsável (roteiro, voz ou animação). Inconsistência importante do personagem ou falta da frase final sempre reprova. Se não puder ouvir o áudio, diga isso; não afirme que a voz está boa.
+
+## Personagem ou objeto novo (exigência do usuário, 26/12)
+Tudo o que for desenhado novo precisa do mesmo acabamento do Pedrão: sombra, brilho, textura, dobras, olhos e mãos do kit (`pedrao._olho`, `pedrao.braco`, `forma`, `trama`, `costura`). Boneco chapado, feito só de círculos e formas lisas, reprova o vídeo. Antes de montar as cenas, renderize a peça sozinha e compare lado a lado com o Pedrão.

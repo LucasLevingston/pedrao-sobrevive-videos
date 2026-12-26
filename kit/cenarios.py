@@ -578,11 +578,56 @@ def corda_rompendo():
     corpo = "".join(linha(d, 26, "#6B4A24") + linha(d, 14, "#D9B36A") for d in (a, b))
     fios = linha("M4 -340 l-30 34 M4 -340 l4 44 M4 -340 l32 28 M-2 -280 l-30 -28 M-2 -280 l6 -40 M-2 -280 l30 -30", 7, "#D9B36A")
     return corpo + linha("M2 -340 Q14 -316 -2 -280", 5, "#D9B36A") + fios + linha("M-60 -340 l-26 -12 M62 -300 l28 -8 M-58 -270 l-24 14", 8, "#FFD84A"), "-100 -610 200 620"
+def _branco(svg):
+    """Roupa do Pedrão recolorida para o dólmã: mesmas sombras, dobras e pespontos."""
+    import pedrao as P
+    for de, para in ((P.AZUL_S, "#C9C6D6"), (P.AZUL_L, "#FFFFFF"), (P.AZUL, "#EEEBE6"), ("#A9C8EC", "#A7A2B6")): svg = svg.replace(de, para)
+    return svg
 def cozinheiro():
-    c = (forma("M-110 0 Q-130 -230 0 -240 Q130 -230 110 0 Z", "#F7FAFC", "", 7) + linha("M0 -200 V-10", 5, "#B8C6D0") + "".join(f'<circle cx="24" cy="{y}" r="9" fill="{INK}"/>' for y in (-160, -110, -60))
-         + f'<circle cx="0" cy="-300" r="82" {st("#E0A97E", 7)}/>' + f'<path d="M-70 -356 Q-130 -440 -56 -450 Q-40 -510 20 -480 Q90 -510 92 -444 Q140 -420 70 -356 Z" {st("#fff", 7)}/>'
-         + f'<circle cx="-28" cy="-312" r="10" fill="{INK}"/><circle cx="28" cy="-312" r="10" fill="{INK}"/>' + linha("M-44 -268 Q-20 -284 0 -268 Q20 -284 44 -268", 11, "#3A2A20") + linha("M-20 -250 Q0 -232 20 -250", 6)
-         + linha("M-96 -180 Q-170 -120 -230 -160", 34, "#F7FAFC") + f'<ellipse cx="-250" cy="-172" rx="140" ry="24" {st(METAL, 7)}/>' + "".join(coxinha(x, y, .62) for x, y in [(-320, -188), (-250, -186), (-180, -188), (-285, -250), (-215, -250), (-250, -312)])
-         + f'<circle cx="-228" cy="-158" r="26" {st("#E0A97E", 6)}/>')
-    return c, "-400 -500 540 510"
-OBJETOS.update({"comentario": comentario, "coleiras": coleiras, "corda": corda, "corda_rompendo": corda_rompendo, "cozinheiro": cozinheiro})
+    """Mesmo acabamento do Pedrão (sombra, textura, olhos, mãos), mas outra pessoa: cabelo preto, bigode fino, sem barba."""
+    import pedrao as P
+    PELE, S, L, CAB = "#C98A5E", "#A96D47", "#E2AC80", "#241A1E"
+    corpo = "M-128 -330 C-186 -300 -206 -170 -196 0 L196 0 C206 -170 186 -300 128 -330 C80 -362 -80 -362 -128 -330 Z"
+    dentro = (f'<path d="M120 -390 C190 -240 170 -80 60 40 L260 40 V-390 Z" fill="#C9C6D6"/><path d="M-170 -250 Q-188 -130 -168 -20" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/>'
+              + P.trama(-190, -330, 190, -10, 71, 110, "#A7A2B6", .45) + linha("M-190 -150 Q-150 -136 -122 -148 M190 -150 Q150 -136 122 -148 M-60 -250 Q-30 -238 -6 -246 M30 -130 Q70 -118 96 -130", 5, "#B4AFC2"))
+    jaqueta = forma(corpo, "#EEEBE6", dentro) + linha("M-40 -340 L74 -270 L74 -110", 6) + P.costura("M-56 -332 L58 -262 L58 -116", "#A7A2B6")
+    botoes = "".join(f'<circle cx="{x}" cy="{y}" r="13" {st("#3B3446", 5)}/><circle cx="{x-4}" cy="{y-4}" r="3.5" fill="#8D86A0"/>' for x in (-58, 46) for y in (-240, -185, -130))
+    avental = (forma("M-176 -108 Q0 -84 176 -108 L190 0 H-190 Z", "#B8413C", '<path d="M70 -130 L220 -130 V20 H110 Z" fill="#8E2E2C"/>' + P.trama(-180, -100, 180, -5, 72, 60, "#8E2E2C", .6)
+                     + f'<circle cx="-96" cy="-48" r="17" fill="#22304A" opacity=".3"/><circle cx="-70" cy="-30" r="8" fill="#22304A" opacity=".3"/>') + linha("M-180 -108 Q0 -84 180 -108", 20, "#7E2624") + linha("M-180 -118 Q0 -94 180 -118 M-184 -98 Q0 -74 184 -98", 5))
+    lenco = forma("M-74 -346 Q0 -318 74 -346 L42 -300 Q14 -292 8 -306 L-20 -262 L-24 -308 Q-52 -308 -74 -346 Z", "#C9403A", '<path d="M10 -360 H90 V-280 H10 Z" fill="#9E2F2C"/>') + f'<circle cx="-4" cy="-314" r="15" {st("#C9403A", 5)}/>'
+    cranio = "M-112 6 C-120 -90 -70 -126 0 -126 C70 -126 120 -90 112 6 C108 86 62 128 0 128 C-62 128 -108 86 -112 6 Z"
+    orelha = lambda k: f'<g transform="translate({k*116} 6) scale({k} 1)"><path d="M-10 -28 C24 -40 34 -12 24 10 C16 30 0 36 -12 26 Z" {st(PELE)}/>' + linha("M2 -12 Q14 -14 12 2 Q10 10 2 12", 4, S) + '</g>'
+    rosto = (f'<path d="M58 -140 Q116 -40 70 70 L150 90 V-140 Z" fill="{S}" opacity=".6"/><ellipse cx="-50" cy="-66" rx="28" ry="14" fill="{L}" transform="rotate(-28 -50 -66)"/>'
+             + P.poros(-96, 30, -50, 60, 81, 14) + P.poros(50, 30, 96, 60, 82, 14) + "".join(f'<ellipse cx="{k*72}" cy="36" rx="22" ry="13" fill="#E0705F" opacity=".42"/>' for k in (-1, 1))
+             + f'<path d="M-90 70 Q0 150 90 70 Q70 132 0 134 Q-70 132 -90 70 Z" fill="#6D5560" opacity=".28"/>' + linha("M-14 110 Q0 104 14 110", 4, S))
+    costeleta = "".join(forma(f"M{k*114} -62 Q{k*86} -50 {k*94} 22 Q{k*108} 30 {k*112} 8 Z", CAB, "", 5) for k in (-1, 1))
+    e = dict(P.EXPR["feliz"])
+    olhos = "".join(P._olho(k * 42, -16, e, k).replace(P.PELE_S, S) for k in (-1, 1))
+    sobr = "".join(f'<g transform="translate({k*44} -68) rotate({-k*6}) scale({-k} 1)"><path d="M-30 6 Q-22 -10 2 -11 Q24 -9 31 4 Q14 -1 0 1 Q-16 2 -30 6 Z" {st(CAB, 5)}/></g>' for k in (-1, 1))
+    boca = f'<g transform="translate(0 78) scale(.82)">{P._boca("sorrisao", 0, 0)}</g>'
+    bigode = (f'<path d="M0 60 Q-22 46 -48 62 Q-78 76 -92 46 Q-104 42 -102 58 Q-90 96 -50 84 Q-20 80 0 70 Q20 80 50 84 Q90 96 102 58 Q104 42 92 46 Q78 76 48 62 Q22 46 0 60 Z" {st(CAB, 5)}/>'
+              + linha("M-70 76 Q-48 72 -30 68 M70 76 Q48 72 30 68", 3, "#5A4650"))
+    nariz = forma("M-8 -10 C4 -12 10 8 22 22 C40 34 30 54 10 50 Q0 58 -10 50 C-30 54 -40 34 -22 22 C-14 10 -18 -8 -8 -10 Z", "#B8734C",
+                  f'<path d="M-40 40 Q0 62 40 36 V64 H-40 Z" fill="#8F5236" opacity=".6"/><ellipse cx="-8" cy="20" rx="9" ry="6" fill="{L}"/>', 6)
+    touca = (forma("M-104 -108 Q-200 -140 -168 -218 Q-140 -278 -78 -250 Q-62 -332 14 -318 Q84 -330 96 -258 Q168 -276 176 -204 Q188 -138 104 -108 Z", "#F6F4F0",
+                   '<path d="M70 -330 H210 V-100 H90 Q150 -190 70 -330 Z" fill="#CFCBDA"/>' + linha("M-96 -130 Q-120 -190 -92 -232 M-30 -132 Q-44 -220 -20 -282 M40 -132 Q58 -214 38 -286 M96 -132 Q130 -176 126 -230", 6, "#BDB8CC"))
+             + forma("M-108 -130 Q0 -154 108 -130 L112 -82 Q0 -108 -112 -82 Z", "#F6F4F0", '<path d="M50 -170 H130 V-60 H50 Z" fill="#CFCBDA"/>' + linha("M-72 -134 V-92 M-36 -144 V-100 M0 -147 V-103 M36 -144 V-100 M72 -134 V-92", 4, "#BDB8CC")))
+    cabeca = f'<g transform="translate(0 -444)">{orelha(-1)}{orelha(1)}{forma(cranio, PELE, rosto)}{costeleta}{boca}{olhos}{sobr}{bigode}{nariz}{touca}</g>'
+    pescoco = forma("M-52 -368 L-50 -316 Q0 -296 50 -316 L52 -368 Z", PELE, f'<path d="M-60 -380 H60 V-336 Q0 -314 -60 -336 Z" fill="{S}"/>')
+    pele = lambda g: g.replace(P.PELE_S, S).replace(P.PELE_L, L).replace(P.PELE, PELE)
+    esq = f'<g transform="translate(-138 -272) scale(-1 1)">{pele(_branco(P.braco(42, 98, "espalmada", "", seed=11, sobre=True)))}</g>'
+    dir_ = f'<g transform="translate(138 -272)">{pele(_branco(P.braco(22, -12, "aberta", "", seed=12)))}</g>'
+    bandeja = (f'<ellipse cx="-318" cy="-318" rx="150" ry="30" {st(METAL_S)}/><ellipse cx="-318" cy="-328" rx="150" ry="28" {st(METAL)}/>' + linha("M-440 -332 Q-380 -350 -300 -351", 7, "#fff")
+               + "".join(coxinha(x, y, .66, r) for x, y, r in [(-398, -368, -8), (-318, -362, 0), (-238, -368, 9), (-358, -436, -4), (-278, -436, 5), (-318, -502, 0)])
+               + "".join(linha(f"M{x} {y} q-16 -18 0 -34 q16 -16 0 -34", 7, "#fff", 'opacity=".75"') for x, y in [(-390, -520), (-250, -528)]))
+    return dir_ + jaqueta + botoes + avental + pescoco + lenco + cabeca + esq + bandeja, "-480 -780 760 780"
+def amurada():
+    """Borda do navio: fica na frente do cozinheiro."""
+    boia = (f'<circle cx="260" cy="-106" r="78" {st("#F6F4F0")}/>' + "".join(f'<path d="M260 -106 L{260+78*math.cos(math.radians(a-22)):.0f} {-106+78*math.sin(math.radians(a-22)):.0f} A78 78 0 0 1 {260+78*math.cos(math.radians(a+22)):.0f} {-106+78*math.sin(math.radians(a+22)):.0f} Z" {st("#C9403A", 5)}/>' for a in (45, 135, 225, 315))
+            + f'<circle cx="260" cy="-106" r="38" {st("#2B2F4A")}/>')
+    casco = forma("M-590 -190 H600 Q610 0 470 160 H-460 Q-560 40 -590 -190 Z", "#2B2F4A", '<path d="M-660 -40 H660 V30 H-660 Z" fill="#C9403A"/>' + tracos(60, 73, -620, 600, -180, 190, "#3E4466", 5, (20, 60)) + linha("M-640 -120 H640 M-640 90 H640", 5, "#1B1E30")
+                  + "".join(f'<circle cx="{x}" cy="-150" r="7" fill="{METAL_S}" stroke="{INK}" stroke-width="3"/>' for x in range(-560, 580, 110)) + "".join(f'<circle cx="{x}" cy="86" r="34" {st(METAL, 6)}/><circle cx="{x}" cy="86" r="20" fill="#FFD84A" stroke="{INK}" stroke-width="4"/>' for x in (-360, -200, -40, 120, 280)))
+    corrimao = f'<rect x="-610" y="-214" width="1230" height="40" rx="14" {st("#A9713F")}/>' + tracos(40, 74, -630, 600, -206, -184, "#7A4C28", 3, (16, 44), .9) + linha("M-620 -204 H560", 5, "#D9A56A")
+    espuma = linha("M-520 164 " + "q33 -26 66 0 q33 26 66 0 " * 8, 14, "#EAF7FC") + bolas(40, 75, -520, 540, 150, 188, (5, 12), "#fff", .9)
+    return casco + corrimao + boia + espuma, "-640 -230 1280 430"
+OBJETOS.update({"comentario": comentario, "coleiras": coleiras, "corda": corda, "corda_rompendo": corda_rompendo, "cozinheiro": cozinheiro, "amurada": amurada})
