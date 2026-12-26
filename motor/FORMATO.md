@@ -1,49 +1,49 @@
-# Formato do `episodio.json`
+# Formato do `roteiro.json`
 
-Um episódio é uma lista de cenas. A duração de cada cena sai da fala (voz + 0,65 s), nunca menor que `min`.
+Cada vídeo mora em `videos/<codigo-do-tema>/roteiro.json`. Uma cena = um bloco de voz. A duração sai do áudio. `"voz": "03"` dá nome ao bloco; `"quem": "pedrao"` faz a fala ser dele, com a boca mexendo (padrão: narrador). O Pedrão precisa falar pelo menos uma vez.
 
 ```json
 {
-  "dia": 2, "dias_restantes": 29,
-  "chance": 0, "chance_fim": 3,          // a barra anima de chance → chance_fim na cena com "sobe_chance": true
-  "resultado": "BANHO",                  // selo "VOCÊS ESCOLHERAM: BANHO" na 1ª cena (null no Dia 1)
-  "thumb_ator": "ruan:em_pe:feliz",      // quem aparece na capa
-  "thumb_texto": "30 DIAS PRO RUAN",
-  "legenda_post": "texto do post com hashtags",
-  "cenas": [ ... ]
+  "cenas": [
+    {"fundo": "ilha", "fala": "Pedrão acordou numa ilha deserta.",
+     "atores": [{"id": "frente:em_pe:cansado:dano", "x": 400, "troca": [{"t": 1.6, "id": "frente:apontando:fome:dano"}]}],
+     "tags": [{"texto": "DIA 1", "y": 300, "cor": "amarelo"}],
+     "camera": {"zoom": [1, 1.1]}},
+    {"tipo": "encerramento", "fundo": "ilha", "fala": "Comenta o que você acha, pedrão sobrevive?",
+     "atores": [{"id": "frente:com_medo:desespero:dano", "treme": true}]}
+  ],
+  "capa": {"fundo": "ilha", "ator": "frente:panico:desespero", "texto": ["PEDRÃO", "SOBREVIVE?"]},
+  "post": {"titulo": "...", "descricao": "...", "hashtags": ["#pedraosobrevive"]}
 }
 ```
 
-## Tipos de cena
+A última cena é sempre `encerramento`, com a frase final exata do `config.json`. A tela dela é montada pelo motor.
 
-| tipo | campos | uso |
-|---|---|---|
-| `cena` | `fundo` (cenário), `atores`, `tags`, `camera`, `efeitos`, `desfoque_fundo`, `sons`, `legenda_y` | quase tudo |
-| `close` | `cor` (vermelho, azul, roxo, verde, amarelo), `id` (cabeça), `escala`, `texto`, `tam` | momento de tensão, close no rosto |
-| `story` | `usuario`, `linhas` (a última sai menor), `desenho` ("caixa") ou `imagem` (id de ator), `avatar` | story da Bia ou de alguém |
-| `chat` | `contato`, `avatar`, `mensagens`: [{`de`: "bia"/"ruan", `texto`, `t`}] | conversa no celular (azul = Ruan) |
-| `cards` | `titulo`, `itens`: [[linha1, linha2], ...], `ator` | listas curtas; cada card entra numa frase da fala (a 1ª frase é a abertura) |
-| `votacao` | `fala`, `fim`, `a`/`b`: {`palavra`, `sub`, `id`, `icone`}, `proximo` | SEMPRE a última cena |
-
-Toda cena aceita `fala` (narração), `min` (duração mínima), `sem_legenda`.
+## Cena
+`fundo`, `fala`, `atores`, `tags`, `camera`, `sons`, `min` (duração mínima), `tensao: true` (trilha tensa), `escurecer` (0 a 255), `desfoque`, `legenda_y` (padrão 1500).
 
 ## Atores
-`{"id": "ruan:correndo:suando", "x": 540, "y": 1680, "escala": 0.95}` — `x` é o centro, `y` é a base (pés). Opções:
-- `entra`: `esquerda`, `direita`, `pop`, `baixo` (+ `dur_entrada`); `t`: quando aparece
-- `sai`: {`t`, `para`: esquerda/direita, `dur`}
-- `troca`: [{`t`, `id`}] troca pose/expressão no meio da cena
-- `pula`: [segundos], `balanca`, `treme`, `espelhar`, `centro` (x,y viram o centro da imagem)
+- Pedrão: `frente:<pose>:<expressao>[:dano]`, `perfil:<pose>:<expressao>[:dano]`, `costas:em_pe`, `cabeca:<expressao>`.
+  - Poses de frente: em_pe, acenando, apontando, comemorando, barriga, comendo, com_medo, chave, dando_ombros, panico, caindo.
+  - Poses de perfil (olha para a direita): parado, andando, correndo, fugindo.
+  - Expressões: neutro, feliz, fome, medo, desespero, surpresa, corajoso, bravo, culpado, mastigando, cansado, chorando.
+  - `dano`: macacão rasgado, quando a história justificar. Depois de rasgar, continua rasgado até o fim do vídeo.
+- Objetos: `objeto:` geladeira, geladeira_fechada, geladeira_vazia, geladeira_barco, onda, navio, fogueira, barbatana, coxinha, chave.
+- `x` = centro, `y` = pés (padrão 1660), `escala` (1 = tamanho normal), `t`/`ate` = quando aparece e some.
+- `entra`: esquerda, direita, cima, baixo, pop. `vai`: [x, y, início, duração]. `troca`: [{t, id}]. `pula`: [segundos]. `boia` (balanço em pixels, com `fase`), `corre`, `treme`, `espelhar`, `rot` (graus), `sombra: false`, `gira` (graus por segundo).
 
-IDs (ver `motor/atores.py`): `ruan:<pose>:<expr>` (poses: em_pe, apontando, celular, abacaxi, correndo, comemorando, derrotado, rede, escondido, cabeca; expressões: neutro, sono, susto, apaixonado, suando, confiante, vergonha, feliz), `bia:<pose>:<expr>` (em_pe, acenando, bracos_cruzados, nariz_tapado / sorrindo, desconfiada, enojada, surpresa), `bia_cabeca:<expr>`, `coroa:<julgando|chocado|orgulhoso>`, `zefa:<fofocando|espiando>`, `galo:<cantando|desistindo>`.
-Cenários: `banca_abacaxi`, `quarto`, `rua_dona_zefa`, `feira`, `casa_bia`. O chão (pés) fica em y≈1680; escala 0.95 é o tamanho normal; o galo usa ~0.45.
-O Ruan sai com os ajustes do `estado.json` automaticamente (sem cheiro depois do banho etc.).
+Cenários animados (só eles passam na validação): ilha, mar_noite, fundo_mar, dentro_geladeira, padaria. O que faltar é desenhado em `kit/cenarios.py`, no mesmo traço.
 
-## Tags, câmera, efeitos, sons
-- `tags`: [{`texto`, `x`, `y`, `t`, `ate`, `tam`, `cor`, `cor_texto`, `rot`}] — balões/placas que dão "pop". Cores: amarelo, verde, azul, vermelho, rosa, branco, preto, laranja, roxo.
-- `camera`: {`zoom`: [ini, fim], `zoom_em`: s (zoom rápido), `foco`: [x, y], `punch`: [t, extra], `tremer`: [[t0, t1]]}
-- `efeitos`: `coracoes` (+ `coracoes_pos`), `escurecer`
-- `sons`: [[t, nome]] — pop, whoosh, ding, thud, galo, ronco, agua, tada, fail. Entradas, tags, cards, chat e votação já têm som automático.
-- Ícones da votação: despertador, chuveiro, coracao, haltere, perfume, flor, abacaxi, ou um texto curto.
+## Movimento (obrigatório)
+- `cortes`: [{"f": 0.55, ...}] troca fundo, atores, câmera, tags ou sons no meio da fala (`f` = fração do áudio; `t` = segundos). Nenhum plano passa de 3,4 s.
+- `transicao` na cena: chicote, coxinha, onda, zoom. `hora`: 0 dia, 1 noite, ou [de, para, início, duração]. `particulas`: [{tipo, x, y, t, n}] (areia, agua, migalha, brilho, bolha, lagrima).
 
-## Área segura
-Nada importante abaixo de y=1700 nem acima de y=200 (HUD). Legenda em y=1450 (1660 em `close`). Tags grandes entre y=250 e 1400.
+## Som (obrigatório)
+O comando `video` recusa gerar sem todas as vozes, com o áudio certo de quem fala, e no fim procura cada fala dentro do arquivo pronto.
+
+## Tags, câmera e sons
+- `tags`: [{texto, x, y, t, ate, tam, cor, cor_texto, rot}]. Cores: amarelo, vermelho, azul, verde, branco, preto, creme.
+- `camera`: `zoom` [início, fim], `em` (segundos do zoom rápido), `foco` [x, y], `tremer` [[início, fim]].
+- `sons`: [[t, nome]]: pop, whoosh, ding, thud, ronco, agua, splash, crunch, tada, fail. Entradas e tags já têm som.
+
+Área segura: nada importante acima de y=200 nem abaixo de y=1720.

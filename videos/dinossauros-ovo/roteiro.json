@@ -1,0 +1,1036 @@
+{
+ "cenas": [
+  {
+   "voz": "00",
+   "fala": "Pedrão voltou sessenta e seis milhões de anos. E achou um ovo do tamanho de um fogão.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "perfil:andando:surpresa",
+     "x": -150,
+     "y": 1660,
+     "escala": 1.0,
+     "vai": [
+      360,
+      1660,
+      0,
+      2.4,
+      0,
+      1
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "texto": "66 MILHÕES DE ANOS ATRÁS",
+     "y": 330,
+     "tam": 68,
+     "cor": "preto",
+     "t": 0.1,
+     "cor_texto": "branco"
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:ovo",
+       "x": 700,
+       "y": 1660,
+       "escala": 1.9,
+       "sombra": false,
+       "entra": "pop"
+      },
+      {
+       "id": "frente:com_medo:surpresa",
+       "x": 250,
+       "y": 1660,
+       "escala": 1.0
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "UM OVO!",
+       "y": 330,
+       "tam": 130,
+       "cor": "amarelo",
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "ding"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p1",
+   "fala": "Isso dá omelete pra semana inteira!",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:ovo",
+     "x": 870,
+     "y": 1500,
+     "escala": 2.2,
+     "sombra": false
+    },
+    {
+     "id": "frente:apontando:fome",
+     "x": 540,
+     "y": 2300,
+     "escala": 1.85,
+     "sombra": false
+    }
+   ],
+   "transicao": "zoom",
+   "camera": {
+    "zoom": [
+     1,
+     1.12
+    ]
+   },
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:ovo",
+       "x": 680,
+       "y": 1660,
+       "escala": 2.3,
+       "sombra": false
+      },
+      {
+       "id": "frente:comemorando:fome",
+       "x": 260,
+       "y": 1660,
+       "escala": 1.0
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.2,
+       1.0
+      ]
+     }
+    }
+   ],
+   "quem": "pedrao"
+  },
+  {
+   "voz": "01",
+   "fala": "Dono do ovo? Ele olhou pros dois lados e não viu ninguém.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:ovo",
+     "x": 540,
+     "y": 1660,
+     "escala": 1.5,
+     "sombra": false
+    },
+    {
+     "id": "perfil:parado:neutro",
+     "x": 200,
+     "y": 1660,
+     "escala": 1.0,
+     "troca": [
+      {
+       "t": 1.4,
+       "id": "frente:dando_ombros:neutro"
+      }
+     ]
+    }
+   ],
+   "tags": [
+    {
+     "texto": "TEM DONO?",
+     "y": 330,
+     "tam": 90,
+     "cor": "branco",
+     "t": 0.1
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:ovo",
+       "x": 540,
+       "y": 1660,
+       "escala": 1.5,
+       "sombra": false
+      },
+      {
+       "id": "frente:dando_ombros:feliz",
+       "x": 250,
+       "y": 1660,
+       "escala": 1.0
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.2
+      ]
+     },
+     "tags": [
+      {
+       "texto": "NINGUÉM!",
+       "y": 330,
+       "tam": 120,
+       "cor": "verde",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "02",
+   "fala": "Levar o ovo até a fogueira foi a parte difícil.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "perfil:andando:cansado",
+     "x": 150,
+     "y": 1660,
+     "escala": 1.0,
+     "vai": [
+      620,
+      1660,
+      0,
+      3,
+      0,
+      1
+     ]
+    },
+    {
+     "id": "objeto:ovo",
+     "x": 360,
+     "y": 1660,
+     "escala": 1.2,
+     "sombra": false,
+     "vai": [
+      830,
+      1660,
+      0,
+      3,
+      0,
+      1
+     ],
+     "gira": 40
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.05,
+     1.15
+    ]
+   },
+   "tags": [
+    {
+     "texto": "OPERAÇÃO OVO",
+     "y": 330,
+     "tam": 80,
+     "cor": "branco",
+     "t": 0.1
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.6,
+     "atores": [
+      {
+       "id": "frente:comendo:cansado",
+       "x": 540,
+       "y": 2300,
+       "escala": 1.85,
+       "sombra": false
+      },
+      {
+       "id": "objeto:ovo",
+       "x": 830,
+       "y": 1250,
+       "escala": 2.0,
+       "sombra": false,
+       "boia": 12,
+       "inclina": 6
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "PESADO!",
+       "y": 330,
+       "tam": 110,
+       "cor": "vermelho",
+       "t": 0.1,
+       "cor_texto": "branco"
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p2",
+   "fala": "Vem, meu lindo, vem pro papai!",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:ovo",
+     "x": 780,
+     "y": 1700,
+     "escala": 1.8,
+     "sombra": false,
+     "boia": 10
+    },
+    {
+     "id": "frente:comemorando:feliz",
+     "x": 330,
+     "y": 2000,
+     "escala": 1.4,
+     "sombra": false
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.12,
+     1
+    ]
+   },
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:ovo",
+       "x": 780,
+       "y": 1700,
+       "escala": 1.8,
+       "sombra": false,
+       "boia": 10
+      },
+      {
+       "id": "frente:apontando:feliz",
+       "x": 330,
+       "y": 1880,
+       "escala": 1.19,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "03",
+   "fala": "A casca só abriu na terceira chave de roda.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:ovo",
+     "x": 720,
+     "y": 1660,
+     "escala": 1.7,
+     "sombra": false
+    },
+    {
+     "id": "frente:chave:bravo",
+     "x": 300,
+     "y": 1660,
+     "escala": 1.0,
+     "pula": [
+      0.3,
+      1.0
+     ]
+    }
+   ],
+   "sons": [
+    [
+     0.4,
+     "thud"
+    ],
+    [
+     1.1,
+     "thud"
+    ]
+   ],
+   "tags": [
+    {
+     "texto": "TENTATIVA 1",
+     "y": 330,
+     "tam": 90,
+     "cor": "branco",
+     "t": 0.1,
+     "ate": 1.0
+    },
+    {
+     "texto": "TENTATIVA 2",
+     "y": 330,
+     "tam": 90,
+     "cor": "amarelo",
+     "t": 1.0
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.6,
+     "atores": [
+      {
+       "id": "objeto:ovo_rachado",
+       "x": 720,
+       "y": 1660,
+       "escala": 1.7,
+       "sombra": false
+      },
+      {
+       "id": "frente:comemorando:feliz",
+       "x": 300,
+       "y": 1660,
+       "escala": 1.0
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.15,
+       1.0
+      ]
+     },
+     "tags": [
+      {
+       "texto": "TENTATIVA 3!",
+       "y": 330,
+       "tam": 110,
+       "cor": "verde",
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "crunch"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "04",
+   "fala": "E aí ele cometeu o erro: colocou cebola.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:fogueira",
+     "x": 700,
+     "y": 1700,
+     "escala": 1.3,
+     "sombra": false
+    },
+    {
+     "id": "objeto:frigideira",
+     "x": 660,
+     "y": 1450,
+     "escala": 1.1,
+     "sombra": false
+    },
+    {
+     "id": "frente:comendo:feliz",
+     "x": 220,
+     "y": 1660,
+     "escala": 1.0
+    }
+   ],
+   "tags": [
+    {
+     "texto": "UM ERRO...",
+     "y": 330,
+     "tam": 90,
+     "cor": "vermelho",
+     "t": 0.1,
+     "cor_texto": "branco"
+    }
+   ],
+   "tensao": true,
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:fogueira",
+       "x": 540,
+       "y": 1760,
+       "escala": 1.6,
+       "sombra": false
+      },
+      {
+       "id": "objeto:frigideira",
+       "x": 500,
+       "y": 1450,
+       "escala": 1.5,
+       "sombra": false
+      },
+      {
+       "id": "objeto:cebola",
+       "x": 540,
+       "y": 900,
+       "escala": 2.4,
+       "sombra": false,
+       "vai": [
+        520,
+        1260,
+        0.1,
+        0.8
+       ]
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.2
+      ]
+     },
+     "tags": [
+      {
+       "texto": "CEBOLA",
+       "y": 330,
+       "tam": 130,
+       "cor": "branco",
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0.5,
+       "splash"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p3",
+   "fala": "Omelete sem cebola não é omelete!",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "frente:apontando:bravo",
+     "x": 540,
+     "y": 2300,
+     "escala": 1.85,
+     "sombra": false
+    },
+    {
+     "id": "objeto:cebola",
+     "x": 900,
+     "y": 1150,
+     "escala": 1.8,
+     "sombra": false,
+     "boia": 14
+    }
+   ],
+   "transicao": "coxinha",
+   "camera": {
+    "zoom": [
+     1,
+     1.14
+    ]
+   },
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "frente:dando_ombros:bravo",
+       "x": 540,
+       "y": 2180,
+       "escala": 1.57,
+       "sombra": false
+      },
+      {
+       "id": "objeto:cebola",
+       "x": 900,
+       "y": 1150,
+       "escala": 1.8,
+       "sombra": false,
+       "boia": 14
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "05",
+   "fala": "O cheiro subiu. E o chão começou a tremer.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:fogueira",
+     "x": 760,
+     "y": 1700,
+     "escala": 1.2,
+     "sombra": false
+    },
+    {
+     "id": "objeto:frigideira",
+     "x": 740,
+     "y": 1470,
+     "escala": 1.0,
+     "sombra": false
+    },
+    {
+     "id": "frente:em_pe:feliz",
+     "x": 320,
+     "y": 1660,
+     "escala": 1.0,
+     "troca": [
+      {
+       "t": 1.5,
+       "id": "frente:com_medo:medo"
+      }
+     ]
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1,
+     1.1
+    ],
+    "tremer": [
+     [
+      1.5,
+      4
+     ]
+    ]
+   },
+   "sons": [
+    [
+     1.5,
+     "thud"
+    ],
+    [
+     2.1,
+     "thud"
+    ]
+   ],
+   "tags": [
+    {
+     "texto": "TUM... TUM...",
+     "y": 330,
+     "tam": 90,
+     "cor": "vermelho",
+     "t": 1.5,
+     "cor_texto": "branco"
+    }
+   ],
+   "particulas": [
+    {
+     "tipo": "brilho",
+     "x": 750,
+     "y": 1100,
+     "t": 0,
+     "n": 50,
+     "larg": 120,
+     "continuo": 2,
+     "dur": 1.2,
+     "forca": 0.5
+    }
+   ],
+   "cortes": [
+    {
+     "f": 0.62,
+     "atores": [
+      {
+       "id": "frente:com_medo:desespero",
+       "x": 540,
+       "y": 2300,
+       "escala": 1.85,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.15
+      ]
+     },
+     "particulas": [],
+     "tags": [
+      {
+       "texto": "TUM!",
+       "y": 330,
+       "tam": 160,
+       "cor": "vermelho",
+       "t": 0.1,
+       "cor_texto": "branco"
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "thud"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "06",
+   "fala": "A mãe do ovo tinha dez metros de altura. E um ótimo olfato.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:dino",
+     "x": 1500,
+     "y": 1720,
+     "escala": 1.25,
+     "sombra": false,
+     "vai": [
+      640,
+      1720,
+      0,
+      1.4
+     ]
+    },
+    {
+     "id": "frente:panico:desespero",
+     "x": 150,
+     "y": 1700,
+     "escala": 0.75
+    }
+   ],
+   "transicao": "chicote",
+   "tensao": true,
+   "camera": {
+    "zoom": [
+     1.02,
+     1.02
+    ],
+    "tremer": [
+     [
+      0,
+      1.4
+     ]
+    ]
+   },
+   "tags": [
+    {
+     "texto": "A MÃE",
+     "y": 330,
+     "tam": 140,
+     "cor": "vermelho",
+     "t": 0.4,
+     "cor_texto": "branco"
+    }
+   ],
+   "sons": [
+    [
+     0.2,
+     "thud"
+    ],
+    [
+     0.8,
+     "thud"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:dino",
+       "x": 930,
+       "y": 2250,
+       "escala": 2.3,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.2
+      ]
+     },
+     "tags": [
+      {
+       "texto": "ELA SENTIU O CHEIRO",
+       "y": 330,
+       "tam": 74,
+       "cor": "amarelo",
+       "t": 0.1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "p4",
+   "fala": "Calma, dona! A gente pode dividir!",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:dino",
+     "x": 800,
+     "y": 1480,
+     "escala": 1.3,
+     "sombra": false,
+     "boia": 12
+    },
+    {
+     "id": "frente:acenando:medo",
+     "x": 290,
+     "y": 2150,
+     "escala": 1.5,
+     "sombra": false
+    }
+   ],
+   "camera": {
+    "zoom": [
+     1.1,
+     1
+    ]
+   },
+   "quem": "pedrao",
+   "cortes": [
+    {
+     "f": 0.5,
+     "atores": [
+      {
+       "id": "objeto:dino",
+       "x": 800,
+       "y": 1480,
+       "escala": 1.3,
+       "sombra": false,
+       "boia": 12
+      },
+      {
+       "id": "frente:panico:desespero",
+       "x": 290,
+       "y": 2030,
+       "escala": 1.27,
+       "sombra": false
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.12
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "voz": "07",
+   "fala": "Ela não parecia querer dividir nada.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:dino",
+     "x": 660,
+     "y": 1720,
+     "escala": 1.2,
+     "sombra": false,
+     "vai": [
+      520,
+      1720,
+      0,
+      2
+     ]
+    },
+    {
+     "id": "perfil:fugindo:desespero",
+     "x": 250,
+     "y": 1700,
+     "escala": 0.8,
+     "espelhar": true,
+     "treme": true
+    }
+   ],
+   "tensao": true,
+   "camera": {
+    "zoom": [
+     1,
+     1.18
+    ],
+    "tremer": [
+     [
+      0,
+      0.8
+     ]
+    ]
+   },
+   "sons": [
+    [
+     0,
+     "fail"
+    ]
+   ],
+   "tags": [
+    {
+     "texto": "SEM ACORDO",
+     "y": 330,
+     "tam": 90,
+     "cor": "preto",
+     "t": 0.1,
+     "cor_texto": "branco"
+    }
+   ]
+  },
+  {
+   "voz": "08",
+   "fala": "Só que atrás dele, um segundo ovo começou a rachar.",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:ovo",
+     "x": 760,
+     "y": 1660,
+     "escala": 1.3,
+     "sombra": false
+    },
+    {
+     "id": "frente:em_pe:surpresa",
+     "x": 300,
+     "y": 1660,
+     "escala": 1.0
+    }
+   ],
+   "transicao": "onda",
+   "sons": [
+    [
+     1.6,
+     "crunch"
+    ]
+   ],
+   "cortes": [
+    {
+     "f": 0.55,
+     "atores": [
+      {
+       "id": "objeto:ovo_rachado",
+       "x": 540,
+       "y": 1500,
+       "escala": 3.0,
+       "sombra": false,
+       "treme": true
+      }
+     ],
+     "camera": {
+      "zoom": [
+       1.0,
+       1.3
+      ]
+     },
+     "tags": [
+      {
+       "texto": "CRÁC!",
+       "y": 330,
+       "tam": 150,
+       "cor": "amarelo",
+       "t": 0.1
+      }
+     ],
+     "sons": [
+      [
+       0,
+       "crunch"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "voz": "09",
+   "fala": "Comenta o que você acha, pedrão sobrevive?",
+   "tipo": "encerramento",
+   "fundo": "prehistoria",
+   "atores": [
+    {
+     "id": "objeto:dino",
+     "x": 780,
+     "y": 1650,
+     "escala": 1.0,
+     "sombra": false,
+     "boia": 10
+    },
+    {
+     "id": "frente:com_medo:desespero",
+     "x": 280,
+     "y": 1660,
+     "escala": 0.9,
+     "treme": true
+    }
+   ]
+  }
+ ],
+ "capa": {
+  "fundo": "prehistoria",
+  "atores": [
+   {
+    "id": "objeto:ovo",
+    "x": 790,
+    "y": 1620,
+    "escala": 1.8,
+    "sombra": false
+   },
+   {
+    "id": "frente:apontando:fome",
+    "x": 380,
+    "y": 1700,
+    "escala": 1.3
+   }
+  ],
+  "texto": [
+   "PEDRÃO",
+   "SOBREVIVE?"
+  ]
+ },
+ "post": {
+  "titulo": "Omelete de ovo de dinossauro",
+  "descricao": "Um ovo desse rende omelete pra semana. A mãe discorda.",
+  "hashtags": [
+   "#pedraosobrevive",
+   "#dinossauro",
+   "#animacao",
+   "#humor",
+   "#sobrevivencia"
+  ]
+ }
+}

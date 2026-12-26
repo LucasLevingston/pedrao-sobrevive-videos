@@ -1,0 +1,82 @@
+{
+ "00": {
+  "texto": "Todo mundo fugiu da casa assombrada. Pedrão ficou, porque sentiu cheiro de feijoada.",
+  "perfil": "d3ffebf1",
+  "audio_id": "39e285d9"
+ },
+ "p1": {
+  "texto": "Que cheirinho é esse?",
+  "perfil": "1ec80a8a",
+  "audio_id": "1ef3d6c0"
+ },
+ "01": {
+  "texto": "Na cozinha, um fantasma de chapéu de cozinheiro mexia o panelão sozinho.",
+  "perfil": "d3ffebf1",
+  "audio_id": "118f7f82"
+ },
+ "02": {
+  "texto": "Regra da casa: quem estiver lá dentro à meia-noite nunca mais sai.",
+  "perfil": "d3ffebf1",
+  "audio_id": "954f33cf"
+ },
+ "03": {
+  "texto": "Faltavam dez minutos, e a porta da rua ainda estava aberta.",
+  "perfil": "d3ffebf1",
+  "audio_id": "a2a4273b"
+ },
+ "p2": {
+  "texto": "Dá tempo de provar só um pouquinho!",
+  "perfil": "1ec80a8a",
+  "audio_id": "e7cb680b"
+ },
+ "04": {
+  "texto": "Ele provou, elogiou o tempero e pediu para repetir.",
+  "perfil": "d3ffebf1",
+  "audio_id": "1c68c1d3"
+ },
+ "05": {
+  "texto": "Depois repetiu mais quatro vezes, e o fantasma ficou todo orgulhoso.",
+  "perfil": "d3ffebf1",
+  "audio_id": "7c6c72a1"
+ },
+ "p3": {
+  "texto": "Seu fantasma, capricha no torresmo!",
+  "perfil": "1ec80a8a",
+  "audio_id": "99e3cde2"
+ },
+ "06": {
+  "texto": "Quando o relógio marcou cinco para a meia-noite, as panelas começaram a voar.",
+  "perfil": "d3ffebf1",
+  "audio_id": "a2b94606"
+ },
+ "07": {
+  "texto": "Pedrão correu para a saída, mas lembrou da sobremesa.",
+  "perfil": "d3ffebf1",
+  "audio_id": "e2e51cb2"
+ },
+ "p4": {
+  "texto": "Tem pudim? Aí eu volto!",
+  "perfil": "1ec80a8a",
+  "audio_id": "36b26d2e"
+ },
+ "08": {
+  "texto": "A porta bateu nas costas dele, e a chave sumiu no escuro.",
+  "perfil": "d3ffebf1",
+  "audio_id": "9d73dd76"
+ },
+ "09": {
+  "texto": "Só sobrou uma janelinha. E Pedrão, de barriga cheia, ficou entalado nela.",
+  "perfil": "d3ffebf1",
+  "audio_id": "e4b216a2"
+ },
+ "10": {
+  "texto": "Atrás dele, o fantasma afiou a faca e avisou: o prato principal é você.",
+  "perfil": "d3ffebf1",
+  "audio_id": "1d24c22a"
+ },
+ "11": {
+  "texto": "Comenta o que você acha, pedrão sobrevive?",
+  "perfil": "d3ffebf1",
+  "audio_id": "3226d65e"
+ }
+}
